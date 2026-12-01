@@ -12,11 +12,25 @@
 .rx .ux-home .rx-h2-sub { font-size: 19px; line-height: 1.6; max-width: 58ch; }
 .rx .ux-home .rx-hero2 .rx-btns { margin-top: 32px; }
 
+/* The h1 names him first, then the headline; the paragraph under it is the
+   one-sentence answer to "who is Rokib Al Dhin Raadh?". */
+.rx .ux-home .ux-h1-name { display: block; font-size: .44em; line-height: 1.1; letter-spacing: -0.012em; color: var(--rx-ink); margin-bottom: .34em; }
+.rx .ux-home .rx-h2-sub.ux-answer { font-size: 20px; line-height: 1.55; color: var(--rx-ink); max-width: 36em; }
+.rx .ux-home .ux-answer strong { font-weight: 700; color: var(--rx-teal); }
+
+/* At a glance (KeyFacts) straight after the hero, then the jump row */
+.rx .ux-home .ux-glance { position: relative; z-index: 1; padding-top: 72px; }
+.rx .ux-home .ux-glance .rx-kf { margin-bottom: 0; }
+/* The legacy theme gives every "ul li" a 10px top and bottom margin; the
+   At a glance grid and the lists below set their own gaps. */
+.rx .ux-home .rx-kf-list li, .rx .ux-home .ux-list li { margin: 0; }
+.rx .ux-home .rx-kf-list { row-gap: 12px; }
+
 /* "On this page" jump row */
 .rx .ux-home .ux-jump {
   position: relative; z-index: 1;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px;
-  margin-top: 56px; padding: 6px 0; border-top: 1px solid var(--rx-line-soft); border-bottom: 1px solid var(--rx-line-soft);
+  margin-top: 36px; padding: 6px 0; border-top: 1px solid var(--rx-line-soft); border-bottom: 1px solid var(--rx-line-soft);
 }
 .rx .ux-home .ux-jump-k { font-family: var(--rx-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--rx-ink-3); margin-right: 4px; }
 .rx .ux-home .ux-jump a {
@@ -28,6 +42,7 @@
 
 /* ── logo wall: aligned rows (tag · logo · note) and legible logos ───── */
 .rx .ux-home .rx-sel { padding-top: 96px; }
+.rx .ux-home .rx-sel-head h2 .rx-sel-eb { line-height: 1.4; }
 .rx .ux-home .rx-sel-head > p { max-width: 400px; }
 .rx .ux-home .rx-logos li {
   display: grid; grid-template-rows: auto 64px auto; align-content: start;
@@ -75,15 +90,37 @@
 
 
 /* ── bio + figures ────────────────────────────────────────────────────── */
-.rx .ux-home .rx-bio { padding-top: 72px; }
-.rx .ux-home .rx-bio-inner { border-top: 1px solid var(--rx-line); padding-top: 40px; }
-.rx .ux-home .rx-bio p + p { max-width: 68ch; }
+/* The section label carries the hairline now, so the inner block drops its own. */
+.rx .ux-home .rx-bio-inner { border-top: 0; padding-top: 0; }
+.rx .ux-home .rx-bio .ux-bio-lead { margin: 0 0 22px; }
+.rx .ux-home .rx-bio .ux-bio-story p {
+  font-family: var(--rx-sans); font-size: 17px; line-height: 1.8; letter-spacing: 0;
+  color: #2c3538; max-width: 68ch; margin: 0 0 18px;
+}
+.rx .ux-home .rx-bio .ux-bio-story p:last-child { margin-bottom: 0; }
+.rx .ux-home .rx-bio .ux-bio-story { margin-top: 30px; }
+.rx .ux-home .rx-bio .ux-bio-story b { color: var(--rx-teal); font-weight: 700; }
 .rx .ux-home .rx-links { gap: 0 26px; }
 .rx .ux-home .rx-links a { min-height: 40px; }
 .rx .ux-home .rx-fig-k { font-size: 12.5px; line-height: 1.55; letter-spacing: .02em; color: rgba(234, 244, 242, .86); max-width: 30ch; }
 
 /* ── section rhythm ───────────────────────────────────────────────────── */
 .rx .ux-home .rx-sec { padding-top: 120px; }
+
+/* ── summary-first pieces shared by several sections ─────────────────── */
+/* One-sentence lead under a section label: quotable on its own. */
+.rx .ux-home .ux-sec-lead { font-size: 19px; line-height: 1.6; color: var(--rx-ink); max-width: 64ch; margin: -12px 0 32px; }
+/* Bulleted facts, with the same square teal marker as the At a glance block. */
+.rx .ux-home .ux-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.rx .ux-home .ux-list li { position: relative; padding-left: 20px; font-size: 16.5px; line-height: 1.62; color: #2c3538; max-width: 64ch; }
+.rx .ux-home .ux-list li::before { content: ""; position: absolute; left: 0; top: .68em; width: 7px; height: 7px; background: var(--rx-teal); }
+.rx .ux-home .ux-list a { color: var(--rx-teal); font-weight: 500; text-underline-offset: 4px; text-decoration-color: rgba(11, 64, 77, .35); }
+.rx .ux-home .ux-list a:hover { text-decoration-color: var(--rx-teal); }
+/* Small mono subheads that split long research text into findable parts. */
+.rx .ux-home .ux-sub {
+  font-family: var(--rx-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  line-height: 1.4; color: var(--rx-teal-2); margin: 34px 0 12px;
+}
 
 /* ── work: three cards, one family ────────────────────────────────────── */
 .rx .ux-home .rx-work-hero { border-top: 3px solid #d8ee96; }
@@ -118,6 +155,8 @@
 /* ── research ─────────────────────────────────────────────────────────── */
 .rx .ux-home .rx-split { gap: 64px; }
 .rx .ux-home .rx-split p { max-width: 64ch; }
+.rx .ux-home .rx-split .ux-lead { font-size: 19px; line-height: 1.55; color: var(--rx-ink); margin-bottom: 18px; }
+.rx .ux-home .rx-split .ux-list li { font-size: 17px; color: var(--rx-ink-2); }
 .rx .ux-home .rx-result { border-top: 3px solid var(--rx-teal); position: sticky; top: 24px; }
 .rx .ux-home .rx-result .k { font-size: 11.5px; line-height: 1.6; color: var(--rx-ink-2); }
 .rx .ux-home .rx-result .foot { font-size: 14px; color: var(--rx-ink-2); }
@@ -157,8 +196,10 @@
 /* ── phone ────────────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
   .rx .ux-home .rx-sec { padding-top: 88px; }
-  .rx .ux-home .rx-bio { padding-top: 56px; }
-  .rx .ux-home .rx-bio-inner { padding-top: 28px; }
+  .rx .ux-home .ux-glance { padding-top: 48px; }
+  .rx .ux-home .ux-sec-lead { font-size: 17px; margin: -8px 0 26px; }
+  .rx .ux-home .ux-list li, .rx .ux-home .rx-split .ux-list li { font-size: 16px; }
+  .rx .ux-home .rx-bio .ux-bio-story p { font-size: 16px; line-height: 1.75; }
 
   /* logo wall: DeepMath spans the full row, then an even 2 × 5 grid, no orphan */
   .rx .ux-home .rx-logos li:first-child { grid-column: span 2; }
@@ -184,13 +225,13 @@
 }
 @media (max-width: 560px) {
   .rx .ux-home .rx-hero2 h1 { font-size: 44px !important; }
-  .rx .ux-home .rx-h2-sub { font-size: 17px; }
+  .rx .ux-home .rx-h2-sub, .rx .ux-home .rx-h2-sub.ux-answer { font-size: 17.5px; }
   .rx .ux-home .rx-h2-eb i { width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink-3); }
   .rx .ux-home .rx-h2-eb { gap: 6px 12px; }
   .rx .ux-home .rx-hero2 .rx-btns { flex-direction: column; }
   .rx .ux-home .rx-hero2 .rx-btn { justify-content: center; }
   .rx .ux-home .rx-h3-visual { max-width: 300px; }
-  .rx .ux-home .ux-jump { margin-top: 40px; gap: 0 20px; }
+  .rx .ux-home .ux-jump { margin-top: 28px; gap: 0 20px; }
   .rx .ux-home .ux-jump-k { flex-basis: 100%; padding-top: 8px; }
   .rx .ux-home .rx-btns .rx-btn { min-height: 48px; }
 }
@@ -211,11 +252,13 @@
 /* Age as the lead signal in the hero eyebrow */
 .rx .ux-home .ux-age { font-weight: 600; color: var(--rx-teal); background: #d8ee96; padding: 3px 8px; letter-spacing: .08em; }
 
-/* Bio: lede and detail side by side on desktop so the section uses the full
-   width instead of a narrow column with an empty right half. */
+/* Bio: the lead and its list on the left, the story on the right on desktop,
+   so the section uses the full width instead of one long column. */
 @media (min-width: 1000px) {
   .rx .ux-home .rx-bio-inner { max-width: none; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
-  .rx .ux-home .rx-bio-inner > p { max-width: none; margin: 0; }
+  .rx .ux-home .rx-bio-inner .ux-bio-lead { max-width: none; }
+  .rx .ux-home .rx-bio-inner .ux-bio-list { margin-bottom: 0; }
+  .rx .ux-home .rx-bio-inner .ux-bio-story { margin-top: 0; padding-top: 6px; }
   .rx .ux-home .rx-bio-inner > .rx-links { grid-column: 1 / -1; margin-top: 32px; }
 }
 
