@@ -5,7 +5,7 @@ import OxidoVisualization from './OxidoVisualization';
 import CVSection from './CVSection';
 
 /* Bump on every deck recompile so browsers refetch rather than serving cache. */
-const DECK_VERSION = '2026-12-01';
+const DECK_VERSION = '2026-12-01b';
 
 /**
  * OXIEDO — the business.

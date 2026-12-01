@@ -209,4 +209,4 @@ export const groups: Group[] = [
   },
 ];
 
-export const evidenceChecked = "2026-11-22";
+export const evidenceChecked = "2026-12-01";
