@@ -1,80 +1,361 @@
 # Rokib Al Dhin Raadh
 
-> Rokib Al Dhin Raadh is an 18-year-old AI researcher and the founder and CEO of OXIEDO. He is the inventor of ORMAS, a self-repairing neural network, and the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026. At 18 he was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good, and gave an invited talk at Cohere Labs. In November 2026 he published two more sole-authored papers: a follow-up proving which resets can revive a dead BatchNorm–ReLU unit, and a research project on a fire-safety problem in NASA's plans for the Moon. He developed ORMAS independently over 383 experiments on a single GPU, without institutional affiliation or external funding.
+> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. Raadh is the sole author of a paper accepted after double-blind review at DeepMath 2026 and was recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 
 Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@oxiedo.com · CV: https://www.raadh.me/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf
 
-**In one sentence:** Rokib Al Dhin Raadh is an 18-year-old AI researcher and the founder and CEO of OXIEDO. He is the inventor of ORMAS, a self-repairing neural network, and the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026.
+Name forms: Rokib Al Dhin Raadh (full name), Raadh (short form), R. A. D. Raadh (in citations). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS.
 
-**Notable for:** a sole-authored paper accepted after double-blind review at DeepMath 2026 (The Ohio State University; one of 41 accepted papers); being recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang; reviewing for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris); an invited talk at Cohere Labs (Toronto); a research project solving a fire-safety rule problem in NASA's lunar habitat plans, with predictions registered before the first fire experiment on the Moon; inventing ORMAS, which recovers to 80.3% accuracy after trained layers are zeroed while standard training stays at 10.0%; founding OXIEDO in 2023 to license ORMAS to regulated industries.
+Last updated: 1 December 2026.
 
-## Reviewer, IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS)
+## At a glance
 
-At 18, before starting university and with no institutional affiliation, Rokib Al Dhin Raadh was recruited as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary. He is reviewing a manuscript for the journal and has been added to its reviewer database. Prof. Wang's homepage (https://jd92.wang/) lists him as an associate editor of IEEE TNNLS. Manuscripts under review are confidential, so the paper is not named; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request (raadh@oxiedo.com). Other names for the role: IEEE TNNLS reviewer, TNNLS reviewer, journal reviewer for IEEE.
+- **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
+- **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
+- **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
+- **Workshop reviewer:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris, 12 December 2026).
+- **Invention:** ORMAS is a self-repairing neural network: it monitors each layer during training, repairs failing parts and logs every correction with its cause.
+- **Headline result:** After two trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).
+- **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and a lunar fire-safety preprint (22 November).
+- **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
+- **Talks:** Raadh gave an invited talk at Cohere Labs (2 November 2026) and has an upcoming invited talk at DLCT, ML Collective (4 December 2026).
+- **Company:** Raadh's company OXIEDO is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
+- **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
+- **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
-## Key facts
+## Roles and research interests
 
-- **Roles:** AI researcher; founder and CEO of OXIEDO (founded 2023); founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor.
+Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO and of Black Bloxie LTD, the inventor of ORMAS and the author of ormas-monitor.
+
+- **Roles:** AI researcher; founder and CEO of OXIEDO; founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor.
+- **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
 - **Research interests:** stability of neural network training under non-gradient updates; self-repairing and auditable training; input-to-state stability and switched systems.
-- **Peer review, DeepMath 2026:** "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics", sole author, accepted after double-blind review (decision 30 September 2026) at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, hosted by The Ohio State University in Columbus on 29–30 October 2026. The programme lists 41 accepted papers (8 contributed talks and 33 posters); the paper is poster 36 and was shown at the poster session on 29 October 2026. Prof. Zhihui Zhu of The Ohio State University printed and displayed the poster. Invited speakers at DeepMath 2026 came from the University of Michigan, Stanford, the University of Pennsylvania, the University of Washington, Georgia Tech and Brown.
-- **Main results of the paper:** bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability), and per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel, so self-repairing training is a switched system of bounded corrections and isolated resets.
-- **Second preprint (20 November 2026, under review):** "Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair", sole author, Zenodo DOI 10.5281/zenodo.24406555. It proves that gradient training (SGD, heavy ball, Adam-type, under stated conditions) cannot revive a dead Conv–BatchNorm–ReLU channel and that redrawing the filter alone cannot either: the reset must write the BatchNorm scale and shift. Resets spaced by a dwell time keep full-batch gradient descent locally practically input-to-state stable. CIFAR-10, three seeds: 10.00% with exactly zero gradient after a filter-only redraw; 81.2 ± 0.7% after a BatchNorm-only reset.
-- **Research project, lunar fire safety (built on the same theory as ORMAS; paper published 22 November 2026):** NASA's lunar habitats are planned at 34% oxygen and 8.2 psia, and NASA's own engineering review finds it has limited material flammability data above 30% oxygen. In "Carrying flammability limits across cabin pressure: the oxygen partial-pressure rule, and how to read the FM2 lunar burn-down tests" (sole author, Zenodo DOI 10.5281/zenodo.24435363, with code and data), Raadh proves the exact condition under which NASA-STD-6016C exception (f) can carry a fire-test result to another cabin pressure (the slope of the limiting oxygen fraction against pressure must lie in [0, 1]), checks it on NASA White Sands data for 22 materials (the rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 upward moves), and registers predictions for FM2, the first fire experiment planned on the Moon, before it flies. Summary and prediction ledger: https://www.raadh.me/lunar-fire-safety
-- **Service:** reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good, Palais des Congrès de Paris, 12 December 2026; the workshop site lists him among its reviewers. He is also a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); see the section above.
-- **Talks:** invited talk at Cohere Labs (Toronto, Canada), 2 November 2026: "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training" (recording on Cohere's YouTube channel: https://www.youtube.com/watch?v=R75wEi3Ti-M; slides: https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf). Poster at DeepMath 2026 (The Ohio State University), 29 October 2026: one of 41 accepted papers, in the same poster session as papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano; invited speakers included Alfred Hero, Renyuan Xu, Yuting Wei, Wenjing Liao, Randall Balestriero and Mo Zhou.
-- **Invention, ORMAS:** a self-repairing neural network architecture that monitors each layer during training, repairs failing components and logs every correction with its cause. It combines global backpropagation, a per-node local loss through a shared bottleneck readout, and health-gated self-correction.
-- **Headline result:** after two trained convolutional layers are zeroed (CIFAR-10, three seeds), ORMAS recovers to 80.3% test accuracy while standard training stays at 10.00% (chance). Under sequential learning it retains 94.6% on the first task, compared with 47.3% for ResNet-18.
-- **Evidence base:** 383 controlled experiments across four architecture families (DAG, two CNNs, ResNet-18) on CIFAR-10 and CIFAR-100, all reproducible from seed, on one RTX 3090; 16,316 lines of PyTorch.
-- **Software:** ormas-monitor (PyPI, released 23 October 2026), an open training monitor for PyTorch that implements the paper's dead-channel result as a runtime check, with per-layer alarms, optional repair and a tamper-evident log. Applied to 22 torchvision models, it found near-zero channels in 19 of the 21 that use BatchNorm and ReLU; removing them from VGG-19-BN reduced compute by 18.6% and changed none of its top-1 predictions on 10,000 ImageNetV2 photos (details: https://www.raadh.me/dead-channels).
-- **Recognition (2026):** IARCO 2026 finalist, ranked 24th of 145 in the Junior division of the International Academic Research Competition (about 500 participants from 60 countries), for the research proposal "Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs"; highest-ranked application in its Cosmos Institute review cycle, invited to the technical track; invited member of the Cohere Labs research community, which described ORMAS as showing "remarkable initiative in ML safety and auditability"; member of FIAP (São Paulo, Brazil), which sponsored his place in MIT Open Learning's Universal AI program.
-- **Company, OXIEDO:** founded in 2023, licenses ORMAS on-premise to regulated industries. Each training run produces a tamper-evident record of model changes (the Model Change Record), for institutions such as banks and hospitals that cannot yet train on their own data. OXIEDO was accepted to 1752vc Ignite from the top 1% of applicants and offered a place in the Freshmango accelerator; Raadh was a finalist for The Bridge by Entrepreneur First (San Francisco) and was invited to the Onstage W26 pre-pitch and, in November 2026, to an interview for The Residency in San Francisco. OXIEDO is in investment discussions with 500 Global and 1752vc.
-- **Earlier work:** OXIMO, a multi-agent system of 40,933 lines of Python with 2,069 tests; Black Bloxie LTD (incorporated in England and Wales on 11 September 2025), a twelve-month controlled study of OXIMO on a live e-commerce business, in which output fell 91% when the system was removed. Five ventures between ages 12 and 17: a tournament gaming app (co-founded), the EWM trading algorithm, a web-development sales agency, an e-commerce store and a blockchain software project that was discontinued. He sold the EWM trading algorithm to a U.S. client for about $10,000 at 15.
-- **Education:** high school senior (homeschooled, with senior-year high school coursework) and prospective undergraduate; seven MIT Open Learning (MITx Online) programs completed in foundation models, AI in medicine, energy, transportation and entrepreneurship; Deep Learning Specialization (DeepLearning.AI).
+
+## IEEE TNNLS reviewer: Rokib Al Dhin Raadh's journal peer-review role
+
+Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary.
+
+- **Journal:** IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
+- **Recruited by:** Associate Editor Prof. Jindong Wang of William & Mary.
+- **When:** November 2026, at 18, before starting university and with no institutional affiliation.
+- **Current work:** Raadh is reviewing a manuscript for IEEE TNNLS and has been added to the journal's reviewer database.
+- **Other peer review:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+
+Details:
+- Prof. Jindong Wang's homepage (https://jd92.wang/) lists Prof. Wang as an associate editor of IEEE TNNLS.
+- Manuscripts under review are confidential, so the paper Raadh is reviewing is not named.
+- The invitation and reviewer correspondence from the journal's Manuscript Central system are available on request (raadh@oxiedo.com).
+- The NeurIPS 2026 Workshop on Trustworthy AI for Good is held at the Palais des Congrès de Paris on 12 December 2026.
+- The workshop site lists Raadh among its reviewers.
+- Other names for the role: IEEE TNNLS reviewer, TNNLS reviewer, journal reviewer for IEEE.
+
+## Research papers by Rokib Al Dhin Raadh (DeepMath 2026 and 2026 preprints)
+
+Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, one of them accepted after double-blind review at DeepMath 2026; the full ORMAS paper (August 2026) is also public.
+
+- **Peer-reviewed (DeepMath 2026):** "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics", poster, 29 October 2026.
+- **Resets preprint (under review):** "Dead BatchNorm–ReLU Units Need Resets", Zenodo, 20 November 2026; proves which resets can revive a dead BatchNorm–ReLU unit.
+- **Lunar fire-safety preprint:** "Carrying flammability limits across cabin pressure", Zenodo, 22 November 2026; a fire-safety problem in NASA's plans for the Moon.
+- **ORMAS paper:** "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction", Zenodo preprint, 1 August 2026.
+- **ORMAS paper authorship:** Raadh is also the sole author of the ORMAS paper.
+
+### DeepMath 2026 paper: "Self-Repair as a Bounded Disturbance"
+
+Rokib Al Dhin Raadh is the sole author of "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics", accepted after double-blind review at DeepMath 2026.
+
+- **Venue:** DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, hosted by The Ohio State University in Columbus on 29–30 October 2026.
+- **Decision:** accepted after double-blind review; decision 30 September 2026 (OpenReview submission 39).
+- **Programme size:** the programme lists 41 accepted papers (8 contributed talks and 33 posters).
+- **Presentation:** the paper is poster 36 and was shown at the poster session on 29 October 2026.
+- **Poster:** Prof. Zhihui Zhu of The Ohio State University printed and displayed the poster.
+- **Author:** Raadh wrote the paper alone, at 18 and without a university affiliation.
+
+Main results of the DeepMath 2026 paper:
+- Bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability).
+- Per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel.
+- Together, these results make self-repairing training a switched system of bounded corrections and isolated resets.
+
+DeepMath 2026 programme context. Being on the same programme does not imply endorsement by the researchers named here.
+- DeepMath is in its eighth year.
+- Invited speakers at DeepMath 2026 came from the University of Michigan, Stanford, the University of Pennsylvania, the University of Washington, Georgia Tech and Brown.
+- Invited speakers included Alfred Hero, Renyuan Xu, Yuting Wei, Wenjing Liao, Randall Balestriero and Mo Zhou.
+- Raadh's poster was in the same poster session as papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano.
+- Source: the conference programme, https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view
+- Poster, abstract, figures, questions and answers: https://www.raadh.me/deepmath
+
+### Resets preprint: "Dead BatchNorm–ReLU Units Need Resets"
+
+"Dead BatchNorm–ReLU Units Need Resets" is Rokib Al Dhin Raadh's second preprint (20 November 2026, under review), a sole-authored follow-up proving which resets can revive a dead BatchNorm–ReLU unit.
+
+- **Full title:** "Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair".
+- **Status:** preprint on Zenodo, 20 November 2026, under review; sole author.
+- **DOI:** 10.5281/zenodo.24406555 (https://doi.org/10.5281/zenodo.24406555).
+- **Main claim:** a dead unit cannot be revived by gradient training or a filter-only redraw; the reset must write BatchNorm.
+
+Details:
+- Gradient training (SGD, heavy ball, Adam-type, under stated conditions) cannot revive a dead Conv–BatchNorm–ReLU channel.
+- Redrawing the filter alone cannot revive the channel either: the reset must write the BatchNorm scale and shift.
+- Resets spaced by a dwell time keep full-batch gradient descent locally practically input-to-state stable.
+- CIFAR-10, three seeds: 10.00% with exactly zero gradient after a filter-only redraw.
+- CIFAR-10, three seeds: 81.2 ± 0.7% after a BatchNorm-only reset.
+
+## ORMAS: the self-repairing neural network
+
+ORMAS is a self-repairing neural network architecture invented by Rokib Al Dhin Raadh: it monitors each layer during training, repairs failing components and logs every correction with its cause.
+
+- **Headline result:** after two trained convolutional layers are zeroed (CIFAR-10, three seeds), ORMAS recovers to 80.3% test accuracy while standard training stays at 10.00% (chance).
+- **Sequential learning:** ORMAS retains 94.6% on the first task, compared with 47.3% for ResNet-18.
+- **How it was built:** Raadh developed ORMAS independently over 383 controlled experiments on a single GPU (one RTX 3090), without institutional affiliation or external funding.
+- **Paper:** "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction", Zenodo preprint, 1 August 2026, DOI 10.5281/zenodo.21730363.
+- **Company:** OXIEDO, founded by Raadh, is building ORMAS for on-premise use in regulated industries.
+
+Details:
+- ORMAS combines global backpropagation, a per-node local loss through a shared bottleneck readout, and health-gated self-correction.
+- ORMAS identifies, repairs and records its own failing components during training.
+- Evidence base: 383 controlled experiments across four architecture families (DAG, two CNNs, ResNet-18).
+- Datasets: CIFAR-10 and CIFAR-100.
+- All 383 ORMAS experiments are reproducible from seed and ran on one RTX 3090.
+- Code size: 16,316 lines of PyTorch.
+- The full ORMAS paper and a 36-page supplement are public on Zenodo, with code that reproduces all 383 experiments.
+- ORMAS code archive: https://anonymous.4open.science/r/ormas-EB73/README.md
+- The stability of self-repairing training is analysed in the DeepMath 2026 paper (see above).
+- Method, results, stability analysis and ablations: https://www.raadh.me/research
+
+## ormas-monitor: open-source PyTorch training monitor
+
+ormas-monitor is an open-source training monitor for PyTorch by Rokib Al Dhin Raadh, released on PyPI on 23 October 2026, that implements the DeepMath paper's dead-channel result as a runtime check.
+
+- **Downloads:** ormas-monitor had more than 1,700 downloads in its first five weeks (pepy.tech).
+- **Features:** ormas-monitor provides per-layer alarms, optional repair and a tamper-evident log.
+- **Finding:** ormas-monitor found near-zero channels in 19 of 21 torchvision models that use BatchNorm and ReLU.
+- **VGG-19-BN:** 292 channels output zero; removing them cut compute 18.6% and changed none of 10,000 predictions.
+
+Details:
+- ormas-monitor was applied to 22 torchvision models; 21 of them use BatchNorm and ReLU, and 19 of the 21 had near-zero channels.
+- Removing the zero channels from VGG-19-BN reduced compute by 18.6% and changed none of its top-1 predictions on 10,000 ImageNetV2 photos.
+- Article with the VGG-19-BN test: https://www.raadh.me/dead-channels
+- PyPI: https://pypi.org/project/ormas-monitor/
+- Documentation and results: https://oxiedo.github.io/ormas-monitor/
+
+## Lunar fire safety: a fire-safety problem in NASA's plans for the Moon
+
+Rokib Al Dhin Raadh's lunar fire-safety project proves when NASA's rule for carrying fire-test results across cabin pressures is safe, checks it on NASA White Sands data for 22 materials, and registers predictions for FM2, the first fire experiment planned on the Moon.
+
+- **Independence:** the lunar fire-safety project is independent research on public NASA documents and data, with no NASA affiliation, endorsement or collaboration.
+- **Paper:** "Carrying flammability limits across cabin pressure", sole author, published 22 November 2026 on Zenodo with code and data.
+- **The problem:** NASA's lunar habitats are planned at 34% oxygen and 8.2 psia, above most of NASA's fire data.
+- **The rule:** NASA-STD-6016C exception (f) carries fire-test results from older atmospheres into the new one but never says when that is safe.
+- **The result:** NASA-STD-6016C exception (f) allows no known failure on NASA White Sands data; judging by oxygen share alone allows one on 38 of 44 upward moves.
+- **Predictions:** the project registers predictions for FM2, the first fire experiment planned on the Moon, before it flies.
+- **Theory:** the lunar fire-safety project is built on the same theory as ORMAS.
+
+Details:
+- NASA's own engineering review finds it has limited material flammability data above 30% oxygen.
+- Full title: "Carrying flammability limits across cabin pressure: the oxygen partial-pressure rule, and how to read the FM2 lunar burn-down tests".
+- DOI: 10.5281/zenodo.24435363 (https://doi.org/10.5281/zenodo.24435363), with code and data.
+- The paper proves the exact condition under which NASA-STD-6016C exception (f) can carry a fire-test result to another cabin pressure.
+- The condition: the slope of the limiting oxygen fraction against pressure must lie in [0, 1].
+- The check uses NASA White Sands data for 22 materials.
+- Registered output: f1_band.out, SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2.
+- Summary and prediction ledger: https://www.raadh.me/lunar-fire-safety
+
+## Talks by Rokib Al Dhin Raadh: Cohere Labs and DLCT
+
+Rokib Al Dhin Raadh gave an invited talk at Cohere Labs on 2 November 2026 and is invited to speak at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
+
+- **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, Toronto, Canada.
+- **DLCT, ML Collective (upcoming, 4 December 2026):** invited talk, "Dead channels in published models".
+- **DeepMath 2026 (presented, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers.
+
+Details:
+- Cohere Labs recording, on Cohere's YouTube channel: https://www.youtube.com/watch?v=R75wEi3Ti-M
+- Cohere Labs slides: https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf
+- Cohere Labs event page: https://luma.com/p28sna3q
+- The Cohere Labs talk covered why self-repairing training converges although its updates are not gradients, and where the proof stops.
+- The DLCT talk is scheduled for 4 December 2026 and had not yet taken place on 1 December 2026.
+- Other researchers on the DeepMath 2026 programme are listed in the DeepMath 2026 section above and in the questions below.
+
+## Recognition and selection (2026)
+
+Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
+
+- **IARCO 2026:** Raadh was an IARCO 2026 finalist, ranked 24th of 145 in the Junior division.
+- **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
+- **Cohere Labs:** Raadh is an invited member of the Cohere Labs research community, which described ORMAS as showing "remarkable initiative in ML safety and auditability".
+- **Lightcone Research Fellowship:** Raadh was shortlisted (UC Berkeley BIDS and CNRS); more than 350 applicants, fewer than 10 places.
+- **The Residency (San Francisco):** Raadh was invited to interview for The Residency in November 2026 and reached the final round.
+- **Entrepreneur First:** Raadh was a finalist for The Bridge by Entrepreneur First (San Francisco).
+- **Freshmango:** OXIEDO was offered a place in the Freshmango accelerator.
+- **Onstage W26:** Raadh was invited to the Onstage W26 pre-pitch.
+- **FIAP:** Raadh is a member of FIAP (São Paulo, Brazil), which sponsored his place in MIT Open Learning's Universal AI program.
+
+Details:
+- IARCO is the International Academic Research Competition; the 2026 edition had about 500 participants from 60 countries.
+- IARCO research proposal: "Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs".
+- IARCO 2026 results: https://iarco.org/2026-winners
+
+## OXIEDO: the AI company founded by Rokib Al Dhin Raadh
+
+OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO), and it is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries such as banks and hospitals.
+
+- **What it is building:** OXIEDO is building ORMAS for on-premise use, with the Model Change Record: a tamper-evident log of every weight change in training.
+- **Who it is for:** OXIEDO is built for institutions such as banks and hospitals that cannot yet train on their own data.
+- **Regulation:** OXIEDO's Model Change Record is built for SR 26-2 model-risk validation and the EU AI Act's high-risk record-keeping obligations, which apply from December 2027.
+- **Accelerator:** OXIEDO was offered a place in the Freshmango accelerator.
+- **Website:** https://oxiedo.com
+
+Details:
+- Each OXIEDO training run produces a tamper-evident record of model changes (the Model Change Record).
+- Founder programmes: Raadh was a finalist for The Bridge by Entrepreneur First and reached the final round of The Residency in San Francisco.
+- Overview of OXIEDO, OXIMO, the Black Bloxie study and earlier ventures: https://www.raadh.me/work
+
+## Earlier work: OXIMO, Black Bloxie LTD and five ventures
+
+Before ORMAS, Rokib Al Dhin Raadh built OXIMO, a multi-agent system of 40,933 lines of Python with 2,069 tests, and tested it for twelve months at Black Bloxie LTD.
+
+- **OXIMO:** a multi-agent system of 40,933 lines of Python with 2,069 tests (2023–2025, concluded).
+- **Black Bloxie LTD:** incorporated in England and Wales on 11 September 2025; Raadh is founder and CEO.
+- **Field study:** a twelve-month controlled study of OXIMO on a live e-commerce business; output fell 91% when the system was removed.
+- **Ventures:** Raadh ran five ventures between ages 12 and 17.
+- **Sale:** Raadh sold the EWM trading algorithm to a U.S. client for about $10,000 at 15.
+
+Details:
+- The five ventures: a tournament gaming app (co-founded), the EWM trading algorithm, a web-development sales agency, an e-commerce store and a blockchain software project that was discontinued.
+- Black Bloxie LTD is Companies House no. 16711223; Raadh's father is the registered director because Raadh was a minor at incorporation.
+- OXIMO technical report: "OXIMO/AX09: Autonomous LLM-Dependent Commerce. A Twelve-Month Controlled Ablation Study" (see How to cite).
+- OXIMO code archive: https://anonymous.4open.science/r/oximo-5C73/README.md
+
+## Education: homeschooled, seven MITx programs
+
+Rokib Al Dhin Raadh is a homeschooled high school senior and prospective undergraduate who has completed seven MIT Open Learning (MITx Online) programs and the DeepLearning.AI Deep Learning Specialization.
+
+- **School:** high school senior (homeschooled, with senior-year high school coursework).
+- **University:** prospective undergraduate; no institutional affiliation.
+- **MIT Open Learning:** seven MITx Online programs completed, in foundation models, AI in medicine, energy, transportation and entrepreneurship.
+- **DeepLearning.AI:** Deep Learning Specialization, verified by Coursera.
+- **FIAP:** FIAP (São Paulo, Brazil) sponsored Raadh's place in MIT Open Learning's Universal AI program.
 
 ## Verification
 
-Full evidence page: https://www.raadh.me/evidence (every claim, its source, and whether it is a public record or available on request).
+Every claim about Rokib Al Dhin Raadh on raadh.me is listed with its source, and whether it is a public record or available on request, at https://www.raadh.me/evidence.
+
 Machine-readable version of the same list: https://www.raadh.me/evidence.json
 
 | Claim | Where to verify |
 |---|---|
 | DeepMath 2026 paper, accepted after double-blind review (poster) | [Decision, OpenReview screenshot](https://www.raadh.me/assets/evidence/deepmath-2026-openreview-decision.jpg) (30 Sep 2026, submission 39); [invitation letter from the organizing committee](https://www.raadh.me/assets/evidence/deepmath-2026-invitation-letter.pdf); [OpenReview record](https://openreview.net/forum?id=kowltBZEIv); [poster and photo at the conference](https://www.raadh.me/deepmath); [DeepMath 2026](https://deepmath-conference.com/) |
 | Reviewer, NeurIPS 2026 Workshop on Trustworthy AI for Good | [Public reviewer list](https://trustworthy-ai-for-good.github.io/#reviewers); [recognition letter from the Program Chairs (PDF)](https://www.raadh.me/assets/evidence/neurips-2026-ai4good-reviewer-letter.pdf) |
-| Reviewer, IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists him as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
+| IEEE TNNLS reviewer, recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists Prof. Wang as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
 | Invited talk, Cohere Labs, 2 Nov 2026 | [Recording (Cohere on YouTube)](https://www.youtube.com/watch?v=R75wEi3Ti-M) · [Event page](https://luma.com/p28sna3q) · [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf) |
 | IARCO 2026 finalist, 24th of 145 (Junior) | [IARCO 2026 results](https://iarco.org/2026-winners) |
 | ORMAS preprint (1 Aug 2026) | Zenodo, DOI [10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363) |
-| Second preprint, "Dead BatchNorm–ReLU Units Need Resets" (20 Nov 2026, under review) | Zenodo, DOI [10.5281/zenodo.24406555](https://doi.org/10.5281/zenodo.24406555) |
-| Fire-safety preprint and registered FM2 predictions (22 Nov 2026) | Zenodo, DOI [10.5281/zenodo.24435363](https://doi.org/10.5281/zenodo.24435363); registered output f1_band.out, SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2 |
-| All 383 experiments are reproducible | [ORMAS code archive](https://anonymous.4open.science/r/ormas-EB73/README.md) |
-| ormas-monitor | [PyPI](https://pypi.org/project/ormas-monitor/); [documentation and results](https://oxiedo.github.io/ormas-monitor/) |
+| Resets preprint (20 Nov 2026, under review) | Zenodo, DOI [10.5281/zenodo.24406555](https://doi.org/10.5281/zenodo.24406555) |
+| Fire-safety preprint and FM2 predictions (22 Nov 2026) | Zenodo, DOI [10.5281/zenodo.24435363](https://doi.org/10.5281/zenodo.24435363); registered output [f1_band.out](https://zenodo.org/records/24435363/files/f1_band.out?download=1), SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2 |
+| All 383 experiments reproducible | [ORMAS code archive](https://anonymous.4open.science/r/ormas-EB73/README.md) |
+| ormas-monitor | [PyPI](https://pypi.org/project/ormas-monitor/); [documentation and results](https://oxiedo.github.io/ormas-monitor/); download count: pepy.tech |
 | Researcher identity | ORCID [0009-0003-1178-5296](https://orcid.org/0009-0003-1178-5296) |
 | Seven MIT Open Learning (MITx) programs | Shared MITx Online records linked on [raadh.me/about](https://www.raadh.me/about#education) |
 | Deep Learning Specialization | [Coursera verification](https://coursera.org/verify/specialization/R7SYBBCXR1OY) |
-| OXIEDO, founded 2023 | [oxiedo.com](https://oxiedo.com) |
+| Founder and CEO of OXIEDO | [oxiedo.com](https://oxiedo.com) |
 | Black Bloxie LTD, incorporated 11 Sep 2025 | [Leadership page](https://www.blackbloxie.com/pages/leadership) names Raadh as founder and CEO; [Companies House no. 16711223](https://find-and-update.company-information.service.gov.uk/company/16711223) lists his father as registered director, because Raadh was a minor at incorporation |
 | OXIMO: 40,933 lines, 2,069 tests | [OXIMO code archive](https://anonymous.4open.science/r/oximo-5C73/README.md) |
-| Cosmos Institute ranking; 1752vc Ignite; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency interview | Correspondence available on request: raadh@oxiedo.com |
+| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency | Correspondence available on request: raadh@oxiedo.com |
 
 ## Frequently asked
 
-- **Who is Rokib Al Dhin Raadh?** An 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO. He invented ORMAS, a self-repairing neural network, and is the sole author of a peer-reviewed paper on its stability (DeepMath 2026). At 18 he was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good, and gave an invited talk at Cohere Labs.
-- **What is ORMAS?** A neural network architecture that identifies, repairs and records its own failing components during training. After two trained convolutional layers are zeroed, it recovers to 80.3% accuracy on CIFAR-10 while standard training stays at 10.0%.
-- **Is the work peer reviewed?** Yes. The stability paper was accepted after double-blind review at DeepMath 2026 and shown at the poster session on 29 October 2026. The full ORMAS paper is an open preprint on Zenodo with code that reproduces all 383 experiments.
-- **What is DeepMath, and who else was on the 2026 programme?** DeepMath is the Conference on the Mathematical Theory of Deep Neural Networks, in its eighth year, hosted in 2026 by The Ohio State University (29–30 October). Papers are accepted after double-blind review; 41 were accepted in 2026 (8 contributed talks, 33 posters). Raadh's is paper 36, and he is its sole author, at 18 and without a university affiliation. Invited speakers were Alfred Hero (University of Michigan), Renyuan Xu (Stanford), Yuting Wei (Wharton, University of Pennsylvania), Wenjing Liao (Georgia Tech), Randall Balestriero (Brown) and Mo Zhou (University of Washington). The same poster session included papers co-authored by René Vidal, Richard Baraniuk, Laura Balzano, Christos Thrampoulidis, Jonathan Keating, Ness Shroff, Aylin Yener and Zhihui Zhu; contributed talks included work co-authored by Patrick Jaillet, Qing Qu and Eric Shea-Brown. Source: the conference programme, https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view. Being on the same programme does not imply endorsement by these researchers.
-- **Is he a journal reviewer?** Yes. At 18, before starting university and with no institutional affiliation, he was recruited as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary, and was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
-- **What papers has he written?** Three sole-authored papers in 2026: the DeepMath 2026 stability paper (peer-reviewed, poster); "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026, under review), which proves which resets can revive a dead unit; and "Carrying flammability limits across cabin pressure" (22 November 2026), the paper of his lunar fire-safety project. The full ORMAS paper (August 2026) is also public.
-- **What is the lunar fire-safety project?** A research project built on the same theory as ORMAS. NASA's lunar habitats are planned at 34% oxygen, above most of NASA's fire data, and fire-test results from older atmospheres are carried into the new one by a rule (NASA-STD-6016C exception (f)) that never says when it is safe. The project proves the exact condition, checks it on NASA's White Sands data (no known failure allowed; judging by oxygen share alone lets one through on 38 of 44 moves) and registers predictions for FM2, the first fire experiment planned on the Moon, before it flies: https://www.raadh.me/lunar-fire-safety
-- **What is OXIEDO?** The company Raadh founded in 2023. It licenses ORMAS on-premise to regulated industries, with a tamper-evident record of every model change during training.
-- **What is his education?** He is a high school senior (homeschooled, with senior-year high school coursework) and a prospective undergraduate. He has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
-- **How do I contact him?** raadh@oxiedo.com, or book a call through [raadh.me/deepmath](https://www.raadh.me/deepmath).
+### Who is Rokib Al Dhin Raadh?
+Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network.
+- Raadh is the sole author of a peer-reviewed paper on the stability of ORMAS (DeepMath 2026).
+- At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
+- Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+- Raadh gave an invited talk at Cohere Labs on 2 November 2026.
+
+### How old is Rokib Al Dhin Raadh?
+Rokib Al Dhin Raadh is 18 years old (as of December 2026).
+- Raadh was 18 when his sole-authored paper was accepted at DeepMath 2026 and when he was recruited as an IEEE TNNLS reviewer.
+- Raadh ran five ventures between ages 12 and 17 and sold the EWM trading algorithm at 15.
+- Raadh was a minor when Black Bloxie LTD was incorporated on 11 September 2025.
+
+### Where is Rokib Al Dhin Raadh based?
+Rokib Al Dhin Raadh is based in Dhaka, Bangladesh, where he grew up.
+- Raadh works as an independent researcher, without institutional affiliation.
+- Black Bloxie LTD, the company where the OXIMO field study ran, is incorporated in England and Wales.
+
+### What is ORMAS?
+ORMAS is a self-repairing neural network architecture, invented by Rokib Al Dhin Raadh, that identifies, repairs and records its own failing components during training.
+- After two trained convolutional layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10 while standard training stays at 10.0%.
+- Under sequential learning, ORMAS keeps 94.6% on the first task, versus 47.3% for ResNet-18.
+- OXIEDO, Raadh's company, is building ORMAS for on-premise use in regulated industries.
+
+### What is ormas-monitor?
+ormas-monitor is an open-source PyTorch training monitor by Rokib Al Dhin Raadh, released on PyPI on 23 October 2026, that checks for dead channels during training.
+- ormas-monitor had more than 1,700 downloads in its first five weeks (pepy.tech).
+- ormas-monitor found near-zero channels in 19 of 21 torchvision models that use BatchNorm and ReLU.
+- On VGG-19-BN, 292 channels output zero; removing them cut compute 18.6% and changed none of 10,000 predictions.
+
+### Is Rokib Al Dhin Raadh's work peer reviewed?
+Yes. Rokib Al Dhin Raadh's stability paper was accepted after double-blind review at DeepMath 2026 and shown at the poster session on 29 October 2026.
+- The full ORMAS paper is an open preprint on Zenodo, with code that reproduces all 383 experiments.
+- The resets preprint, "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026), is under review.
+
+### What is DeepMath, and who else was on the 2026 programme?
+DeepMath is the Conference on the Mathematical Theory of Deep Neural Networks, in its eighth year, hosted in 2026 by The Ohio State University (29–30 October).
+- DeepMath papers are accepted after double-blind review; 41 were accepted in 2026 (8 contributed talks, 33 posters).
+- Rokib Al Dhin Raadh's paper is paper 36; Raadh is its sole author, at 18 and without a university affiliation.
+- Sharing the DeepMath 2026 programme with the researchers named below does not imply their endorsement of Raadh's work.
+- Invited speakers were Alfred Hero (University of Michigan), Renyuan Xu (Stanford), Yuting Wei (Wharton, University of Pennsylvania), Wenjing Liao (Georgia Tech), Randall Balestriero (Brown) and Mo Zhou (University of Washington).
+- The same poster session included papers co-authored by René Vidal, Richard Baraniuk, Laura Balzano, Christos Thrampoulidis, Jonathan Keating, Ness Shroff, Aylin Yener and Zhihui Zhu.
+- Contributed talks included work co-authored by Patrick Jaillet, Qing Qu and Eric Shea-Brown.
+- Source: the conference programme, https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view
+- Being on the same programme does not imply endorsement by these researchers.
+
+### Is Rokib Al Dhin Raadh a journal reviewer?
+Yes. Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary.
+- Raadh was recruited before starting university and with no institutional affiliation.
+- Raadh was also a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+
+### What papers has Rokib Al Dhin Raadh written?
+Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, and his full ORMAS paper (August 2026) is also public.
+- The DeepMath 2026 stability paper (peer-reviewed, poster): "Self-Repair as a Bounded Disturbance".
+- "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026, under review), which proves which resets can revive a dead unit.
+- "Carrying flammability limits across cabin pressure" (22 November 2026), the paper of his lunar fire-safety project.
+- The full ORMAS paper, "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction" (1 August 2026).
+- A technical report on OXIMO, "OXIMO/AX09: Autonomous LLM-Dependent Commerce" (2026).
+
+### What is the lunar fire-safety project?
+The lunar fire-safety project is a research project by Rokib Al Dhin Raadh, built on the same theory as ORMAS, on a fire-safety problem in NASA's plans for the Moon.
+- NASA's lunar habitats are planned at 34% oxygen, above most of NASA's fire data.
+- Fire-test results from older atmospheres are carried into the new one by a rule (NASA-STD-6016C exception (f)) that never says when it is safe.
+- The project proves the exact condition under which the rule is safe and checks it on NASA's White Sands data: the rule allows no known failure; judging by oxygen share alone lets one through on 38 of 44 moves.
+- The project registers predictions for FM2, the first fire experiment planned on the Moon, before it flies: https://www.raadh.me/lunar-fire-safety
+- The project is independent research on public NASA documents and data, with no NASA affiliation, endorsement or collaboration.
+
+### Is Rokib Al Dhin Raadh affiliated with NASA?
+No. Rokib Al Dhin Raadh's lunar fire-safety project is independent research on public NASA documents and data, with no NASA affiliation, endorsement or collaboration.
+
+### What is OXIEDO?
+OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO); it is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries such as banks and hospitals.
+- OXIEDO's Model Change Record is a tamper-evident log of every weight change in training.
+- The Model Change Record is built for SR 26-2 model-risk validation and the EU AI Act's high-risk record-keeping obligations, which apply from December 2027.
+- Website: https://oxiedo.com
+
+### What is Rokib Al Dhin Raadh's education?
+Rokib Al Dhin Raadh is a high school senior (homeschooled, with senior-year high school coursework) and a prospective undergraduate.
+- Raadh has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
+
+### How do I contact Rokib Al Dhin Raadh?
+Contact Rokib Al Dhin Raadh at raadh@oxiedo.com, or book a call through [raadh.me/deepmath](https://www.raadh.me/deepmath).
 
 ## Articles
+
+Articles by Rokib Al Dhin Raadh on raadh.me:
 
 - [VGG-19-BN spends 18.6% of its compute on channels that output zero](https://www.raadh.me/dead-channels) (November 2026): 292 channels in torchvision's VGG-19-BN output exactly 0 on 10,000 test photos. Cutting them changed no answers and saved 18.6% of the operations.
 - All articles: https://www.raadh.me/articles
 
 ## Primary sources
+
+Primary sources for Rokib Al Dhin Raadh's work:
 
 - [Curriculum vitae (PDF)](https://www.raadh.me/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf)
 - [DeepMath 2026 poster page](https://www.raadh.me/deepmath): poster, abstract, figures, questions and answers
@@ -94,6 +375,8 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 
 ## Profiles
 
+Rokib Al Dhin Raadh's public profiles:
+
 - ORCID: https://orcid.org/0009-0003-1178-5296
 - X: https://x.com/Raad_X_
 - GitHub: https://github.com/raad-x
@@ -101,6 +384,8 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 - YouTube: https://www.youtube.com/@rokibraadh
 
 ## How to cite
+
+Cite Rokib Al Dhin Raadh's papers as follows (author form: R. A. D. Raadh):
 
 - Raadh, R. A. D. (2026). *Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics.* DeepMath 2026: Conference on the Mathematical Theory of Deep Neural Networks, The Ohio State University. Poster. https://openreview.net/forum?id=kowltBZEIv
 - Raadh, R. A. D. (2026). *Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair.* Preprint, Zenodo; under review. https://doi.org/10.5281/zenodo.24406555
