@@ -19,7 +19,10 @@ export default function ArticlesPage() {
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
           <h1>Articles</h1>
-          <p>Research notes by Rokib Al Dhin Raadh.</p>
+          <p>
+            Research notes by Rokib Al Dhin Raadh, an independent AI researcher in Dhaka, on neural network training and
+            the tools he builds, newest first.
+          </p>
         </div>
       </section>
 

@@ -492,6 +492,27 @@
   .rx .ux-research .uxr-toc-sub a { font-size: 12.5px; padding-top: 3px; padding-bottom: 3px; }
 }
 
+/* ── summary first: the one-sentence answer under the page title ─────────
+   Shared by /research, /deepmath and the article pages (all load this file).
+   The lead is the sentence search engines and assistants quote, so it reads a
+   step louder than the paragraph after it. */
+.rx .rx-page-head .uxr-head-lead { color: var(--rx-ink); font-size: 20px; line-height: 1.6; }
+.rx .rx-page-head .uxr-head-lead + p { margin-top: 14px; }
+@media (max-width: 720px) {
+  .rx .rx-page-head .uxr-head-lead { font-size: 17.5px; }
+}
+
+/* A summary line above a figure, table, proof or Q&A block. */
+.ux-research .uxr-sum { font-size: 16.5px; line-height: 1.65; color: var(--rx-ink); font-weight: 600; max-width: var(--uxr-measure); margin: 0 0 18px; }
+
+/* Numbered reading list (a sentence that was a list in disguise). */
+.ux-research .uxr-list.is-num { counter-reset: uxr-li; }
+.ux-research .uxr-list.is-num li { counter-increment: uxr-li; padding-left: 30px; }
+.ux-research .uxr-list.is-num li::before {
+  content: counter(uxr-li); top: .3em; left: 0; width: auto; height: auto; background: none;
+  font-family: var(--rx-mono); font-size: 12.5px; line-height: 1.5; color: var(--rx-teal);
+}
+
 /* phones: size tables to their content so the figures appear in the first view */
 @media (max-width: 720px) {
   .ux-research .uxr-table,

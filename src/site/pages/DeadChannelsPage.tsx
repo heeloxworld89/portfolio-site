@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SiteLayout from "../SiteLayout";
+import KeyFacts from "../KeyFacts";
 import { OnThisPage, useActiveSection, type TocItem } from "../OnThisPage";
 import "../ux/research.css";
 import "../ux/article.css";
@@ -117,11 +118,56 @@ export default function DeadChannelsPage() {
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
           <h1>VGG-19-BN spends 18.6% of its compute on channels that output zero</h1>
-          <p>Rokib Al Dhin Raadh · Independent researcher, Dhaka · November 2026</p>
+          <p className="uxr-head-lead">
+            torchvision&apos;s pretrained VGG-19-BN has 292 convolutional channels that output exactly 0 on all 10,000 test
+            photos; removing them cuts 18.6% of the operations per image and changes none of the 10,000 answers.
+          </p>
+          <p className="art-byline">Rokib Al Dhin Raadh · Independent researcher, Dhaka · November 2026</p>
         </div>
       </section>
 
       <div className="rx-deep ux-research ux-art">
+        <div className="rx-wrap">
+          <KeyFacts
+            id="dc-takeaways"
+            title="Key takeaways"
+            items={[
+              {
+                k: "Finding",
+                v: "292 of 5,504 convolutional channels in torchvision's pretrained VGG-19-BN output exactly 0 on all 10,000 ImageNetV2 test photos.",
+              },
+              {
+                k: "Removal",
+                v: "Cutting those 292 channels reduced operations per image by 18.6% (19.63 to 15.98 GMACs) and changed 0 of 10,000 predictions.",
+              },
+              {
+                k: "Control test",
+                v: "Switching off 292 randomly chosen live channels instead changed 499 of 500 answers and dropped top-1 accuracy from 57.2% to under 1%.",
+              },
+              {
+                k: "Other models",
+                v: "19 of the 21 torchvision models with BatchNorm → ReLU had at least one flagged channel; ResNet-50 has one.",
+              },
+              {
+                k: "Tool",
+                v: <>ormas-monitor, free under Apache-2.0 and run locally, finds these channels in a saved model with one command, in about 2 seconds (<a href={L.tool} {...ext}>code and results</a>).</>,
+              },
+              {
+                k: "Proven",
+                v: <>Theorem 2 of the <Link to="/deepmath">DeepMath 2026 paper</Link>: a Conv → BatchNorm → ReLU channel with an exactly zero filter or scale and a shift at or below 0 can never be revived by SGD or AdamW, under stated conditions.</>,
+              },
+              {
+                k: "Measured, not proven",
+                v: "The torchvision channels are tiny, not exactly zero, so the proof does not cover them; for them, the evidence is the measurements.",
+              },
+              {
+                k: "Limits",
+                v: "Only VGG-19-BN was cut and compared, speed (11–18% faster) comes from one laptop CPU, and nothing was measured on NVIDIA GPUs.",
+              },
+            ]}
+            note="The full article, with every table, the test method and what it does not show, follows below."
+          />
+        </div>
         <div className="rx-wrap uxr-layout">
           <aside className="uxr-rail">
             <OnThisPage toc={TOC} active={active} foldOnPhone />
