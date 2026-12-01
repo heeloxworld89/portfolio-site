@@ -18,7 +18,7 @@ Last updated: 1 December 2026.
 - **Headline result:** After two trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).
 - **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
-- **Talks:** Raadh gave an invited talk at Cohere Labs (2 November 2026) and has an upcoming invited talk at DLCT, ML Collective (4 December 2026).
+- **Talks:** Raadh gave an invited talk at Cohere Labs (2 November 2026) and is invited to speak at ML Collective's DLCT reading group (4 December 2026).
 - **Company:** Raadh's company OXIEDO is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
@@ -125,7 +125,7 @@ Details:
 
 ormas-monitor is an open-source training monitor for PyTorch by Rokib Al Dhin Raadh, released on PyPI on 23 October 2026, that implements the DeepMath paper's dead-channel result as a runtime check.
 
-- **Downloads:** ormas-monitor had more than 1,700 downloads in its first five weeks (pepy.tech).
+- **Downloads:** ormas-monitor had more than 1,700 downloads on PyPI in its first five weeks, by the public pepy.tech counter (https://pepy.tech/projects/ormas-monitor).
 - **Features:** ormas-monitor provides per-layer alarms, optional repair and a tamper-evident log.
 - **Finding:** ormas-monitor found near-zero channels in 19 of 21 torchvision models that use BatchNorm and ReLU.
 - **VGG-19-BN:** 292 channels output zero; removing them cut compute 18.6% and changed none of 10,000 predictions.
@@ -164,7 +164,7 @@ Details:
 Rokib Al Dhin Raadh gave an invited talk at Cohere Labs on 2 November 2026 and is invited to speak at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
 
 - **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, Toronto, Canada.
-- **DLCT, ML Collective (upcoming, 4 December 2026):** invited talk, "Dead channels in published models".
+- **DLCT, ML Collective (upcoming, 4 December 2026):** invited talk, "Dead channels in published models: what you can prove, and what you can only measure", online.
 - **DeepMath 2026 (presented, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers.
 
 Details:
@@ -172,6 +172,7 @@ Details:
 - Cohere Labs slides: https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf
 - Cohere Labs event page: https://luma.com/p28sna3q
 - The Cohere Labs talk covered why self-repairing training converges although its updates are not gradients, and where the proof stops.
+- DLCT (Deep Learning: Classics and Trends) is ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski: https://mlcollective.org/dlct/
 - The DLCT talk is scheduled for 4 December 2026 and had not yet taken place on 1 December 2026.
 - Other researchers on the DeepMath 2026 programme are listed in the DeepMath 2026 section above and in the questions below.
 
@@ -182,8 +183,8 @@ Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, th
 - **IARCO 2026:** Raadh was an IARCO 2026 finalist, ranked 24th of 145 in the Junior division.
 - **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
 - **Cohere Labs:** Raadh is an invited member of the Cohere Labs research community, which described ORMAS as showing "remarkable initiative in ML safety and auditability".
-- **Lightcone Research Fellowship:** Raadh was shortlisted (UC Berkeley BIDS and CNRS); more than 350 applicants, fewer than 10 places.
-- **The Residency (San Francisco):** Raadh was invited to interview for The Residency in November 2026 and reached the final round.
+- **Lightcone Research Fellowship:** Raadh was shortlisted for the Lightcone Research Fellowship (UC Berkeley BIDS and CNRS, backed by Eric and Wendy Schmidt), from more than 350 applicants for fewer than 10 places.
+- **The Residency (San Francisco):** in November 2026 Raadh reached the final round of The Residency in San Francisco.
 - **Entrepreneur First:** Raadh was a finalist for The Bridge by Entrepreneur First (San Francisco).
 - **Freshmango:** OXIEDO was offered a place in the Freshmango accelerator.
 - **Onstage W26:** Raadh was invited to the Onstage W26 pre-pitch.
@@ -213,7 +214,7 @@ Details:
 
 Before ORMAS, Rokib Al Dhin Raadh built OXIMO, a multi-agent system of 40,933 lines of Python with 2,069 tests, and tested it for twelve months at Black Bloxie LTD.
 
-- **OXIMO:** a multi-agent system of 40,933 lines of Python with 2,069 tests (2023–2025, concluded).
+- **OXIMO:** a multi-agent system of 40,933 lines of Python with 2,069 tests.
 - **Black Bloxie LTD:** incorporated in England and Wales on 11 September 2025; Raadh is founder and CEO.
 - **Field study:** a twelve-month controlled study of OXIMO on a live e-commerce business; output fell 91% when the system was removed.
 - **Ventures:** Raadh ran five ventures between ages 12 and 17.
@@ -246,20 +247,21 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | DeepMath 2026 paper, accepted after double-blind review (poster) | [Decision, OpenReview screenshot](https://www.raadh.me/assets/evidence/deepmath-2026-openreview-decision.jpg) (30 Sep 2026, submission 39); [invitation letter from the organizing committee](https://www.raadh.me/assets/evidence/deepmath-2026-invitation-letter.pdf); [OpenReview record](https://openreview.net/forum?id=kowltBZEIv); [poster and photo at the conference](https://www.raadh.me/deepmath); [DeepMath 2026](https://deepmath-conference.com/) |
 | Reviewer, NeurIPS 2026 Workshop on Trustworthy AI for Good | [Public reviewer list](https://trustworthy-ai-for-good.github.io/#reviewers); [recognition letter from the Program Chairs (PDF)](https://www.raadh.me/assets/evidence/neurips-2026-ai4good-reviewer-letter.pdf) |
 | IEEE TNNLS reviewer, recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists Prof. Wang as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
+| Invited talk, Deep Learning: Classics and Trends (ML Collective), 4 Dec 2026 (upcoming) | [DLCT](https://mlcollective.org/dlct/); invitation available on request: raadh@oxiedo.com |
 | Invited talk, Cohere Labs, 2 Nov 2026 | [Recording (Cohere on YouTube)](https://www.youtube.com/watch?v=R75wEi3Ti-M) · [Event page](https://luma.com/p28sna3q) · [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf) |
 | IARCO 2026 finalist, 24th of 145 (Junior) | [IARCO 2026 results](https://iarco.org/2026-winners) |
 | ORMAS preprint (1 Aug 2026) | Zenodo, DOI [10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363) |
 | Resets preprint (20 Nov 2026, under review) | Zenodo, DOI [10.5281/zenodo.24406555](https://doi.org/10.5281/zenodo.24406555) |
 | Fire-safety preprint and FM2 predictions (22 Nov 2026) | Zenodo, DOI [10.5281/zenodo.24435363](https://doi.org/10.5281/zenodo.24435363); registered output [f1_band.out](https://zenodo.org/records/24435363/files/f1_band.out?download=1), SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2 |
 | All 383 experiments reproducible | [ORMAS code archive](https://anonymous.4open.science/r/ormas-EB73/README.md) |
-| ormas-monitor | [PyPI](https://pypi.org/project/ormas-monitor/); [documentation and results](https://oxiedo.github.io/ormas-monitor/); download count: pepy.tech |
+| ormas-monitor, 1,700+ downloads | [PyPI](https://pypi.org/project/ormas-monitor/); [download counter (pepy.tech)](https://pepy.tech/projects/ormas-monitor); [documentation and results](https://oxiedo.github.io/ormas-monitor/) |
 | Researcher identity | ORCID [0009-0003-1178-5296](https://orcid.org/0009-0003-1178-5296) |
 | Seven MIT Open Learning (MITx) programs | Shared MITx Online records linked on [raadh.me/about](https://www.raadh.me/about#education) |
 | Deep Learning Specialization | [Coursera verification](https://coursera.org/verify/specialization/R7SYBBCXR1OY) |
 | Founder and CEO of OXIEDO | [oxiedo.com](https://oxiedo.com) |
 | Black Bloxie LTD, incorporated 11 Sep 2025 | [Leadership page](https://www.blackbloxie.com/pages/leadership) names Raadh as founder and CEO; [Companies House no. 16711223](https://find-and-update.company-information.service.gov.uk/company/16711223) lists his father as registered director, because Raadh was a minor at incorporation |
 | OXIMO: 40,933 lines, 2,069 tests | [OXIMO code archive](https://anonymous.4open.science/r/oximo-5C73/README.md) |
-| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency | Correspondence available on request: raadh@oxiedo.com |
+| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency final round; Lightcone shortlist | Correspondence available on request: raadh@oxiedo.com |
 
 ## Frequently asked
 
@@ -269,6 +271,7 @@ Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the 
 - At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
 - Raadh gave an invited talk at Cohere Labs on 2 November 2026.
+- Raadh is invited to speak at ML Collective's Deep Learning: Classics and Trends on 4 December 2026 (upcoming).
 
 ### How old is Rokib Al Dhin Raadh?
 Rokib Al Dhin Raadh is 18 years old (as of December 2026).
@@ -289,7 +292,7 @@ ORMAS is a self-repairing neural network architecture, invented by Rokib Al Dhin
 
 ### What is ormas-monitor?
 ormas-monitor is an open-source PyTorch training monitor by Rokib Al Dhin Raadh, released on PyPI on 23 October 2026, that checks for dead channels during training.
-- ormas-monitor had more than 1,700 downloads in its first five weeks (pepy.tech).
+- ormas-monitor had more than 1,700 downloads on PyPI in its first five weeks, by the public pepy.tech counter.
 - ormas-monitor found near-zero channels in 19 of 21 torchvision models that use BatchNorm and ReLU.
 - On VGG-19-BN, 292 channels output zero; removing them cut compute 18.6% and changed none of 10,000 predictions.
 

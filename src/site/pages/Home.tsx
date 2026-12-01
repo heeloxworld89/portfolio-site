@@ -20,8 +20,8 @@ const marks: Mark[] = [
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
-  { name: "1752vc Ignite", logo: L + "1752vc.png", tag: "Top 1%", note: "OXIEDO accepted to Ignite from the top 1% of applicants; investment discussions ongoing" },
-  { name: "500 Global", logo: L + "500-global.svg", tag: "Investment discussions", note: "In investment discussions with OXIEDO" },
+  { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited to speak at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
+  { name: "The Residency", word: "Residency", tag: "Final round", note: "Final round of The Residency, a three-month residency in San Francisco for deep-tech founders and researchers" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
   { name: "FIAP", logo: L + "fiap.svg", tag: "Member", note: "Member of FIAP, São Paulo; sponsored for MIT Open Learning’s Universal AI program" },
   { name: "Freshmango", logo: L + "freshmango.png", tag: "Offer", note: "Offered a place in the Freshmango accelerator" },
@@ -116,7 +116,7 @@ export default function Home() {
             </div>
             <p>
               Accepted at DeepMath after double-blind review, a reviewer for IEEE TNNLS and NeurIPS 2026, invited to speak at Cohere
-              Labs, ranked highest by the Cosmos Institute and taken into 1752vc Ignite from the top 1% of applicants.
+              Labs and at ML Collective&rsquo;s DLCT, and ranked highest by the Cosmos Institute.
             </p>
           </div>
           <ul className="rx-logos">
@@ -195,8 +195,8 @@ export default function Home() {
               He grew up in Dhaka, Bangladesh. He developed ORMAS independently over 383 controlled experiments on a
               single GPU, released it as an open preprint with code that reproduces every result, and published{" "}
               <a href={links.monitor} target="_blank" rel="noreferrer">ormas-monitor</a>, an open training monitor based on
-              the DeepMath result. OXIEDO, which he founded in 2023, licenses ORMAS to regulated industries that need an
-              auditable record of what their models learned. Before ORMAS he built OXIMO, a 40,933-line multi-agent system,
+              the DeepMath result, downloaded more than 1,700 times. Through OXIEDO he is building ORMAS for regulated industries that
+              need an auditable record of what their models learned. Before ORMAS he built OXIMO, a 40,933-line multi-agent system,
               and founded five ventures between the ages of 12 and 17, selling the EWM trading algorithm for about $10,000
               at 15.
             </p>
@@ -228,7 +228,7 @@ export default function Home() {
             </div>
             <div className="rx-fig" role="listitem">
               <div className="rx-fig-v">2026</div>
-              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; IEEE TNNLS and NeurIPS reviewer; invited talk at Cohere Labs</div>
+              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; IEEE TNNLS and NeurIPS reviewer; invited talks at Cohere Labs and DLCT</div>
             </div>
           </div>
         </div>
@@ -237,7 +237,7 @@ export default function Home() {
       {/* ── news ─────────────────────────────────────────────────────── */}
       <section className="rx-sec" id="news">
         <div className="rx-wrap">
-          <h2 className="rx-label">News <small>updated November 2026</small></h2>
+          <h2 className="rx-label">News <small>updated December 2026</small></h2>
 
           <article className={recording ? "rx-dm-card has-video" : "rx-dm-card"}>
             <div className="rx-dm-main">
@@ -371,7 +371,7 @@ export default function Home() {
       {/* ── talks ────────────────────────────────────────────────────── */}
       <section className="rx-sec" id="talks">
         <div className="rx-wrap">
-          <h2 className="rx-label">Talks <small>Invited talk · poster · 2026</small></h2>
+          <h2 className="rx-label">Talks <small>Invited talks · poster · 2026</small></h2>
           <div className="ux-talks">
             {talks.map((t) => {
               const past = new Date(`${t.end}T23:59:59Z`).getTime() < BUILD_TIME;
@@ -384,7 +384,9 @@ export default function Home() {
                   </div>
                   <div className="ux-talk-body">
                     <div className="ux-talk-top">
-                      <span className="ux-talk-logo"><img src={t.logo} alt={t.host} loading="lazy" /></span>
+                      {t.logo
+                        ? <span className="ux-talk-logo"><img src={t.logo} alt={t.host} loading="lazy" /></span>
+                        : <span className="ux-talk-logo is-word" aria-label={t.host}>{t.mark}</span>}
                       <span className="ux-talk-k">
                         <span className={`ux-talk-state${past ? "" : " is-up"}`}>{past ? "Presented" : "Upcoming"}</span>
                         {t.kind} · {t.host}
@@ -413,12 +415,12 @@ export default function Home() {
 
           <article className="rx-work-hero">
             <div className="rx-work-hero-copy">
-              <div className="k">AI company · founded 2023 · Founder &amp; CEO</div>
+              <div className="k">AI company · Founder &amp; CEO</div>
               <h3>OXIEDO</h3>
               <p>
-                OXIEDO licenses ORMAS, the self-repairing neural network Raadh invented, for on-premise use in regulated
+                OXIEDO is building ORMAS, the self-repairing neural network Raadh invented, for on-premise use in regulated
                 industries. Each training run produces a tamper-evident record of model changes, for model-risk teams and
-                the EU AI Act&rsquo;s high-risk obligations. OXIEDO is in investment discussions with 500 Global and 1752vc.
+                the EU AI Act&rsquo;s high-risk obligations.
               </p>
               <div className="rx-btns">
                 <a className="rx-btn is-light" href={links.oxiedo} target="_blank" rel="noreferrer">oxiedo.com <Arrow /></a>
@@ -428,7 +430,7 @@ export default function Home() {
             <div className="rx-work-hero-stats">
               <div><b>ORMAS</b><span>On-premise licence</span></div>
               <div><b>Dec 2027</b><span>EU AI Act high-risk obligations</span></div>
-              <div><b>Top 1%</b><span>1752vc Ignite</span></div>
+              <div><b>1,700+</b><span>ormas-monitor downloads</span></div>
             </div>
           </article>
 
