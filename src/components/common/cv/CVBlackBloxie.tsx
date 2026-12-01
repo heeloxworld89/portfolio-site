@@ -171,7 +171,7 @@ export default function CVBlackBloxie() {
         .bb-rung-q { font-size: 18px; font-weight: 700; color: var(--pf-ink); margin: 0 0 8px; line-height: 1.4; }
         .bb-rung-a { font-size: 16px; line-height: 1.65; color: var(--pf-ink-2); margin: 0 0 12px; max-width: 75ch; }
         .bb-rung-v { display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 700; color: var(--pf-ink); margin: 0; padding-top: 10px; border-top: 1px solid var(--pf-border); }
-        .bb-rung-v::before { content: "Answer"; font-family: var(--rx-mono, ui-monospace, monospace); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink-3); flex-shrink: 0; }
+        .bb-rung-v::before { content: "Verdict"; font-family: var(--rx-mono, ui-monospace, monospace); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink-3); flex-shrink: 0; }
         .bb-rung.is-up .bb-rung-v { color: var(--pf-pos); }
         .bb-rung.is-final .bb-rung-v { color: var(--pf-accent); }
         @media (max-width: 640px) {

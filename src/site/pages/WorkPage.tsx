@@ -48,7 +48,7 @@ export default function WorkPage() {
           <div className="rx-field is-hero" aria-hidden="true" />
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">Work</h2>
-            <h1>OXIEDO, and the work that led to it.</h1>
+            <h1>Founder of OXIEDO. Building companies since the age of 12.</h1>
             <p>OXIEDO is a company building ORMAS, a self-repairing neural network, for on-premise use in banks, hospitals and other regulated industries; its founder and CEO is Rokib Al Dhin Raadh, who invented ORMAS.</p>
           </div>
         </section>
