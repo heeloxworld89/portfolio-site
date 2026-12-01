@@ -42,9 +42,10 @@ export const groups: Group[] = [
       },
       {
         claim: "ormas-monitor, an open training monitor for PyTorch (released 23 October 2026)",
-        detail: "Implements the dead-channel result from the DeepMath paper as a runtime check. Its published results report near-zero channels in 19 of the 21 torchvision models that use BatchNorm and ReLU, and an 18.6% compute reduction on VGG-19-BN that changed none of its top-1 predictions on 10,000 ImageNetV2 photos.",
+        detail: "Implements the dead-channel result from the DeepMath paper as a runtime check. Its published results report near-zero channels in 19 of the 21 torchvision models that use BatchNorm and ReLU, and an 18.6% compute reduction on VGG-19-BN that changed none of its top-1 predictions on 10,000 ImageNetV2 photos. More than 1,700 downloads on PyPI in its first five weeks, by the public pepy.tech counter.",
         source: [
           { label: "PyPI", href: links.monitor },
+          { label: "Download counter (pepy.tech)", href: links.monitorDownloads },
           { label: "Documentation and results", href: links.monitorDocs },
           { label: "Article: the VGG-19-BN test", href: "/dead-channels" },
         ],
@@ -126,8 +127,8 @@ export const groups: Group[] = [
     title: "Company and systems",
     rows: [
       {
-        claim: "Founder and CEO of OXIEDO (founded 2023)",
-        detail: "OXIEDO licenses ORMAS on-premise to regulated industries.",
+        claim: "Founder and CEO of OXIEDO",
+        detail: "OXIEDO is building ORMAS for on-premise use in regulated industries.",
         source: [{ label: "oxiedo.com", href: links.oxiedo }],
         status: "Public record",
       },
@@ -167,15 +168,15 @@ export const groups: Group[] = [
     id: "selection",
     title: "Selection and recognition, 2026",
     rows: [
+      { claim: "Invited talk, Deep Learning: Classics and Trends, ML Collective (4 December 2026)", detail: "Invitation from organizers Rosanne Liu and Jason Yosinski to present \"Dead channels in published models: what you can prove, and what you can only measure\" at ML Collective's weekly research reading group, running since 2018.", source: [{ label: "DLCT (ML Collective)", href: links.dlct }], status: "On request" },
       { claim: "Invited talk, Cohere Labs (2 November 2026)", detail: "Public event page from Cohere Labs listing him as speaker for \"When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training\".", source: [{ label: "Recording (Cohere on YouTube)", href: links.cohereRecording }, { label: "Event page (Luma)", href: links.cohereTalk }, { label: "Slides (PDF)", href: links.cohereSlides }], status: "Public record" },
       { claim: "Cohere Labs research community: invited member", detail: "Invitation from Cohere Labs, which described ORMAS as showing \"remarkable initiative in ML safety and auditability\".", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "IARCO 2026: finalist; ranked 24th of 145 in the Junior division", detail: "International Academic Research Competition 2026, for the research proposal \"Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs\". Score 147. The competition drew about 500 participants from 60 countries.", source: [{ label: "IARCO 2026 results", href: links.iarco }, { label: "IARCO 2026 finalist list", href: "https://iarco.org/2026-finalists" }], status: "Public record" },
       { claim: "Cosmos Institute: highest-ranked application in its 2026 review cycle", detail: "Correspondence from Cosmos Institute, which invited the work to its technical track.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
-      { claim: "1752vc Ignite: accepted from the top 1% of applicants", detail: "Acceptance correspondence from 1752vc. Investment discussions with 1752vc are ongoing.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
-      { claim: "500 Global: investment discussions with OXIEDO", detail: "Ongoing discussions following a first-round interview in October 2026.", status: "On request" },
       { claim: "Freshmango: offered a place in the accelerator", detail: "Offer correspondence from Freshmango.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "The Bridge by Entrepreneur First (San Francisco): finalist", detail: "Reached the final round after a first-round interview with Entrepreneur First in London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
-      { claim: "The Residency (San Francisco): invited to interview", detail: "The Residency, a three-month residency in San Francisco for founders and researchers, invited him to an interview in November 2026. Invitation correspondence.", status: "On request" },
+      { claim: "The Residency (San Francisco): final round", detail: "The Residency, a three-month residency in San Francisco for deep-tech founders and researchers, took him through its final round in November 2026. Correspondence.", status: "On request" },
+      { claim: "Lightcone Research Fellowship (UC Berkeley BIDS and CNRS, backed by Eric and Wendy Schmidt): shortlisted", detail: "Shortlisted from more than 350 applicants for fewer than 10 places, and invited to keep collaborating on the project. Correspondence.", status: "On request" },
       { claim: "Onstage W26: invited to the pre-pitch event", detail: "Invitation to the pre-pitch event in Central London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "FIAP (São Paulo, Brazil): member", detail: "FIAP sponsored his place in MIT Open Learning's Universal AI program.", status: "On request" },
     ],

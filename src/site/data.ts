@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-11-22b";
+export const CV_VERSION = "2026-12-01";
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -38,6 +38,8 @@ export const links = {
   iarco: "https://iarco.org/2026-winners",
   monitor: "https://pypi.org/project/ormas-monitor/",
   monitorDocs: "https://oxiedo.github.io/ormas-monitor/",
+  monitorDownloads: "https://pepy.tech/projects/ormas-monitor",
+  dlct: "https://mlcollective.org/dlct/",
   calendly: "https://calendly.com/raadh",
   posterPdf: "/assets/pdf/DeepMath2026_Poster_Raadh_A0.pdf?v=20261023",
   programme: "https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view",
@@ -60,6 +62,18 @@ export type NewsItem = { date: string; kind: string; title: string; body: string
 
 export const news: NewsItem[] = [
   {
+    date: "4 Dec 2026", kind: "Invited talk",
+    title: "Invited talk at Deep Learning: Classics and Trends (ML Collective)",
+    body: "Rosanne Liu and Jason Yosinski invited Raadh to present at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, running since 2018. The talk follows one question through three steps: building ORMAS, proving when self-repair is safe (the DeepMath paper), and measuring dead channels in published torchvision models.",
+    href: links.dlct,
+  },
+  {
+    date: "Dec 2026", kind: "Software",
+    title: "ormas-monitor passes 1,700 downloads",
+    body: "ormas-monitor, the open training monitor built on the DeepMath result, passed 1,700 downloads on PyPI in its first five weeks, by the public pepy.tech counter.",
+    href: links.monitorDownloads,
+  },
+  {
     date: "22 Nov 2026", kind: "Preprint",
     title: "Solving a fire-safety problem in NASA's plans for the Moon",
     body: "NASA's lunar habitats are planned to run at 34% oxygen, and NASA's own engineering review says it has limited fire data above 30%. Raadh's new research project, built on the same theory as ORMAS, gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, checks it against NASA's White Sands data for 22 materials (NASA's rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 moves), and registers predictions for FM2, which its team calls the first combustion experiments on another world, before it flies.",
@@ -78,8 +92,8 @@ export const news: NewsItem[] = [
   },
   {
     date: "Nov 2026", kind: "Selection",
-    title: "Invited to interview for The Residency in San Francisco",
-    body: "The Residency, a three-month residency in San Francisco for founders and researchers, invited Raadh to an interview.",
+    title: "Final round of The Residency in San Francisco",
+    body: "Raadh reached the final round of The Residency, a three-month residency in San Francisco for deep-tech founders and researchers.",
   },
   {
     date: "2 Nov 2026", kind: "Invited talk",
@@ -113,8 +127,8 @@ export const news: NewsItem[] = [
   },
   {
     date: "Sep 2026", kind: "Company",
-    title: "OXIEDO accepted to 1752vc Ignite from the top 1% of applicants",
-    body: "1752vc accepted OXIEDO to its Ignite programme from the top 1% of applicants, and the Freshmango accelerator offered a place. Raadh was a finalist for The Bridge by Entrepreneur First in San Francisco. OXIEDO is in investment discussions with 500 Global and 1752vc.",
+    title: "Freshmango offer; finalist for The Bridge by Entrepreneur First",
+    body: "The Freshmango accelerator offered OXIEDO a place, and Raadh was a finalist for The Bridge by Entrepreneur First in San Francisco.",
   },
   {
     date: "25 Sep 2026", kind: "Community",
@@ -145,6 +159,8 @@ export const news: NewsItem[] = [
 export type Talk = {
   id: string; start: string; end: string; day: string; month: string; time?: string;
   kind: string; host: string; logo: string; title: string; where: string; note: string;
+  /** Word mark shown instead of a logo image when `logo` is empty. */
+  mark?: string;
   href: string; hrefLabel: string;
   /** Slides (PDF), shown as a second link when present. */
   slides?: string;
@@ -169,6 +185,14 @@ export const talks: Talk[] = [
     href: "https://luma.com/p28sna3q", hrefLabel: "Event page",
     slides: links.cohereSlides,
     recording: links.cohereRecording,
+  },
+  {
+    id: "dlct-2026", start: "2026-12-04", end: "2026-12-04", day: "4", month: "Dec 2026", time: "10:00 PT",
+    kind: "Invited talk", host: "Deep Learning: Classics and Trends", logo: "", mark: "DLCT",
+    title: "Dead channels in published models: what you can prove, and what you can only measure",
+    where: "ML Collective, online",
+    note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. From a self-repairing network, to a theorem, to published models.",
+    href: links.dlct, hrefLabel: "Event page",
   },
 ];
 
@@ -239,7 +263,7 @@ export const pages = {
     title: "Rokib Al Dhin Raadh — AI Researcher, Founder of OXIEDO, Inventor of ORMAS",
     description:
       "Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO. Sole-authored DeepMath 2026 paper; reviewer for IEEE TNNLS and NeurIPS 2026; Cohere Labs talk.",
-    image: "/og/home-v4.jpg",
+    image: "/og/home-v5.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/research": {
@@ -252,14 +276,14 @@ export const pages = {
   "/work": {
     title: "OXIEDO: Auditable AI Training — Founded by Rokib Al Dhin Raadh",
     description:
-      "OXIEDO, founded 2023 by Rokib Al Dhin Raadh, licenses ORMAS on-premise to regulated industries with a tamper-evident record of every weight change in training.",
-    image: "/og/work-v3.jpg",
+      "OXIEDO, founded by Rokib Al Dhin Raadh, is building ORMAS for on-premise use in regulated industries, with a tamper-evident record of every weight change in training.",
+    image: "/og/work-v5.jpg",
     imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, and the Model Change Record: a tamper-evident log of every weight change in training",
   },
   "/about": {
     title: "About Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
     description:
-      "Rokib Al Dhin Raadh, 18, AI researcher and founder of OXIEDO: DeepMath 2026 paper, NeurIPS 2026 workshop reviewer, Cohere Labs invited talk, 1752vc top 1%.",
+      "Rokib Al Dhin Raadh, 18, AI researcher and founder of OXIEDO: DeepMath 2026 paper, NeurIPS 2026 workshop reviewer, invited talks at Cohere Labs and DLCT.",
     image: "/og/about-v4.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
@@ -281,7 +305,7 @@ export const pages = {
     title: "Articles · Rokib Al Dhin Raadh",
     description:
       "Articles by Rokib Al Dhin Raadh, an independent AI researcher in Dhaka, on neural network training and the tools he builds.",
-    image: "/og/home-v4.jpg",
+    image: "/og/home-v5.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/dead-channels": {
