@@ -57,7 +57,7 @@ export default function Footer1(_props?: any) {
                 <div className="ft-inner">
                   <p className="ft-name">Rokib Al Dhin Raadh</p>
                   <p className="ft-role">
-                    18 · Founder &amp; CEO, OXIEDO · Building ORMAS and the company licensing it
+                    18 · Founder &amp; CEO, OXIEDO · Building ORMAS for regulated industries
                   </p>
 
                   <div className="ft-mails">

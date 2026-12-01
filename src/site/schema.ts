@@ -29,7 +29,7 @@ const person = {
     url: `${SITE}/assets/images/banner/header-left-user.jpg`,
     caption: "Rokib Al Dhin Raadh",
   },
-  description: `${DEFINITION} He developed ORMAS independently over 383 experiments on one RTX 3090. In November 2026 he published two more sole-authored papers: a follow-up proving which resets can revive a dead BatchNorm–ReLU unit, and a research project on a fire-safety problem in NASA's plans for the Moon. At 18 he was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS). He was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and gave an invited talk at Cohere Labs in November 2026. OXIEDO, founded in 2023, licenses ORMAS on-premise to regulated industries.`,
+  description: `${DEFINITION} He developed ORMAS independently over 383 experiments on one RTX 3090. In November 2026 he published two more sole-authored papers: a follow-up proving which resets can revive a dead BatchNorm–ReLU unit, and a research project on a fire-safety problem in NASA's plans for the Moon. At 18 he was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS). He was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and gave an invited talk at Cohere Labs in November 2026; in December 2026 he was invited to speak at ML Collective's Deep Learning: Classics and Trends. His open-source tool ormas-monitor has been downloaded more than 1,700 times. Through OXIEDO he is building ORMAS for on-premise use in regulated industries.`,
   disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
   jobTitle: "AI Researcher; Founder & CEO, OXIEDO",
   hasOccupation: [
@@ -67,7 +67,6 @@ const person = {
     "DeepMath 2026: sole-authored paper accepted after double-blind review (poster), Conference on the Mathematical Theory of Deep Neural Networks, The Ohio State University",
     "IARCO 2026: finalist, ranked 24th of 145 in the Junior division, International Academic Research Competition",
     "Cosmos Institute: highest-ranked application in its 2026 review cycle",
-    "1752vc Ignite: OXIEDO accepted from the top 1% of applicants (2026)",
     "The Bridge by Entrepreneur First, San Francisco: finalist (2026)",
   ],
   memberOf: [
@@ -124,11 +123,10 @@ const oxiedo = {
   url: links.oxiedo,
   email: `mailto:${links.founderEmail}`,
   contactPoint: { "@type": "ContactPoint", contactType: "founder", name: "Rokib Al Dhin Raadh", email: links.founderEmail, url: links.invest },
-  foundingDate: "2023",
   founder: ref("person"),
   employee: ref("person"),
   description:
-    "OXIEDO is a deep-tech AI company founded in 2023 by Rokib Al Dhin Raadh. It licenses ORMAS, his self-repairing neural network, on-premise to regulated industries, with the Model Change Record: a tamper-evident log of every weight change in a training run, for model-risk teams (SR 26-2) and the EU AI Act's high-risk obligations.",
+    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change in a training run, for model-risk teams (SR 26-2) and the EU AI Act's high-risk obligations.",
   knowsAbout: ["Auditable AI training", "AI model risk management", "EU AI Act compliance", "Self-repairing neural networks"],
   makesOffer: {
     "@type": "Offer",
