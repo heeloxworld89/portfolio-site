@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const VERSION = "v4";
+const VERSION = "v5";
 const dir = __dirname;
 const b64 = (f) => fs.readFileSync(path.join(dir, f)).toString("base64");
 const portrait = "data:image/webp;base64," + fs.readFileSync("public/assets/images/portrait.webp").toString("base64");
@@ -25,7 +25,7 @@ const cards = {
     k: "Founder & CEO, OXIEDO · Dhaka",
     name: true,
     t: "The 18-year-old founder of OXIEDO and inventor of ORMAS, the self-repairing neural network.",
-    chips: [["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"], ["1752vc", "Top 1%"]],
+    chips: [["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"], ["ormas-monitor", "1,700+ downloads"]],
     right: "portrait",
   },
   research: {
@@ -38,8 +38,8 @@ const cards = {
   work: {
     k: "Company · OXIEDO",
     h: "An audit trail for <em>what AI learned.</em>",
-    t: "OXIEDO licenses ORMAS to banks, hospitals and other regulated teams, on their own servers.",
-    chips: [["Founded", "2023"], ["OXIMO", "40,933 lines"], ["Black Bloxie", "12-month live study"]],
+    t: "OXIEDO is building ORMAS for banks, hospitals and other regulated teams, on their own servers.",
+    chips: [["ormas-monitor", "1,700+ downloads"], ["OXIMO", "40,933 lines"], ["Black Bloxie", "12-month live study"]],
     right: "company",
   },
   about: {

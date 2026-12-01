@@ -5,7 +5,7 @@ import OxidoVisualization from './OxidoVisualization';
 import CVSection from './CVSection';
 
 /* Bump on every deck recompile so browsers refetch rather than serving cache. */
-const DECK_VERSION = '2026-10-13d';
+const DECK_VERSION = '2026-12-01';
 
 /**
  * OXIEDO — the business.
@@ -43,7 +43,7 @@ export default function CVBusiness() {
       title="OXIEDO lets regulated industries train AI on data they already own."
       lead={
         <>
-          OXIEDO, founded by Raadh in 2023, licenses ORMAS on-premise to banks, hospitals and other
+          OXIEDO is building ORMAS for on-premise use at banks, hospitals and other
           regulated institutions. Their records are among the most valuable training data in existence, and
           most of it sits unused, because conventional models cannot account for what they learned from it.
           ORMAS writes that account during training: the <strong>Model Change Record</strong>, a
@@ -54,7 +54,7 @@ export default function CVBusiness() {
       }
       meta={[
         { k: 'Model', v: 'On-premise licence' },
-        { k: 'Founded', v: '2023' },
+        { k: 'ormas-monitor', v: '1,700+ downloads' },
         { k: 'Lead product', v: 'Model Change Record' },
         { k: 'Markets', v: 'Five regulated' },
       ]}
