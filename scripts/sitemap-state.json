@@ -1,43 +1,43 @@
 {
   "/": {
-    "lastmod": "2026-11-22",
-    "hash": "1c1d142192b1019c"
+    "lastmod": "2026-12-01",
+    "hash": "11a9dc47e2f5ae47"
   },
   "/research": {
-    "lastmod": "2026-11-22",
-    "hash": "cc5f3006fba69651"
+    "lastmod": "2026-12-01",
+    "hash": "42215475f300fcd4"
   },
   "/evidence": {
-    "lastmod": "2026-11-22",
-    "hash": "dcf0d39bc314d051"
+    "lastmod": "2026-12-01",
+    "hash": "d7a6704fcacc489d"
   },
   "/work": {
-    "lastmod": "2026-11-22",
-    "hash": "f281f0a42047688a"
+    "lastmod": "2026-12-01",
+    "hash": "bcbe04adb8a8aa10"
   },
   "/about": {
-    "lastmod": "2026-11-22",
-    "hash": "1180c4dab9bee8f9"
+    "lastmod": "2026-12-01",
+    "hash": "7bab68703c63f9fd"
   },
   "/deepmath": {
-    "lastmod": "2026-11-22",
-    "hash": "9f99d90445e55d99"
+    "lastmod": "2026-12-01",
+    "hash": "0ee7065ba791cfc6"
   },
   "/lunar-fire-safety": {
-    "lastmod": "2026-11-22",
-    "hash": "8d9c875efc01c6d3"
+    "lastmod": "2026-12-01",
+    "hash": "808a55c1f19c61f9"
   },
   "/dead-channels": {
-    "lastmod": "2026-11-05",
-    "hash": "a8b37450289f2776"
+    "lastmod": "2026-12-01",
+    "hash": "c61e4c23c8dacbbc"
   },
   "/articles": {
-    "lastmod": "2026-11-05",
-    "hash": "4a3d5b561ceefd1b"
+    "lastmod": "2026-12-01",
+    "hash": "e10753c766ebe6d6"
   },
   "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf": {
-    "lastmod": "2026-11-22",
-    "hash": "d8ebbbae9ab8a5bc"
+    "lastmod": "2026-12-01",
+    "hash": "bf1070bba78950dd"
   },
   "/assets/pdf/oxiedo_academic_research_paper.pdf": {
     "lastmod": "2026-09-26",
@@ -48,15 +48,15 @@
     "hash": "eab2c087ea8470db"
   },
   "/assets/pdf/oxiedo_pitch_deck.pdf": {
-    "lastmod": "2026-09-30",
-    "hash": "b9e62f53792f1fad"
+    "lastmod": "2026-12-01",
+    "hash": "271e794af3dc30d0"
   },
   "/llms.txt": {
-    "lastmod": "2026-11-22",
-    "hash": "53ffa1184d1a3c40"
+    "lastmod": "2026-12-01",
+    "hash": "c008051324cc7bdc"
   },
   "/llms-full.txt": {
-    "lastmod": "2026-11-22",
-    "hash": "a44d0c1e5179a967"
+    "lastmod": "2026-12-01",
+    "hash": "0e6611d548442830"
   }
 }

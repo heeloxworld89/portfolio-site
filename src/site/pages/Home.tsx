@@ -3,6 +3,7 @@ import SiteLayout from "../SiteLayout";
 import VideoFacade from "@/components/common/VideoFacade";
 import DeepMathRoom from "../DeepMathRoom";
 import PubThumb from "../PubThumb";
+import KeyFacts from "../KeyFacts";
 import { links, news, publications, talks, youtubeId } from "../data";
 import "../ux/home.css";
 
@@ -20,8 +21,8 @@ const marks: Mark[] = [
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
-  { name: "1752vc Ignite", logo: L + "1752vc.png", tag: "Top 1%", note: "OXIEDO accepted to Ignite from the top 1% of applicants; investment discussions ongoing" },
-  { name: "500 Global", logo: L + "500-global.svg", tag: "Investment discussions", note: "In investment discussions with OXIEDO" },
+  { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited to speak at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
+  { name: "The Residency", word: "Residency", tag: "Final round", note: "Final round of The Residency, a three-month residency in San Francisco for deep-tech founders and researchers" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
   { name: "FIAP", logo: L + "fiap.svg", tag: "Member", note: "Member of FIAP, São Paulo; sponsored for MIT Open Learning’s Universal AI program" },
   { name: "Freshmango", logo: L + "freshmango.png", tag: "Offer", note: "Offered a place in the Freshmango accelerator" },
@@ -37,13 +38,16 @@ const Arrow = () => (
 const ext = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" });
 
 export default function Home() {
-  const featured = news.find((n) => n.kind === "Invited talk") ?? news[0];
+  // The featured card below is written for the Cohere Labs talk (it holds the
+  // recording), so pick that item by its link rather than by kind: the upcoming
+  // DLCT talk is also an "Invited talk" and belongs in the list.
+  const featured = news.find((n) => n.href === links.cohereTalk) ?? news[0];
   const rest = news.filter((n) => n !== featured);
   const recording = youtubeId(links.cohereRecording);
   return (
     <SiteLayout>
       <div className="ux-home">
-      {/* ── hero ─────────────────────────────────────────────────────── */}
+      {/* ── hero: the one-sentence answer ────────────────────────────── */}
       <section className="rx-hero2 rx-hero3" id="home">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap rx-h2-grid">
@@ -52,15 +56,13 @@ export default function Home() {
               <span className="dot" aria-hidden="true" /> <b className="ux-age">18 years old</b> <i /> AI researcher <i className="rx-h2-hide" /> <span className="rx-h2-hide">Founder &amp; CEO, OXIEDO</span>
             </p>
             <h1>
-              Building neural networks that can account for what they learned.
+              <span className="ux-h1-name">Rokib Al Dhin Raadh</span>{" "}
+              is building neural networks that can account for what they learned.{" "}
               <span className="rx-h2-age">Peer-reviewed at <em>eighteen.</em></span>
             </h1>
-            <p className="rx-h2-sub">
-              Most AI models cannot account for what they learned. <b>OXIEDO</b> is changing that. Its engine, ORMAS,
-              finds its own broken parts, repairs them mid-training and writes a tamper-evident record of every change,
-              so banks and hospitals can train AI on the data they have been locked out of. Raadh built it at 18, on one
-              graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
-              Transactions on Neural Networks and Learning Systems recruited him as a reviewer.
+            <p className="rx-h2-sub ux-answer">
+              <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder
+              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network.
             </p>
             <div className="rx-btns">
               <Link className="rx-btn is-cta" to="/research">Read the research <Arrow /></Link>
@@ -91,10 +93,67 @@ export default function Home() {
             </figcaption>
           </figure>
         </div>
+      </section>
+
+      {/* ── at a glance: the key facts, then the way into the detail ─── */}
+      <div className="ux-glance">
         <div className="rx-wrap">
+          <KeyFacts
+            summary={
+              <>
+                In 2026, Rokib Al Dhin Raadh wrote three sole-authored papers, was recruited as a reviewer for IEEE
+                TNNLS, reviewed for a NeurIPS 2026 workshop and was invited to speak at Cohere Labs and DLCT.
+              </>
+            }
+            items={[
+              {
+                k: "Peer review",
+                v: <>Sole author of a peer-reviewed paper accepted after double-blind review at <Link to="/deepmath">DeepMath 2026</Link> (The Ohio State University); one of 41 accepted papers.</>,
+              },
+              {
+                k: "Journal reviewer",
+                v: <>Recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang (William &amp; Mary).</>,
+              },
+              {
+                k: "Workshop reviewer",
+                v: <>Reviewer for the <a href={links.neuripsReviewers} {...ext(links.neuripsReviewers)}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a> (Paris, 12 Dec 2026).</>,
+              },
+              {
+                k: "Talks",
+                v: <>Invited talk at Cohere Labs on 2 Nov 2026 (<a href={links.cohereRecording} {...ext(links.cohereRecording)}>recording</a>); invited to speak at ML Collective&rsquo;s <a href={links.dlct} {...ext(links.dlct)}>Deep Learning: Classics and Trends (DLCT)</a> on 4 Dec 2026.</>,
+              },
+              {
+                k: "Result",
+                v: <>After two trained layers are zeroed, <Link to="/research">ORMAS</Link> recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).</>,
+              },
+              {
+                k: "Software",
+                v: <><a href={links.monitor} {...ext(links.monitor)}>ormas-monitor</a>, an open-source PyTorch training monitor released on PyPI on 23 Oct 2026, had more than 1,700 downloads in its first five weeks (<a href={links.monitorDownloads} {...ext(links.monitorDownloads)}>pepy.tech</a>).</>,
+              },
+              {
+                k: "Papers",
+                v: <>Three sole-authored papers in 2026: the DeepMath paper, a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review) and a <Link to="/lunar-fire-safety">lunar fire-safety preprint</Link> (22 Nov).</>,
+              },
+              {
+                k: "Company",
+                v: <><a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a> is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
+              },
+              {
+                k: "Recognition",
+                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist, 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco.</>,
+              },
+              {
+                k: "Location and contact",
+                v: <>Dhaka, Bangladesh; <a href={`mailto:${links.email}`}>{links.email}</a>.</>,
+              },
+            ]}
+            note={<>Details follow below. Sources for each claim are on the <Link to="/evidence">evidence page</Link>.</>}
+          />
           <nav className="ux-jump" aria-label="On this page">
             <span className="ux-jump-k">On this page</span>
+            <a href="#recognition">Recognition</a>
             <a href="#publications">Publications</a>
+            <a href="#about">About</a>
             <a href="#news">News</a>
             <a href="#research">Research</a>
             <a href="#talks">Talks</a>
@@ -102,21 +161,22 @@ export default function Home() {
             <a href="#contact">Contact</a>
           </nav>
         </div>
-      </section>
+      </div>
 
-      {/* ── selected distinctions ────────────────────────────────────── */}
-      <section className="rx-sel" aria-labelledby="rx-sel-h">
+      {/* ── selected recognition ─────────────────────────────────────── */}
+      <section className="rx-sel" id="recognition" aria-labelledby="rx-sel-h">
         <div className="rx-wrap">
           <div className="rx-sel-head">
             <div>
-              <p className="rx-sel-eb">Recognition · 2026</p>
               <h2 id="rx-sel-h">
+                <span className="rx-sel-eb">Selected recognition · 2026</span>{" "}
                 Vetted by the rooms <em>that are hardest to enter.</em>
               </h2>
             </div>
             <p>
-              Accepted at DeepMath after double-blind review, a reviewer for IEEE TNNLS and NeurIPS 2026, invited to speak at Cohere
-              Labs, ranked highest by the Cosmos Institute and taken into 1752vc Ignite from the top 1% of applicants.
+              In 2026 Raadh was accepted at DeepMath after double-blind review, became a reviewer for IEEE TNNLS and
+              NeurIPS 2026, was invited to speak at Cohere Labs and at ML Collective&rsquo;s DLCT, and was ranked highest
+              by the Cosmos Institute.
             </p>
           </div>
           <ul className="rx-logos">
@@ -152,7 +212,7 @@ export default function Home() {
       {/* ── publications ─────────────────────────────────────────────── */}
       <section className="rx-sec" id="publications">
         <div className="rx-wrap">
-          <h2 className="rx-label">Publications <small>Peer-reviewed paper · preprint · report · proposal</small></h2>
+          <h2 className="rx-label">Papers and publications <small>Peer-reviewed paper · preprint · report · proposal</small></h2>
           <div className="rx-pubs">
             {publications.map((p) => (
               <div className="rx-pub has-thumb" key={p.title}>
@@ -174,32 +234,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── bio ──────────────────────────────────────────────────────── */}
-      <section className="rx-bio">
+      {/* ── bio: one-sentence lead, the record as a list, then the story ── */}
+      <section className="rx-sec rx-bio" id="about" aria-labelledby="about-h">
         <div className="rx-wrap">
+          <h2 className="rx-label" id="about-h">About Rokib Al Dhin Raadh <small>Biography · Dhaka, Bangladesh</small></h2>
           <div className="rx-bio-inner">
-            <p>
-              <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher and the founder and CEO of{" "}
-              <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a>. He invented{" "}
-              <Link to="/research">ORMAS</Link>, a self-repairing neural network that identifies, repairs and records its
-              own failures while it trains, and is the sole author of a paper on its stability, accepted at{" "}
-              <Link to="/deepmath">DeepMath 2026</Link> after double-blind review. He is a reviewer for IEEE Transactions on Neural Networks and Learning Systems,
-              was a reviewer for the{" "}
-              <a href={links.neuripsReviewers} target="_blank" rel="noreferrer">NeurIPS 2026 Workshop on Trustworthy AI for Good</a>{" "}
-              and gave an invited talk at Cohere Labs. His side project applies the same theory to{" "}
-              <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>: the exact rule for
-              carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions for the first fire
-              experiment on the lunar surface registered before it flies.
-            </p>
-            <p>
-              He grew up in Dhaka, Bangladesh. He developed ORMAS independently over 383 controlled experiments on a
-              single GPU, released it as an open preprint with code that reproduces every result, and published{" "}
-              <a href={links.monitor} target="_blank" rel="noreferrer">ormas-monitor</a>, an open training monitor based on
-              the DeepMath result. OXIEDO, which he founded in 2023, licenses ORMAS to regulated industries that need an
-              auditable record of what their models learned. Before ORMAS he built OXIMO, a 40,933-line multi-agent system,
-              and founded five ventures between the ages of 12 and 17, selling the EWM trading algorithm for about $10,000
-              at 15.
-            </p>
+            <div className="ux-bio-sum">
+              <p className="ux-bio-lead">
+                <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher, the founder and CEO of{" "}
+                <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a> and the inventor of{" "}
+                <Link to="/research">ORMAS</Link>, a self-repairing neural network that identifies, repairs and records
+                its own failures while it trains.
+              </p>
+              <ul className="ux-list ux-bio-list">
+                <li>
+                  Sole author of a paper on the stability of ORMAS, accepted at <Link to="/deepmath">DeepMath 2026</Link>{" "}
+                  after double-blind review.
+                </li>
+                <li>
+                  Reviewer for IEEE Transactions on Neural Networks and Learning Systems, recruited at 18 by Associate
+                  Editor Prof. Jindong Wang (William &amp; Mary).
+                </li>
+                <li>
+                  Reviewer for the{" "}
+                  <a href={links.neuripsReviewers} target="_blank" rel="noreferrer">NeurIPS 2026 Workshop on Trustworthy AI for Good</a>.
+                </li>
+                <li>Gave an invited talk at Cohere Labs.</li>
+                <li>
+                  Applies the same theory, in a side project, to{" "}
+                  <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>: the exact
+                  rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions for the first
+                  fire experiment on the lunar surface registered before it flies.
+                </li>
+              </ul>
+            </div>
+            <div className="ux-bio-story">
+              <p>
+                Most AI models cannot account for what they learned. <b>OXIEDO</b> is changing that. Its engine, ORMAS,
+                finds its own broken parts, repairs them mid-training and writes a tamper-evident record of every change,
+                so banks and hospitals can train AI on the data they have been locked out of. Raadh built it at 18, on one
+                graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
+                Transactions on Neural Networks and Learning Systems recruited him as a reviewer.
+              </p>
+              <p>
+                He grew up in Dhaka, Bangladesh. He developed ORMAS independently over 383 controlled experiments on a
+                single GPU, released it as an open preprint with code that reproduces every result, and published{" "}
+                <a href={links.monitor} target="_blank" rel="noreferrer">ormas-monitor</a>, an open training monitor based on
+                the DeepMath result, downloaded more than 1,700 times.
+              </p>
+              <p>
+                Through OXIEDO he is building ORMAS for regulated industries that need an auditable record of what their
+                models learned. Before ORMAS he built OXIMO, a 40,933-line multi-agent system, and founded five ventures
+                between the ages of 12 and 17, selling the EWM trading algorithm for about $10,000 at 15.
+              </p>
+            </div>
             <div className="rx-links">
               <a href={links.cv} target="_blank" rel="noreferrer">CV <Arrow /></a>
               <Link to="/deepmath">DeepMath poster <Arrow /></Link>
@@ -228,7 +316,7 @@ export default function Home() {
             </div>
             <div className="rx-fig" role="listitem">
               <div className="rx-fig-v">2026</div>
-              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; IEEE TNNLS and NeurIPS reviewer; invited talk at Cohere Labs</div>
+              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; IEEE TNNLS and NeurIPS reviewer; invited talks at Cohere Labs and DLCT</div>
             </div>
           </div>
         </div>
@@ -237,7 +325,7 @@ export default function Home() {
       {/* ── news ─────────────────────────────────────────────────────── */}
       <section className="rx-sec" id="news">
         <div className="rx-wrap">
-          <h2 className="rx-label">News <small>updated November 2026</small></h2>
+          <h2 className="rx-label">News <small>updated December 2026</small></h2>
 
           <article className={recording ? "rx-dm-card has-video" : "rx-dm-card"}>
             <div className="rx-dm-main">
@@ -261,7 +349,7 @@ export default function Home() {
                 can still converge, and exactly where the proof stops.
               </p>
               <p className="rx-dm-lede">
-                It came four days after the paper&rsquo;s poster session at <b>DeepMath 2026</b> at{" "}
+                The talk came four days after the paper&rsquo;s poster session at <b>DeepMath 2026</b> at{" "}
                 <b>The Ohio State University</b>, where it was shown alongside papers from Ren&eacute; Vidal&rsquo;s and
                 Richard Baraniuk&rsquo;s groups, and followed an invitation into the Cohere Labs research community,
                 which described ORMAS as showing &ldquo;remarkable initiative in ML safety and auditability.&rdquo;
@@ -310,22 +398,29 @@ export default function Home() {
       {/* ── research ─────────────────────────────────────────────────── */}
       <section className="rx-sec" id="research">
         <div className="rx-wrap">
-          <h2 className="rx-label">Research <small>ORMAS · self-repairing neural networks</small></h2>
+          <h2 className="rx-label">Research on ORMAS <small>Self-repairing neural networks</small></h2>
           <div className="rx-split">
             <div>
+              <p className="ux-lead">
+                <strong>ORMAS is a self-repairing neural network architecture that finds its own failing components
+                during training, repairs them without stopping and logs every repair with its cause.</strong>
+              </p>
               <p>
-                <strong>ORMAS is a self-repairing neural network architecture. It finds its own failing components
-                during training, repairs them without stopping and logs every repair with its cause.</strong> Standard
-                networks cannot say which of their parts failed. A single error signal updates every parameter at
-                once, so interpretability has worked from the outside, reconstructing a finished model&rsquo;s
+                Standard networks cannot say which of their parts failed. A single error signal updates every parameter
+                at once, so interpretability has worked from the outside, reconstructing a finished model&rsquo;s
                 behaviour after the fact.
               </p>
+              <h3 className="ux-sub">How ORMAS works</h3>
               <p>
                 ORMAS works from the inside. It bounds each node&rsquo;s path to the loss at four operations, so every
-                component can be measured while the network trains. Three signals run together: global
-                backpropagation, a per-node local loss through a shared bottleneck, and health-gated self-correction
-                that diagnoses a failing node, repairs it and logs the repair with its cause.
+                component can be measured while the network trains. Three signals run together:
               </p>
+              <ul className="ux-list">
+                <li>Global backpropagation.</li>
+                <li>A per-node local loss through a shared bottleneck.</li>
+                <li>Health-gated self-correction that diagnoses a failing node, repairs it and logs the repair with its cause.</li>
+              </ul>
+              <h3 className="ux-sub">The stability proof (DeepMath 2026)</h3>
               <p>
                 The DeepMath 2026 paper analyses this process with input-to-state stability. Bounded repairs keep
                 training within a computable radius of a local minimum, and bounded repairs alone cannot revive a dead
@@ -335,6 +430,7 @@ export default function Home() {
                 <a href={links.monitor} target="_blank" rel="noreferrer">ormas-monitor</a>, an open training monitor for
                 PyTorch.
               </p>
+              <h3 className="ux-sub">Follow-up: which resets revive a dead unit</h3>
               <p>
                 A follow-up paper (November 2026, under review) proves which resets can bring a dead unit back: for a
                 BatchNorm&ndash;ReLU unit the reset must rewrite the BatchNorm scale and shift, not only the filter, and
@@ -371,7 +467,11 @@ export default function Home() {
       {/* ── talks ────────────────────────────────────────────────────── */}
       <section className="rx-sec" id="talks">
         <div className="rx-wrap">
-          <h2 className="rx-label">Talks <small>Invited talk · poster · 2026</small></h2>
+          <h2 className="rx-label">Invited talks <small>Talks · poster · 2026</small></h2>
+          <p className="ux-sec-lead">
+            Raadh presented a poster at DeepMath 2026 on 29 Oct, gave an invited talk at Cohere Labs on 2 Nov and was
+            invited to speak at ML Collective&rsquo;s Deep Learning: Classics and Trends (DLCT) on 4 Dec 2026.
+          </p>
           <div className="ux-talks">
             {talks.map((t) => {
               const past = new Date(`${t.end}T23:59:59Z`).getTime() < BUILD_TIME;
@@ -384,7 +484,9 @@ export default function Home() {
                   </div>
                   <div className="ux-talk-body">
                     <div className="ux-talk-top">
-                      <span className="ux-talk-logo"><img src={t.logo} alt={t.host} loading="lazy" /></span>
+                      {t.logo
+                        ? <span className="ux-talk-logo"><img src={t.logo} alt={t.host} loading="lazy" /></span>
+                        : <span className="ux-talk-logo is-word" aria-label={t.host}>{t.mark}</span>}
                       <span className="ux-talk-k">
                         <span className={`ux-talk-state${past ? "" : " is-up"}`}>{past ? "Presented" : "Upcoming"}</span>
                         {t.kind} · {t.host}
@@ -409,16 +511,20 @@ export default function Home() {
       {/* ── company + earlier work ───────────────────────────────────── */}
       <section className="rx-sec" id="work">
         <div className="rx-wrap">
-          <h2 className="rx-label">Work <small>OXIEDO · OXIMO · Black Bloxie</small></h2>
+          <h2 className="rx-label">OXIEDO and earlier work <small>OXIEDO · OXIMO · Black Bloxie</small></h2>
+          <p className="ux-sec-lead">
+            Raadh is the founder and CEO of OXIEDO, which is building ORMAS for regulated industries; before ORMAS he
+            built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK e-commerce business.
+          </p>
 
           <article className="rx-work-hero">
             <div className="rx-work-hero-copy">
-              <div className="k">AI company · founded 2023 · Founder &amp; CEO</div>
+              <div className="k">AI company · Founder &amp; CEO</div>
               <h3>OXIEDO</h3>
               <p>
-                OXIEDO licenses ORMAS, the self-repairing neural network Raadh invented, for on-premise use in regulated
+                OXIEDO is building ORMAS, the self-repairing neural network Raadh invented, for on-premise use in regulated
                 industries. Each training run produces a tamper-evident record of model changes, for model-risk teams and
-                the EU AI Act&rsquo;s high-risk obligations. OXIEDO is in investment discussions with 500 Global and 1752vc.
+                the EU AI Act&rsquo;s high-risk obligations.
               </p>
               <div className="rx-btns">
                 <a className="rx-btn is-light" href={links.oxiedo} target="_blank" rel="noreferrer">oxiedo.com <Arrow /></a>
@@ -428,7 +534,7 @@ export default function Home() {
             <div className="rx-work-hero-stats">
               <div><b>ORMAS</b><span>On-premise licence</span></div>
               <div><b>Dec 2027</b><span>EU AI Act high-risk obligations</span></div>
-              <div><b>Top 1%</b><span>1752vc Ignite</span></div>
+              <div><b>1,700+</b><span>ormas-monitor downloads</span></div>
             </div>
           </article>
 

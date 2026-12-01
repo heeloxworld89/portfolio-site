@@ -4,6 +4,7 @@ import VideoFacade from '@/components/common/VideoFacade';
 import 'katex/dist/katex.min.css';
 import { BlockMath, InlineMath } from 'react-katex';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { links } from '@/site/data';
 import ResearchVisualization from './ResearchVisualization';
 import CVSection from './CVSection';
 
@@ -242,6 +243,20 @@ export default function CVResearch() {
           </p>
         </div>
 
+        <div className="uxr-venue">
+          <span className="uxr-venue-tag">Open source · PyPI · 23 Oct 2026</span>
+          <p className="uxr-venue-txt">
+            <strong>Software: ormas-monitor, the DeepMath result as a check you can run.</strong> ormas-monitor is an
+            open training monitor for PyTorch that implements the dead-channel result from the DeepMath paper as a runtime
+            check. Its published results report near-zero channels in 19 of the 21 torchvision models that use BatchNorm
+            and ReLU, and an 18.6% compute reduction on VGG-19-BN that changed none of its top-1 predictions on 10,000
+            ImageNetV2 photos. More than 1,700 downloads on PyPI in its first five weeks, by the public pepy.tech counter.{' '}
+            <a href={links.monitor} target="_blank" rel="noreferrer">PyPI</a> ·{' '}
+            <a href={links.monitorDownloads} target="_blank" rel="noreferrer">Download counter (pepy.tech)</a> ·{' '}
+            <a href="/dead-channels">Article: the VGG-19-BN test</a>
+          </p>
+        </div>
+
         <p className="uxr-role">
           <strong>Inventor and principal researcher, independent | 2024 – present | PyTorch · 16,316 lines · 85 files</strong>
           <span>383 controlled experiments across four architectures (FC-DAG, CNN, Fat CNN, ResNet-18), all run on a single RTX 3090 and every one reproducible from seed. The stability result is local. The paper, the codebase that reproduces all 383 runs and the full results archive are linked below.</span>
@@ -294,7 +309,7 @@ export default function CVResearch() {
 
         {/* ── Key results ── */}
         <section className="uxr-sec" id="research-results" aria-labelledby="research-results-h">
-          <h3 className="uxr-kicker" id="research-results-h">Key results</h3>
+          <h3 className="uxr-kicker" id="research-results-h">Results in detail</h3>
           <div className="uxr-stats">
             {stats.map((s, i) => (
               <div className="uxr-stat" key={i}>
@@ -420,8 +435,15 @@ export default function CVResearch() {
           <section className="uxr-sec" id="research-glassbox">
             <h3 className="uxr-h">GlassBox: five layers of per-node telemetry, emitted during training</h3>
             <p className="uxr-p">
-              Traditional neural networks fail <strong>silently</strong>. ORMAS reverses this with the <strong>Loud Failure Paradigm</strong>. GlassBox emits a <strong>5-layer causal audit trail</strong> per node: (1) health status and goodness score, (2) correction traces with pathology diagnosis, (3) gradient conflict measurement (cosine similarity between global and local gradients), (4) topology census (active/suppressed routing per input region), (5) training pulse timeline.
+              Traditional neural networks fail <strong>silently</strong>. ORMAS reverses this with the <strong>Loud Failure Paradigm</strong>. GlassBox emits a <strong>5-layer causal audit trail</strong> per node:
             </p>
+            <ol className="uxr-list is-num">
+              <li>health status and goodness score</li>
+              <li>correction traces with pathology diagnosis</li>
+              <li>gradient conflict measurement (cosine similarity between global and local gradients)</li>
+              <li>topology census (active/suppressed routing per input region)</li>
+              <li>training pulse timeline</li>
+            </ol>
             <p className="uxr-p">
               A single ORMAS DAG training run emitted up to <strong>23,227 autonomous correction events</strong> over 200 epochs. On the 50-node fully-connected DAG under 30% continuous noise — a maximally dense graph where uncorrected architectures collapse to NaN — ORMAS maintained numerical stability across 200 epochs via <strong>22,014 autonomous corrections</strong> per run (mean of 3 seeds). Every correction is tagged with its pathology, node ID, and diagnostic evidence.
             </p>
@@ -442,8 +464,15 @@ export default function CVResearch() {
           <section className="uxr-sec" id="research-experiments">
             <h3 className="uxr-h">383 controlled experiments against compute- and parameter-matched baselines</h3>
             <p className="uxr-p">
-              All baselines are strictly compute- and parameter-matched. 383 experiments on a single RTX 3090. 4 architectures (FC-DAG, CNN, Fat CNN 11.24M, ResNet-18). 6 noise regimes. 10 baselines. All trained for 200 epochs.
+              All baselines are strictly compute- and parameter-matched.
             </p>
+            <ul className="uxr-list">
+              <li>383 experiments on a single RTX 3090.</li>
+              <li>4 architectures (FC-DAG, CNN, Fat CNN 11.24M, ResNet-18).</li>
+              <li>6 noise regimes.</li>
+              <li>10 baselines.</li>
+              <li>All trained for 200 epochs.</li>
+            </ul>
 
             {/* Bar Chart — Noise Robustness */}
             <h4 className="uxr-h4">40% label noise: ORMAS ends at 75.6%, the standard CNN at 69.6%</h4>

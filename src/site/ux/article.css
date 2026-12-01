@@ -5,6 +5,11 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 .rx .ux-art-head h1 { max-width: 1100px; }
+/* Byline under the one-sentence lead (/dead-channels); matches .lf-byline. */
+.rx-page-head .art-byline { font-family: var(--rx-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--rx-ink-2); }
+/* Bylines are one short line: do not let the 70ch paragraph measure (in the
+   mono font) break them early. */
+.rx-page-head .art-byline, .rx-page-head .lf-byline { max-width: none; }
 .ux-art [id] { scroll-margin-top: 28px; }
 
 /* Section headings: the /research heading style, on h2. */

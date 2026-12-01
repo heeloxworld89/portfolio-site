@@ -28,10 +28,7 @@ export default function CVOximo() {
       lead={
         <>
           OXIMO is the multi-agent operating system Raadh built alone after five ventures showed him the same
-          constraint: coordination, not individual capability. Given a one-sentence brief, it designs the
-          organisation needed to deliver it and creates specialist roles when none exist.{' '}
-          <strong>It ran Black Bloxie LTD, a live UK company, for twelve months. Its limit on real-world data
-          is the problem ORMAS was built to solve.</strong>
+          constraint: coordination, not individual capability.
         </>
       }
       meta={[
@@ -90,6 +87,20 @@ export default function CVOximo() {
         .ox-mod-d { font-size: 14px; color: var(--pf-ink-2); text-align: right; }
       `}</style>
 
+      <div className="sx-points">
+        <ul className="sx-points-list">
+          <li>
+            <b>What it does:</b> given a one-sentence brief, OXIMO designs the organisation needed to deliver it and
+            creates specialist roles when none exist.
+          </li>
+          <li><b>Field test:</b> OXIMO ran Black Bloxie LTD, a live UK company, for twelve months.</li>
+          <li>
+            <b>Why it matters:</b> <strong>OXIMO&apos;s limit on real-world data is the problem ORMAS was built
+            to solve.</strong>
+          </li>
+        </ul>
+      </div>
+
       <div className="ox-stats">
         {[
           { v: '40,933', l: 'Lines in production' },
@@ -141,7 +152,7 @@ export default function CVOximo() {
         </p>
         <p>
           OXIMO posed the question; ORMAS, the self-repairing neural network Raadh then invented, is his
-          answer. It is now his full-time focus, and the technology OXIEDO licenses.
+          answer. It is now his full-time focus, and the technology OXIEDO is building.
         </p>
       </div>
 

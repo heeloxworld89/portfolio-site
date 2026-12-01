@@ -9,16 +9,52 @@ export default function CVRecognition() {
       title={<>Recognition in 2026, at <span className="age">18</span>.</>}
       lead={
         <>
-          In research: a sole-authored paper accepted after double-blind review at DeepMath 2026 and shown at its
-          poster session at The Ohio State University; two more sole-authored papers in November, a follow-up on
-          resets and a research project on a fire-safety problem in NASA&apos;s plans for the Moon; reviewer roles for IEEE Transactions on Neural Networks and
-          Learning Systems and the NeurIPS 2026 Workshop on Trustworthy AI for Good; an invited talk at Cohere Labs; the highest-ranked application in the Cosmos Institute review
-          cycle; and a finalist place at IARCO 2026, ranked 24th of 145 in the Junior division. In venture: OXIEDO
-          was accepted to 1752vc Ignite from the top 1% of applicants, offered a place by Freshmango, and is in
-          investment discussions with 500 Global and 1752vc; Raadh was a finalist for The Bridge by Entrepreneur First.
+          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a peer-reviewed DeepMath 2026 paper, reviewer
+          roles at IEEE TNNLS and a NeurIPS 2026 workshop, invited talks, independent rankings and venture-programme
+          selections.
         </>
       }
     >
+      {/* The year in one list, split the way the record is: research, then
+          venture. Each item has its own dated entry further down. */}
+      <div className="sx-points is-split">
+        <div className="sx-points-col">
+          <p className="sx-points-k">In research</p>
+          <ul className="sx-points-list">
+            <li>
+              <b>Peer-reviewed paper:</b> sole-authored, accepted after double-blind review at{' '}
+              <a href="/deepmath">DeepMath 2026</a> and shown at its poster session at The Ohio State University.
+            </li>
+            <li>
+              <b>Two more sole-authored papers in November:</b> a follow-up on resets, and a research project on a{' '}
+              <a href="/lunar-fire-safety">fire-safety problem in NASA&apos;s plans for the Moon</a>.
+            </li>
+            <li>
+              <b>Reviewer roles:</b> IEEE Transactions on Neural Networks and Learning Systems, and the NeurIPS 2026
+              Workshop on Trustworthy AI for Good.
+            </li>
+            <li>
+              <b>Invited talks:</b> Cohere Labs (2 Nov 2026), and ML Collective&apos;s Deep Learning: Classics and
+              Trends (4 Dec 2026).
+            </li>
+            <li>
+              <b>Cosmos Institute:</b> the highest-ranked application in its review cycle.
+            </li>
+            <li>
+              <b>IARCO 2026:</b> finalist, ranked 24th of 145 in the Junior division.
+            </li>
+          </ul>
+        </div>
+        <div className="sx-points-col">
+          <p className="sx-points-k">In venture</p>
+          <ul className="sx-points-list">
+            <li><b>Freshmango:</b> offered OXIEDO a place in its accelerator.</li>
+            <li><b>Entrepreneur First:</b> Raadh was a finalist for The Bridge.</li>
+            <li><b>The Residency:</b> Raadh reached the final round, in San Francisco.</li>
+          </ul>
+        </div>
+      </div>
+
       <style>{`
         .rec-card {
           background: var(--pf-surface);
@@ -133,7 +169,7 @@ export default function CVRecognition() {
         /* Run of months — the section's argument is momentum, so show it
            before any of the individual entries. */
         .rec-run {
-          display: grid; grid-template-columns: repeat(5, 1fr);
+          display: grid; grid-template-columns: repeat(6, 1fr);
           gap: 1px; background: var(--pf-border);
           border: 1px solid var(--pf-border);
           border-radius: 10px; overflow: hidden; margin-bottom: 26px;
@@ -575,12 +611,28 @@ export default function CVRecognition() {
 
           {[
             {
+              d: '4 Dec',
+              h: 'Online',
+              who: 'Deep Learning: Classics and Trends \u00b7 ML Collective',
+              what: <><strong>Invited talk</strong>: dead channels in published models, what you can prove and what you can only measure. Organized by Rosanne Liu and Jason Yosinski.</>,
+              pill: 'Invited',
+              now: true,
+            },
+            {
+              d: 'Nov',
+              h: 'San Francisco',
+              who: 'The Residency',
+              what: <><strong>Final round</strong> of a three-month residency for deep-tech founders and researchers.</>,
+              pill: 'Final round',
+              now: false,
+            },
+            {
               d: '22 Nov',
               h: 'Research project',
               who: 'Lunar fire safety',
               what: <><strong>A fire-safety problem in NASA&apos;s plans for the Moon</strong>: the exact rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions registered before the first fire experiment on the Moon. <a href="/lunar-fire-safety">The project</a>.</>,
               pill: 'Published',
-              now: true,
+              now: false,
             },
             {
               d: '20 Nov',
@@ -614,14 +666,6 @@ export default function CVRecognition() {
               pill: 'Presented',
               now: false,
             },
-            {
-              d: 'Since Oct',
-              h: 'OXIEDO',
-              who: '500 Global \u00b7 1752vc',
-              what: <>Investment discussions with OXIEDO.</>,
-              pill: 'Ongoing',
-              now: false,
-            },
           ].map((r) => (
             <div className="rec-week-row" key={r.who}>
               <span className="rec-week-when">
@@ -640,7 +684,7 @@ export default function CVRecognition() {
           ))}
 
           <div className="rec-week-foot">
-            Status as of November 2026
+            Status as of December 2026
           </div>
         </div>
 
@@ -649,9 +693,10 @@ export default function CVRecognition() {
           {[
             { m: 'Jul', y: '2026', who: 'Cosmos Institute', what: 'Highest-ranked application in its cycle', state: 'done' },
             { m: 'Aug', y: '2026', who: 'Entrepreneur First', what: 'First-round interview, London', state: 'done' },
-            { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · 1752vc · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, top 1% at Ignite, IARCO finalist, Cohere Labs community.', state: 'done' },
+            { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
             { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
-            { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; invited to interview for The Residency', state: 'live' },
+            { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
+            { m: 'Dec', y: '2026', who: 'DLCT · ML Collective · ormas-monitor', what: 'Invited talk at Deep Learning: Classics and Trends; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
             <div className={`rec-run-cell is-${r.state}`} key={r.m}>
               <div className="rec-run-m">
@@ -750,8 +795,7 @@ export default function CVRecognition() {
 
         </div>
 
-        {/* September's two outcomes. Both are decided, so they sit in the record
-            rather than in the live diary above. */}
+        {/* Two programme outcomes: an accelerator offer and a residency final round. */}
         <div className="rec-grid">
 
           {/* Freshmango — accepted, equity-free, unsigned by choice */}
@@ -785,29 +829,28 @@ export default function CVRecognition() {
             </div>
           </div>
 
-          {/* 1752vc — accepted, then declined */}
+          {/* The Residency — final round */}
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/1752vc.png" alt="1752vc" />
+                <span className="rec-week-mark is-type">The Residency</span>
               </div>
-              <span className="rec-date">Sep 2026</span>
+              <span className="rec-date">Nov 2026</span>
             </div>
-            <div className="rec-tag">1752vc &middot; Ignite &middot; Accepted</div>
-            <h3 className="rec-name">Accepted to 1752vc Ignite from the Top 1% of Applicants</h3>
+            <div className="rec-tag">The Residency &middot; San Francisco &middot; Final round</div>
+            <h3 className="rec-name">Final Round, The Residency</h3>
             <p className="rec-body">
-              1752vc placed the application in the top 5% of its intake, then held a final round to select
-              the <strong>top 1%</strong>. OXIEDO was accepted to <strong>Ignite</strong>, and investment discussions
-              with 1752vc are ongoing.
+              The Residency, a three-month residency in San Francisco for deep-tech founders and researchers, took
+              Raadh through its <strong>final round</strong> in November 2026.
             </p>
             <div className="rec-stats">
               <div className="rec-stat">
-                <span className="rec-stat-val">Top 1%</span>
-                <span className="rec-stat-lbl">Final-round selection</span>
+                <span className="rec-stat-val">3 months</span>
+                <span className="rec-stat-lbl">Residency</span>
               </div>
               <div className="rec-stat">
-                <span className="rec-stat-val">Ongoing</span>
-                <span className="rec-stat-lbl">Investment discussions</span>
+                <span className="rec-stat-val">SF</span>
+                <span className="rec-stat-lbl">Location</span>
               </div>
             </div>
           </div>
@@ -980,12 +1023,12 @@ export default function CVRecognition() {
           </p>
           <p className="rec-verdict-body">
             <strong>Standing in the field.</strong> Raadh reviewed for a NeurIPS 2026 workshop on interpretability and
-            model auditing, the area his own research addresses, and gave an invited talk at Cohere Labs.
+            model auditing, the area his own research addresses, gave an invited talk at Cohere Labs, and was invited to
+            speak at ML Collective&apos;s Deep Learning: Classics and Trends.
           </p>
           <p className="rec-verdict-body">
             <strong>Independent assessment.</strong> The Cosmos Institute ranked the work highest in its cycle and
-            IARCO ranked his proposal 24th of 145. OXIEDO was accepted to 1752vc Ignite from the top 1% and is in
-            investment discussions with 500 Global and 1752vc.
+            IARCO ranked his proposal 24th of 145.
           </p>
         </div>
 

@@ -18,3 +18,11 @@
   .rx .ux-evidence .ev-row { grid-template-columns: 1fr; gap: 6px; }
   .rx .ux-evidence .ev-src { padding-top: 4px; }
 }
+
+/* Summary first: the one-sentence answer under the title reads a step louder
+   than the paragraph after it; the KeyFacts block (site.css .rx-kf) follows. */
+.rx .ux-evidence .rx-page-head .ev-lead { color: var(--rx-ink); font-size: 20px; line-height: 1.6; }
+.rx .ux-evidence .rx-page-head .ev-lead + p { margin-top: 14px; }
+@media (max-width: 720px) {
+  .rx .ux-evidence .rx-page-head .ev-lead { font-size: 17.5px; }
+}

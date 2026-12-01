@@ -5,7 +5,7 @@ import OxidoVisualization from './OxidoVisualization';
 import CVSection from './CVSection';
 
 /* Bump on every deck recompile so browsers refetch rather than serving cache. */
-const DECK_VERSION = '2026-10-13d';
+const DECK_VERSION = '2026-12-01b';
 
 /**
  * OXIEDO — the business.
@@ -40,21 +40,16 @@ export default function CVBusiness() {
       id="oxiedo"
       phase="now"
       eyebrow="OXIEDO · The Business"
-      title="OXIEDO lets regulated industries train AI on data they already own."
+      title="OXIEDO is building ORMAS so regulated industries can train AI on data they already own."
       lead={
         <>
-          OXIEDO, founded by Raadh in 2023, licenses ORMAS on-premise to banks, hospitals and other
-          regulated institutions. Their records are among the most valuable training data in existence, and
-          most of it sits unused, because conventional models cannot account for what they learned from it.
-          ORMAS writes that account during training: the <strong>Model Change Record</strong>, a
-          tamper-evident log of every weight change in a run.{' '}<strong>It is built for SR 26-2 model-risk
-          validation and for the EU AI Act&apos;s high-risk record-keeping obligations, which apply from
-          December 2027.</strong>
+          OXIEDO is building ORMAS, a self-repairing neural network, for on-premise use at banks, hospitals and
+          other regulated institutions.
         </>
       }
       meta={[
         { k: 'Model', v: 'On-premise licence' },
-        { k: 'Founded', v: '2023' },
+        { k: 'ormas-monitor', v: '1,700+ downloads' },
         { k: 'Lead product', v: 'Model Change Record' },
         { k: 'Markets', v: 'Five regulated' },
       ]}
@@ -134,14 +129,43 @@ export default function CVBusiness() {
         .bz-cta:hover .bz-cta-b { background: var(--rx-teal-2, #146273); }
       `}</style>
 
+      {/* The company in one list. Problem, product, markets and position are
+          each set out in full below. */}
+      <div className="sx-points">
+        <ul className="sx-points-list">
+          <li>
+            <b>The problem:</b> regulated institutions&apos; records are among the most valuable training data in
+            existence, and most of it sits unused, because conventional models cannot account for what they learned
+            from it.
+          </li>
+          <li>
+            <b>The product:</b> ORMAS writes an account of what the model learned during training: the{' '}
+            <strong>Model Change Record</strong>, a tamper-evident log of every weight change in a run.
+          </li>
+          <li>
+            <b>Regulation:</b> built for SR 26-2 model-risk validation and for the EU AI Act&apos;s high-risk
+            record-keeping obligations, which apply from December 2027.
+          </li>
+          <li><b>Deployment:</b> on-premise by design, so the data never leaves the building.</li>
+          <li>
+            <b>Markets:</b> five regulated markets: AI training, regulated finance, medical AI, data obligation, and
+            defence and safety-critical.
+          </li>
+          <li>
+            <b>Stage:</b> founder-led; the licensing model is defined, and conversations with model-risk and
+            compliance teams are under way.
+          </li>
+        </ul>
+      </div>
+
       <p className="bz-label"><span className="bz-step">Problem</span></p>
       <div className="bz-thesis">
         <p>
           Institutions do not buy audit trails for their own sake. A hospital wants to train on its own
           patient records without regulatory exposure; a bank wants a model its validators can sign off.{' '}
           <strong>Transparency is the mechanism; the value is access to data these institutions already own
-          but cannot yet use.</strong> Interpretability tools sell an explanation after the fact; OXIEDO
-          licenses the ability to train on that data in the first place.
+          but cannot yet use.</strong> Interpretability tools sell an explanation after the fact; OXIEDO is
+          building the ability to train on that data in the first place.
         </p>
       </div>
 

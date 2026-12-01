@@ -288,7 +288,7 @@ export default function CVOriginStatement() {
             trading algorithm to a U.S. client for about $10,000; that money bought the RTX 3090 that later ran
             every ORMAS experiment. OXIMO was my answer to coordination. Running it on a live UK company for twelve months
             showed that the models underneath could not learn from noisy production data, and ORMAS was my answer
-            to that. OXIEDO is the company that licenses it. At 18, its stability result was accepted at
+            to that. OXIEDO is the company building it. At 18, its stability result was accepted at
             DeepMath 2026.
           </p>
           <p className="os-p">

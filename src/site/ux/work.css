@@ -145,6 +145,31 @@
    result, no scroll container, so the chapter bar can stick. */
 body:has(.ux-work) { overflow-x: clip; overflow-y: visible; }
 
+/* ── Summary first ───────────────────────────────────────────────────
+   At a glance (the shared KeyFacts block) sits between the page head and
+   the chapter bar; each section then opens with a one-sentence lead and
+   .sx-points, the lead's facts one per line, under the meta strip. Same
+   square teal bullet as KeyFacts. */
+.ux-work .uw-glance .rx-kf-note a { color: var(--rx-teal-2); text-decoration: underline; text-underline-offset: 2px; }
+/* The legacy theme puts 10px margins on every li; the grid gap alone should space the list. */
+.ux-work .uw-glance .rx-kf-list li { margin: 0; }
+
+.rx .ux-work .rx-deep .sx-points { margin: -6px 0 48px; max-width: 1080px; }
+.ux-work .sx-points-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rx .ux-work .sx-points-list li {
+  position: relative; margin: 0; padding-left: 20px; max-width: 78ch;
+  font-size: 16.5px; line-height: 1.6; color: var(--rx-ink-2);
+}
+.ux-work .sx-points-list li::before {
+  content: ""; position: absolute; left: 0; top: .66em; width: 7px; height: 7px; background: var(--rx-teal);
+}
+.ux-work .sx-points-list b { color: var(--rx-ink); font-weight: 700; }
+.ux-work .sx-points-list strong { color: var(--rx-ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .rx .ux-work .rx-deep .sx-points { margin-bottom: 40px; }
+  .rx .ux-work .sx-points-list li { font-size: 15.5px; }
+}
+
 /* Boxed panels span the full column, so their copy can run wider than the
    open-page measure; this closes the empty strip on the right of each box. */
 @media (min-width: 1000px) {

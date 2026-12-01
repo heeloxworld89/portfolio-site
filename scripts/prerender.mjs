@@ -15,14 +15,16 @@ const { render } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-se
 // Each route gets its own HTML file with its own title, description and
 // canonical URL. vercel.json sets cleanUrls, so /research serves research.html.
 const SITE = "https://www.raadh.me";
+// ogType: "profile" for the pages about the person, "article" for articles,
+// "website" (the default) for the rest.
 const routes = [
-  { path: "/", file: "index.html", mustContain: 'id="news"' },
+  { path: "/", file: "index.html", mustContain: 'id="news"', ogType: "profile" },
   { path: "/research", file: "research.html", mustContain: 'id="research"' },
   { path: "/work", file: "work.html", mustContain: 'id="oximo"' },
-  { path: "/about", file: "about.html", mustContain: 'id="recognition"' },
+  { path: "/about", file: "about.html", mustContain: 'id="recognition"', ogType: "profile" },
   { path: "/evidence", file: "evidence.html", mustContain: 'id="ev-research"' },
   { path: "/deepmath", file: "deepmath.html", mustContain: 'id="dm-results"' },
-  { path: "/dead-channels", file: "dead-channels.html", mustContain: 'id="dc-proof"' },
+  { path: "/dead-channels", file: "dead-channels.html", mustContain: 'id="dc-proof"', ogType: "article" },
   { path: "/lunar-fire-safety", file: "lunar-fire-safety.html", mustContain: 'id="lf-fm2"' },
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
@@ -32,10 +34,24 @@ const { pages, schemaFor } = await import(pathToFileURL(path.join(root, "dist-ss
 const shell = fs.readFileSync(indexPath, "utf8");
 const marker = '<div id="root"></div>';
 if (!shell.includes(marker)) throw new Error("dist/index.html has no empty #root to fill");
+const ldRe = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
 
 const esc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const setMeta = (html, attr, key, value) =>
   html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`), `$1${esc(value)}$2`);
+
+// index.html keeps a static copy of the home page's title, description and
+// JSON-LD (the dev server serves it as is). The build replaces them on every
+// page, so a stale copy never ships, but warn so it is kept in step.
+const sameLd = (a, b) => {
+  const norm = (s) => JSON.stringify(JSON.parse(s), (k, v) => (k === "dateModified" ? undefined : v));
+  try { return norm(a) === norm(b); } catch { return false; }
+};
+if (!shell.includes(`<title>${esc(pages["/"].title)}</title>`) ||
+    !shell.includes(`<meta name="description" content="${esc(pages["/"].description)}"`) ||
+    !sameLd(shell.match(ldRe)?.[1] ?? "", schemaFor("/"))) {
+  console.warn('prerender: warning: index.html\'s static title, description or JSON-LD differs from pages["/"] / schemaFor("/"); update the copy in index.html');
+}
 
 const rendered = {};
 for (const r of routes) {
@@ -45,10 +61,16 @@ for (const r of routes) {
   }
   rendered[r.path] = appHtml;
   const meta = pages[r.path];
+  // Summary-first limits (see the comment on `pages` in src/site/data.ts).
+  if (meta.title.length > 60) console.warn(`prerender: warning: ${r.path} title is ${meta.title.length} characters (max 60)`);
+  if (meta.description.length < 120 || meta.description.length > 155) {
+    console.warn(`prerender: warning: ${r.path} description is ${meta.description.length} characters (aim for 120-155)`);
+  }
   const url = SITE + (r.path === "/" ? "/" : r.path);
   let html = shell.replace(marker, `<div id="root">${appHtml}</div>`);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setMeta(html, "name", "description", meta.description);
+  html = setMeta(html, "property", "og:type", r.ogType ?? "website");
   html = setMeta(html, "property", "og:title", meta.title);
   html = setMeta(html, "property", "og:description", meta.description);
   html = setMeta(html, "property", "og:url", url);
@@ -56,15 +78,29 @@ for (const r of routes) {
   html = setMeta(html, "name", "twitter:description", meta.description);
   const image = SITE + meta.image;
   html = setMeta(html, "property", "og:image", image);
+  html = setMeta(html, "property", "og:image:type", meta.image.endsWith(".png") ? "image/png" : "image/jpeg");
   html = setMeta(html, "property", "og:image:alt", meta.imageAlt);
   html = setMeta(html, "name", "twitter:image", image);
   html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   // Per-page structured data (src/site/schema.ts) replaces the shell's default graph.
-  html = html.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    () => `<script type="application/ld+json">${schemaFor(r.path)}</script>`,
-  );
+  html = html.replace(ldRe, () => `<script type="application/ld+json">${schemaFor(r.path)}</script>`);
+  // Fail rather than ship a page that silently kept the home page's values
+  // (e.g. if a tag in index.html were renamed and stopped matching).
+  for (const expected of [
+    `<title>${esc(meta.title)}</title>`,
+    `<meta name="description" content="${esc(meta.description)}"`,
+    `<meta property="og:title" content="${esc(meta.title)}"`,
+    `<meta property="og:description" content="${esc(meta.description)}"`,
+    `<meta property="og:url" content="${url}"`,
+    `<meta property="og:image" content="${image}"`,
+    `<meta name="twitter:title" content="${esc(meta.title)}"`,
+    `<meta name="twitter:description" content="${esc(meta.description)}"`,
+    `<meta name="twitter:image" content="${image}"`,
+    `<link rel="canonical" href="${url}"`,
+  ]) {
+    if (!html.includes(expected)) throw new Error(`Prerender of ${r.path}: missing ${expected}`);
+  }
   fs.writeFileSync(path.join(dist, r.file), html);
   console.log(`prerender: ${r.path} -> ${r.file} (${(appHtml.length / 1024).toFixed(0)} KB)`);
 }
@@ -103,7 +139,7 @@ text = decode(text)
 
 const header = `# Rokib Al Dhin Raadh — full site text
 
-> Complete text of https://www.raadh.me/ and its pages (/research, /work, /about), generated at build time from the same render the site serves.
+> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/").map((r) => r.path).join(", ")}), generated at build time from the same render the site serves.
 > Curated summary: https://www.raadh.me/llms.txt
 
 `;
