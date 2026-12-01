@@ -309,7 +309,7 @@ export const pages = {
   "/articles": {
     title: "Articles on Neural Network Training — Rokib Al Dhin Raadh",
     description:
-      "Articles by Rokib Al Dhin Raadh on neural network training. Latest: VGG-19-BN spends 18.6% of its compute on dead channels (November 2026).",
+      "Articles by Rokib Al Dhin Raadh, an independent AI researcher in Dhaka, on neural network training and the tools he builds.",
     image: "/og/home-v5.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
