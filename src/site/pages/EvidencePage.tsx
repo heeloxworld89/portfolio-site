@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SiteLayout from "../SiteLayout";
+import KeyFacts from "../KeyFacts";
 import { links } from "../data";
 import "../ux/evidence.css";
 import { evidenceChecked, groups } from "../evidence";
@@ -9,6 +10,8 @@ const checkedLabel = new Date(`${evidenceChecked}T00:00:00Z`).toLocaleDateString
 });
 const publicCount = groups.flatMap((g) => g.rows).filter((r) => r.status === "Public record").length;
 const total = groups.flatMap((g) => g.rows).length;
+const onRequestCount = total - publicCount;
+const ext = { target: "_blank", rel: "noreferrer" } as const;
 
 export default function EvidencePage() {
   return (
@@ -19,11 +22,13 @@ export default function EvidencePage() {
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">Evidence</h2>
             <h1>Every claim on this site, with where to check it.</h1>
-            <p>
-              Rokib Al Dhin Raadh, 18, is an AI researcher, the founder and CEO of OXIEDO and the inventor of ORMAS. This page lists each
-              claim made on raadh.me and its source: {publicCount} of {total} link to a public record anyone can open,
-              and the rest are backed by correspondence available on request from{" "}
+            <p className="ev-lead">
+              This page lists each claim made on raadh.me about Rokib Al Dhin Raadh and its source: {publicCount} of {total}{" "}
+              link to a public record anyone can open, and the rest are backed by correspondence available on request from{" "}
               <a href={`mailto:${links.founderEmail}?subject=Verifying%20a%20claim%20on%20raadh.me`}>{links.founderEmail}</a>.
+            </p>
+            <p>
+              Rokib Al Dhin Raadh, 18, is an AI researcher, the founder and CEO of OXIEDO and the inventor of ORMAS.
               Most milestones were also announced publicly on{" "}
               <a href={links.x} target="_blank" rel="noreferrer">X (@Raad_X_)</a>. Last checked {checkedLabel}.
             </p>
@@ -31,6 +36,49 @@ export default function EvidencePage() {
         </section>
 
         <div className="rx-wrap">
+          <KeyFacts
+            id="ev-key-points"
+            title="Key points"
+            items={[
+              {
+                k: "Coverage",
+                v: `${total} claims in ${groups.length} sections: ${publicCount} link to a public record anyone can open, and ${onRequestCount} are backed by documents available on request.`,
+              },
+              {
+                k: "Peer review",
+                v: <>DeepMath 2026 acceptance (Accept, Poster, 30 September 2026): the OpenReview decision, the organizing committee&apos;s invitation letter and the conference programme (<a href="#ev-peer-review">sources</a>).</>,
+              },
+              {
+                k: "Preprints",
+                v: <>On Zenodo, each with a DOI: ORMAS (<a href={links.doi} {...ext}>10.5281/zenodo.21730363</a>), the resets preprint (<a href={links.resetsDoi} {...ext}>10.5281/zenodo.24406555</a>) and the lunar fire-safety paper (<a href={links.fireDoi} {...ext}>10.5281/zenodo.24435363</a>).</>,
+              },
+              {
+                k: "Code and software",
+                v: <>The <a href={links.code} {...ext}>code archive</a> that reproduces all 383 ORMAS runs, and ormas-monitor on <a href={links.monitor} {...ext}>PyPI</a> with its public <a href={links.monitorDownloads} {...ext}>pepy.tech counter</a> (more than 1,700 downloads in its first five weeks).</>,
+              },
+              {
+                k: "Reviewing",
+                v: <>NeurIPS 2026 Workshop on Trustworthy AI for Good: the Program Chairs&apos; reviewer recognition letter and the <a href={links.neuripsReviewers} {...ext}>public reviewer list</a>.</>,
+              },
+              {
+                k: "Talk",
+                v: <>Cohere Labs invited talk, 2 November 2026: the <a href={links.cohereRecording} {...ext}>recording on Cohere&apos;s YouTube</a>, the event page and the slides.</>,
+              },
+              {
+                k: "Company",
+                v: <>Black Bloxie LTD (company no. 16711223): the Companies House record and the company&apos;s leadership page (<a href="#ev-company">sources</a>).</>,
+              },
+              {
+                k: "Identity and education",
+                v: <><a href={links.orcid} {...ext}>ORCID 0009-0003-1178-5296</a>, seven shared MITx Online records and a Coursera verification (<a href="#ev-education">sources</a>).</>,
+              },
+              {
+                k: "On request",
+                v: <>Correspondence for the IEEE TNNLS reviewer role, the invitation to speak at DLCT (4 December 2026) and the 2026 selections, from <a href={`mailto:${links.founderEmail}?subject=Verifying%20a%20claim%20on%20raadh.me`}>{links.founderEmail}</a>.</>,
+              },
+            ]}
+            note="Each claim, its detail and every source link follow below, section by section."
+          />
           <nav className="ev-jump" aria-label="Evidence sections">
             {groups.map((g) => (
               <a key={g.id} href={`#ev-${g.id}`}>{g.title}</a>

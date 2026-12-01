@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import { BlockMath, InlineMath } from "react-katex";
 import VideoFacade from "@/components/common/VideoFacade";
 import SiteLayout from "../SiteLayout";
+import KeyFacts from "../KeyFacts";
 import DeepMathRoom from "../DeepMathRoom";
 import { links, youtubeId } from "../data";
 import { OnThisPage, useActiveSection, type TocItem } from "../OnThisPage";
@@ -131,6 +132,11 @@ export default function DeepMathPage() {
             Self-Repair as a Bounded Disturbance.
             <span className="dmp-sub">Input-to-State Stability of Neural Network Training Dynamics</span>
           </h1>
+          <p className="uxr-head-lead">
+            This peer-reviewed paper by Rokib Al Dhin Raadh shows that small, bounded repairs keep neural network training
+            stable near a minimum, and that no bounded repair can revive a dead BatchNorm&ndash;ReLU channel: only a reset
+            can.
+          </p>
           <p>
             <strong>Rokib Al Dhin Raadh</strong>, independent researcher, Dhaka. Accepted after double-blind review at
             DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, and shown at its poster
@@ -145,6 +151,47 @@ export default function DeepMathPage() {
       </section>
 
       <div className="rx-deep ux-research ux-dm">
+        <div className="rx-wrap">
+          <KeyFacts
+            id="dm-key-points"
+            title="Key points"
+            items={[
+              {
+                k: "Paper",
+                v: <>&ldquo;Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics&rdquo;, by Rokib Al Dhin Raadh, sole author.</>,
+              },
+              {
+                k: "Venue",
+                v: "DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, at The Ohio State University, Columbus.",
+              },
+              {
+                k: "Peer review",
+                v: "Accepted after double-blind review on 30 Sep 2026 (Accept, Poster); one of 41 accepted papers.",
+              },
+              {
+                k: "Poster",
+                v: "Poster 36, shown at the DeepMath 2026 poster session on 29 Oct 2026.",
+              },
+              {
+                k: "Result 1",
+                v: "Practical input-to-state stability under bounded repairs: near a strongly convex minimum, bounded repairs keep training within a fixed radius of it (Proposition 1).",
+              },
+              {
+                k: "Result 2",
+                v: "Per-channel-bounded repairs cannot revive a dead BatchNorm–ReLU channel, and neither can AdamW with fresh state; only a reset can (Theorem 2).",
+              },
+              {
+                k: "Experiment",
+                v: "A CIFAR-10 CNN with two zeroed convolutional layers stays at exactly 10.00% under standard AdamW and recovers to 80.3% with self-repair.",
+              },
+              {
+                k: "Links",
+                v: <><a href={links.openreview} target="_blank" rel="noreferrer">OpenReview record</a>, <a href="#dm-poster">the poster</a> and its <a href={links.posterPdf} target="_blank" rel="noreferrer">full PDF (A0)</a>; BibTeX under <a href="#dm-cite">Cite</a>.</>,
+              },
+            ]}
+            note="The poster, abstract, both proofs, figures, corrections and questions follow below."
+          />
+        </div>
         <div className="rx-wrap uxr-layout">
           <aside className="uxr-rail">
             <OnThisPage toc={TOC} active={active} />
@@ -219,7 +266,7 @@ export default function DeepMathPage() {
 
             {/* ── At the conference ── */}
             <section className="uxr-sec" id="dm-conference" aria-labelledby="dm-conference-h">
-              <h3 className="uxr-h" id="dm-conference-h">At DeepMath 2026</h3>
+              <h3 className="uxr-h" id="dm-conference-h">At DeepMath 2026: decision, programme and poster session</h3>
               <dl className="uxr-cells is-3">
                 <div className="uxr-cell">
                   <dt className="uxr-cell-k">Programme</dt>
@@ -242,7 +289,7 @@ export default function DeepMathPage() {
 
             {/* ── The poster ── */}
             <section className="uxr-sec" id="dm-poster" aria-labelledby="dm-poster-h">
-              <h3 className="uxr-h" id="dm-poster-h">The poster</h3>
+              <h3 className="uxr-h" id="dm-poster-h">The poster (A0, PDF)</h3>
               <a className="dmp-poster" href={links.posterPdf} target="_blank" rel="noreferrer">
                 <img
                   src="/assets/deepmath/poster-1000.webp?v=20261023"
@@ -308,7 +355,11 @@ export default function DeepMathPage() {
 
             {/* ── Two results ── */}
             <section className="uxr-sec" id="dm-results" aria-labelledby="dm-results-h">
-              <h3 className="uxr-h" id="dm-results-h">Two results</h3>
+              <h3 className="uxr-h" id="dm-results-h">Two results: bounded repair is safe, and bounded repair cannot revive</h3>
+              <p className="uxr-sum">
+                Proposition&nbsp;1 shows that bounded repairs keep training near a good solution; Theorem&nbsp;2 shows that
+                bounded repairs alone cannot revive a dead channel, so a reset is necessary.
+              </p>
               <div className="dmp-results">
                 <article className="uxr-card">
                   <p className="uxr-note-k">Proposition 1 · Practical ISS</p>
@@ -430,7 +481,11 @@ export default function DeepMathPage() {
 
             {/* ── Figures ── */}
             <section className="uxr-sec" id="dm-figures" aria-labelledby="dm-figures-h">
-              <h3 className="uxr-h" id="dm-figures-h">Figures</h3>
+              <h3 className="uxr-h" id="dm-figures-h">Figures: the lesion run, the resets and the shrinking repairs</h3>
+              <p className="uxr-sum">
+                Three figures and a table from the run logs test both results: without a reset training never recovers,
+                recovery starts at the reset, and repairs shrink after a shock but not to zero.
+              </p>
               <figure className="dmp-fig">
                 <img
                   src="/assets/deepmath/fig-run-1000.webp"
@@ -526,6 +581,10 @@ export default function DeepMathPage() {
             {/* ── Questions ── */}
             <section className="uxr-sec" id="dm-faq" aria-labelledby="dm-faq-h">
               <h3 className="uxr-h" id="dm-faq-h">Questions I&apos;d expect at the poster</h3>
+              <p className="uxr-sum">
+                Short answers on the assumptions behind both results, how they relate to earlier work, and what the
+                experiments do and do not show.
+              </p>
               <div className="dmp-faq">
                 {FAQ.map((f) => (
                   <details key={f.q}>
@@ -538,7 +597,7 @@ export default function DeepMathPage() {
 
             {/* ── Reproduce ── */}
             <section className="uxr-sec" id="dm-reproduce" aria-labelledby="dm-reproduce-h">
-              <h3 className="uxr-h" id="dm-reproduce-h">Reproduce it</h3>
+              <h3 className="uxr-h" id="dm-reproduce-h">Reproduce it with ormas-monitor</h3>
               <p className="uxr-p">
                 Theorem 2 is implemented as a check you can run on your own PyTorch model: ormas-monitor watches training,
                 certifies dead channels when the theorem&apos;s conditions hold, and can optionally repair them.
@@ -558,7 +617,7 @@ export default function DeepMathPage() {
 
             {/* ── Corrections ── */}
             <section className="uxr-sec" id="dm-corrections" aria-labelledby="dm-corrections-h">
-              <h3 className="uxr-h" id="dm-corrections-h">Corrections</h3>
+              <h3 className="uxr-h" id="dm-corrections-h">Corrections to the abstract and the poster</h3>
               <p className="uxr-p">
                 Four figures in the submitted abstract and on the printed poster have since been corrected. The lesion and
                 shock numbers on this page and in the talk were recomputed from the raw run logs.
@@ -592,7 +651,7 @@ export default function DeepMathPage() {
 
             {/* ── Cite ── */}
             <section className="uxr-sec" id="dm-cite" aria-labelledby="dm-cite-h">
-              <h3 className="uxr-h" id="dm-cite-h">Cite</h3>
+              <h3 className="uxr-h" id="dm-cite-h">Cite this paper (BibTeX)</h3>
               <div className="dmp-bib">
                 <pre className="dmp-code">{BIBTEX}</pre>
                 <CopyBibtex />

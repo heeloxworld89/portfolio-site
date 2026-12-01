@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SiteLayout from "../SiteLayout";
+import KeyFacts from "../KeyFacts";
 import { OnThisPage, useActiveSection, type TocItem } from "../OnThisPage";
 import { links } from "../data";
 import "../ux/research.css";
@@ -77,6 +78,11 @@ export default function LunarFirePage() {
         <div className="rx-wrap" style={{ position: "relative" }}>
           <h2 className="rx-label">Research project · Spacecraft fire safety</h2>
           <h1>Solving a fire-safety problem in NASA&apos;s plans for the Moon.</h1>
+          <p className="uxr-head-lead">
+            Rokib Al Dhin Raadh&apos;s lunar fire-safety paper proves exactly when NASA&apos;s rule for carrying fire-test
+            results across cabin pressures is safe, checks it on NASA White Sands data for 22 materials, and registers
+            predictions for FM2, the first fire experiment planned on the Moon.
+          </p>
           <p>
             NASA&apos;s lunar habitats will run at 34% oxygen, above most of NASA&apos;s fire data. This project finds the
             exact rule for when a fire test still holds in that atmosphere, checks it against NASA&apos;s own data, and
@@ -87,6 +93,51 @@ export default function LunarFirePage() {
       </section>
 
       <div className="rx-deep ux-research ux-art">
+        <div className="rx-wrap">
+          <KeyFacts
+            id="lf-key-points"
+            title="Key points"
+            items={[
+              {
+                k: "The problem",
+                v: "NASA plans to run lunar landers, habitats and rovers at 8.2 psia and 34% oxygen, but has limited material flammability data above 30% oxygen.",
+              },
+              {
+                k: "The rule in question",
+                v: "Fire-test results from 24.1% oxygen at 14.7 psia and 30% at 10.2 psia must be carried to the new atmosphere by exception (f) of NASA-STD-6016C, which never says when that is safe.",
+              },
+              {
+                k: "What the paper proves",
+                v: "For one fixed test, NASA's partial-pressure rule never licenses an atmosphere in which the material would fail if and only if the slope of its limiting oxygen fraction against pressure lies between 0 and 1.",
+              },
+              {
+                k: "Check on NASA data",
+                v: "On NASA White Sands Test Facility data for 22 materials (Harper et al., 2016), NASA's rule, exception (f), allows no known failure on 44 moves to higher pressure.",
+              },
+              {
+                k: "The shortcut fails",
+                v: "Judging by oxygen share alone lets a known failure through on 38 of 44 moves to higher pressure.",
+              },
+              {
+                k: "FM2 readings",
+                v: "A gas balance shows FM2's raw readings will come out high, by 0.17 to 0.21 points per mol of oxygen consumed per 100 mol of gas; read uncorrected, a burn-down limit is unsafe.",
+              },
+              {
+                k: "Registered predictions",
+                v: "Predictions for FM2 were registered on Zenodo on 22 November 2026, before any FM2 data were public, and every one will be scored here, including any that fail.",
+              },
+              {
+                k: "Independence",
+                v: "Independent research by Rokib Al Dhin Raadh on public NASA documents and data, with no NASA affiliation, endorsement or collaboration.",
+              },
+              {
+                k: "Paper",
+                v: <>The full 39-page paper is public under CC BY 4.0 (<a href={links.fireDoi} {...ext}>doi:10.5281/zenodo.24435363</a>), with the <a href={links.fireCode} {...ext}>code and data</a> that regenerate every number.</>,
+              },
+            ]}
+            note="The problem, the proof, the data check, the FM2 predictions and the scope follow below."
+          />
+        </div>
         <div className="rx-wrap uxr-layout">
           <aside className="uxr-rail">
             <OnThisPage toc={TOC} active={active} foldOnPhone />
@@ -101,7 +152,7 @@ export default function LunarFirePage() {
             </ul>
 
             <section className="uxr-sec" id="lf-problem" aria-labelledby="lf-problem-h">
-              <h2 className="uxr-h" id="lf-problem-h">The problem</h2>
+              <h2 className="uxr-h" id="lf-problem-h">The problem: 34% oxygen, above most of NASA&apos;s fire data</h2>
               <p className="uxr-p">
                 Fire is the hazard an oxygen-rich cabin cannot afford. In 1967 a fire in the pure-oxygen cabin of Apollo 1
                 killed three astronauts during a ground test, and spacecraft materials have been fire-tested ever since.
@@ -125,7 +176,7 @@ export default function LunarFirePage() {
             </section>
 
             <section className="uxr-sec" id="lf-approach" aria-labelledby="lf-approach-h">
-              <h2 className="uxr-h" id="lf-approach-h">The approach</h2>
+              <h2 className="uxr-h" id="lf-approach-h">The approach: prove, test, predict</h2>
               <p className="uxr-p">
                 The same theory that runs through <Link to="/research">ORMAS</Link>: when a system takes a step that is not
                 the standard one, find the exact condition under which it stays safe. In ORMAS the step is a repair that is
@@ -142,7 +193,7 @@ export default function LunarFirePage() {
             <div id="lf-solved" className="lf-solved-anchor" />
 
             <section className="uxr-sec" id="lf-rule" aria-labelledby="lf-rule-h">
-              <h2 className="uxr-h" id="lf-rule-h">1 · The exact rule</h2>
+              <h2 className="uxr-h" id="lf-rule-h">1 · The exact rule: when exception (f) is safe</h2>
               <p className="uxr-p">
                 For one fixed test, NASA&apos;s partial-pressure rule, and every relaxed rule <i>X</i>·<i>P</i><sup>s̄</sup>
                 {" "}≤ constant, never licenses an atmosphere in which the material would fail, across a pressure range,{" "}
@@ -158,7 +209,7 @@ export default function LunarFirePage() {
             </section>
 
             <section className="uxr-sec" id="lf-data" aria-labelledby="lf-data-h">
-              <h2 className="uxr-h" id="lf-data-h">2 · Checked on NASA&apos;s data</h2>
+              <h2 className="uxr-h" id="lf-data-h">2 · Checked on NASA&apos;s White Sands data for 22 materials</h2>
               <p className="uxr-p">
                 On the largest public table of these limits at several pressures, NASA White Sands Test Facility data for 22
                 materials (Harper et al., 2016; 7 to 17.3 psia), NASA&apos;s rule allows no known failure. Judging by oxygen
@@ -187,7 +238,7 @@ export default function LunarFirePage() {
             </section>
 
             <section className="uxr-sec" id="lf-fm2" aria-labelledby="lf-fm2-h">
-              <h2 className="uxr-h" id="lf-fm2-h">4 · Reading FM2 before it flies</h2>
+              <h2 className="uxr-h" id="lf-fm2-h">4 · Reading FM2 before it flies: the registered predictions</h2>
               <p className="uxr-p">
                 FM2 plans four burns at 8.2 psia, starting at 37, 33, 29 and 25% oxygen, in a 14.4 L sealed chamber. A gas
                 balance gives the size of the error in its raw readings: they come out high, by 0.17 to 0.21 points per mol
@@ -227,7 +278,7 @@ export default function LunarFirePage() {
             </section>
 
             <section className="uxr-sec" id="lf-limits" aria-labelledby="lf-limits-h">
-              <h2 className="uxr-h" id="lf-limits-h">Scope</h2>
+              <h2 className="uxr-h" id="lf-limits-h">Scope and limits</h2>
               <ul className="uxr-list">
                 <li>The rule is exact for a fixed test configuration. Whether a 1 g test bounds a material&apos;s behaviour in lunar gravity is a separate question, and one FM2 helps answer.</li>
                 <li>The data check covers 22 materials at two or three pressures each, so zero violations means not contradicted by NASA&apos;s data.</li>
