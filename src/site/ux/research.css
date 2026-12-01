@@ -509,8 +509,8 @@
 .ux-research .uxr-list.is-num { counter-reset: uxr-li; }
 .ux-research .uxr-list.is-num li { counter-increment: uxr-li; padding-left: 30px; }
 .ux-research .uxr-list.is-num li::before {
-  content: counter(uxr-li); top: .3em; left: 0; width: auto; height: auto; background: none;
-  font-family: var(--rx-mono); font-size: 12.5px; line-height: 1.5; color: var(--rx-teal);
+  content: counter(uxr-li); top: 1px; left: 0; width: auto; height: auto; background: none;
+  font-family: var(--rx-mono); font-size: 12.5px; line-height: 28px; color: var(--rx-teal);
 }
 
 /* phones: size tables to their content so the figures appear in the first view */

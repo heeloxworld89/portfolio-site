@@ -47,7 +47,7 @@ export default function ResearchPage() {
   const active = useActiveSection(TOC);
   return (
     <SiteLayout>
-      <section className="rx-page-head uxr-head">
+      <section className="rx-page-head">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
           <h2 className="rx-label">Research · ORMAS</h2>
