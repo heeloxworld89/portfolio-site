@@ -51,11 +51,8 @@ export default function CVBlackBloxie() {
       title="Removing OXIMO from a live UK company cut its output 91%."
       lead={
         <>
-          Black Bloxie LTD, incorporated in England and Wales on 11 September 2025 (company no. 16711223), was Raadh&apos;s
-          twelve-month controlled field study of OXIMO on a live e-commerce company, with a real supplier and
-          customers in ten countries.{' '}<strong>When he removed the system, output fell 91%; when he
-          restored it, output recovered and overshot its original level.</strong> Revenue alone cannot show
-          whether the market would have delivered the same result. A removal test can.
+          Black Bloxie LTD was Raadh&apos;s twelve-month controlled field study of OXIMO on a live e-commerce
+          company: when he removed the system, output fell 91%.
         </>
       }
       meta={[
@@ -174,7 +171,7 @@ export default function CVBlackBloxie() {
         .bb-rung-q { font-size: 18px; font-weight: 700; color: var(--pf-ink); margin: 0 0 8px; line-height: 1.4; }
         .bb-rung-a { font-size: 16px; line-height: 1.65; color: var(--pf-ink-2); margin: 0 0 12px; max-width: 75ch; }
         .bb-rung-v { display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 700; color: var(--pf-ink); margin: 0; padding-top: 10px; border-top: 1px solid var(--pf-border); }
-        .bb-rung-v::before { content: "Verdict"; font-family: var(--rx-mono, ui-monospace, monospace); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink-3); flex-shrink: 0; }
+        .bb-rung-v::before { content: "Answer"; font-family: var(--rx-mono, ui-monospace, monospace); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink-3); flex-shrink: 0; }
         .bb-rung.is-up .bb-rung-v { color: var(--pf-pos); }
         .bb-rung.is-final .bb-rung-v { color: var(--pf-accent); }
         @media (max-width: 640px) {
@@ -196,6 +193,23 @@ export default function CVBlackBloxie() {
         .bb-ceiling p:last-child { margin-bottom: 0; }
         .bb-ceiling strong { color: var(--pf-ink); font-weight: 700; }
       `}</style>
+
+      <div className="sx-points">
+        <ul className="sx-points-list">
+          <li>
+            <b>The company:</b> Black Bloxie LTD, incorporated in England and Wales on 11 September 2025 (company no.
+            16711223), with a real supplier and customers in ten countries.
+          </li>
+          <li>
+            <b>The result:</b> <strong>when Raadh removed the system, output fell 91%; when he restored it, output
+            recovered and overshot its original level.</strong>
+          </li>
+          <li>
+            <b>Why a removal test:</b> revenue alone cannot show whether the market would have delivered the same
+            result. A removal test can.
+          </li>
+        </ul>
+      </div>
 
       <div className="bb-note">
         <p>
@@ -279,7 +293,7 @@ export default function CVBlackBloxie() {
 
       <p className="bb-label">The falsification ladder — seven questions, twelve months</p>
       <p className="bb-ladder-intro">
-        Each rung is a test the thesis could have failed. They are in the order they were run, with the verdict on each.
+        Each rung is a test the thesis could have failed. They are in the order they were run, with the answer to each.
       </p>
       <p className="bb-ladder-tags"><span>7 rungs</span><span>12 months</span><span>Designed to fail</span></p>
       <ol className="bb-ladder">

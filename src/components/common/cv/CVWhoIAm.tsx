@@ -13,7 +13,9 @@ import VideoFacade from '@/components/common/VideoFacade';
 
 type Kind = 'venture' | 'build' | 'proof';
 
-const timeline: { age: string; year: string; kind: Kind; title: string; body: string }[] = [
+/* `body` opens with the summary; `points`, where present, lists the items
+   the summary covers, one per line. */
+const timeline: { age: string; year: string; kind: Kind; title: string; body: string; points?: string[]; cols?: boolean }[] = [
   {
     age: '12',
     year: '2020',
@@ -26,7 +28,15 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     year: '2020–25',
     kind: 'venture',
     title: 'Five ventures between 12 and 17',
-    body: 'A tournament gaming app (co-founded), the EWM trading algorithm, a web-development sales agency, an e-commerce store and a blockchain software project. Each failed at a different layer, and together they pointed to one finding: the constraint was coordination, not individual capability.',
+    body: 'Each failed at a different layer, and together they pointed to one finding: the constraint was coordination, not individual capability.',
+    points: [
+      'A tournament gaming app (co-founded)',
+      'The EWM trading algorithm',
+      'A web-development sales agency',
+      'An e-commerce store',
+      'A blockchain software project',
+    ],
+    cols: true,
   },
   {
     age: '15',
@@ -47,7 +57,11 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     year: '2025–26',
     kind: 'build',
     title: 'Black Bloxie LTD: a twelve-month field study',
-    body: 'A UK company operated as a controlled test of OXIMO: the system was removed and restored to measure its causal effect (−91%, then +1,300%). The study also exposed the limit that led to ORMAS: the underlying models could not learn from noisy production data.',
+    body: 'A UK company operated as a controlled test of OXIMO.',
+    points: [
+      'The system was removed and restored to measure its causal effect (−91%, then +1,300%).',
+      'The study also exposed the limit that led to ORMAS: the underlying models could not learn from noisy production data.',
+    ],
   },
   {
     age: '17–18',
@@ -61,7 +75,13 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     year: '2026',
     kind: 'proof',
     title: 'DeepMath 2026 · three papers · IEEE TNNLS and NeurIPS reviewer · Cohere Labs talk',
-    body: 'OXIEDO is building ORMAS for regulated industries. The stability paper is accepted at DeepMath 2026 after double-blind review and shown at The Ohio State University; Raadh reviews for IEEE Transactions on Neural Networks and Learning Systems and the NeurIPS 2026 Workshop on Trustworthy AI for Good, and gave invited talks at Cohere Labs and at ML Collective\'s Deep Learning: Classics and Trends. In November he published a follow-up on resets and a research project on a fire-safety problem in NASA\'s plans for the Moon.',
+    body: 'OXIEDO is building ORMAS for regulated industries, and the research behind it has passed peer review.',
+    points: [
+      'The stability paper is accepted at DeepMath 2026 after double-blind review and shown at The Ohio State University.',
+      'Raadh reviews for IEEE Transactions on Neural Networks and Learning Systems and the NeurIPS 2026 Workshop on Trustworthy AI for Good.',
+      'He gave an invited talk at Cohere Labs (2 Nov 2026) and is invited to speak at ML Collective\'s Deep Learning: Classics and Trends (4 Dec 2026).',
+      'In November he published a follow-up on resets and a research project on a fire-safety problem in NASA\'s plans for the Moon.',
+    ],
   },
 ];
 
@@ -78,7 +98,7 @@ const systems = [
   {
     name: 'OXIEDO',
     role: 'The business',
-    line: 'Licensing the architecture to institutions that cannot yet train on their own regulated data.',
+    line: 'Building ORMAS for institutions that cannot yet train on their own regulated data.',
     stat: 'Live',
     statLbl: 'oxiedo.com · five sectors',
     href: '/work#oxiedo',
@@ -306,14 +326,18 @@ export default function CVWhoIAm() {
 
       <div className="col-12">
         <div className="sx-head">
-          <div className="sx-eyebrow">Profile</div>
+          <div className="sx-eyebrow">Profile · Background and timeline</div>
           <h2 className="sx-title">
             Founder first: from a first venture at 12 to OXIEDO at <span className="age">18</span>
           </h2>
+          <p className="sx-lead">
+            Between the ages of 12 and 18, Rokib Al Dhin Raadh ran five ventures, built OXIMO, tested it in a
+            twelve-month field study, invented ORMAS and became founder and CEO of OXIEDO.
+          </p>
         </div>
 
-        {/* ── The founder video carries the introduction itself — no filler
-             copy beside it, and no separate lead paragraph above it. ── */}
+        {/* ── One summary line above; the founder video then carries the
+             introduction, with no filler copy beside it. ── */}
         <div className="wi-why">
           <div className="wi-why-embed">
             <VideoFacade
@@ -359,6 +383,11 @@ export default function CVWhoIAm() {
               <div className="wi-tl-body">
                 <div className={`wi-tl-t${t.kind === 'proof' ? ' proof' : ''}`}>{t.title}</div>
                 <div className="wi-tl-d">{t.body}</div>
+                {t.points ? (
+                  <ul className={`wi-tl-pts${t.cols ? ' is-cols' : ''}`}>
+                    {t.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                ) : null}
               </div>
             </div>
           ))}

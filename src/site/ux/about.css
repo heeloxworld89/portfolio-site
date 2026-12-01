@@ -539,7 +539,7 @@ body:has(.ux-about) { overflow-x: clip !important; overflow-y: visible !importan
 .ux-about .rec-ef-pair .rec-status-head { flex-wrap: wrap; row-gap: 12px; }
 .ux-about .rec-ef-pair .rec-stages { margin-top: 8px; flex-wrap: wrap; }
 
-/* Verdict: three findings in three columns, no empty fourth slot. */
+/* "What it adds up to": three findings in three columns, no empty fourth slot. */
 @media (min-width: 900px) {
   .ux-about .rec-verdict { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -559,4 +559,49 @@ body:has(.ux-about) { overflow-x: clip !important; overflow-y: visible !importan
 .ux-about .os-close p { max-width: none; }
 @media (min-width: 621px) and (max-width: 1000px) {
   .ux-about .os-band-cell:last-child { grid-column: span 2; }
+}
+
+/* ── Summary first ─────────────────────────────────────────────────────
+   At a glance (the shared KeyFacts block) sits between the page head and
+   the On this page bar; each section then opens with a one-sentence lead
+   and .sx-points, the lead's facts one per line. Same square teal bullet
+   as KeyFacts, so the two read as one system. */
+.ux-about .ab-glance .rx-kf-note a { color: var(--rx-teal-2); text-decoration: underline; text-underline-offset: 2px; }
+/* The legacy theme puts 10px margins on every li; the grid gap alone should space the list. */
+.ux-about .ab-glance .rx-kf-list li { margin: 0; }
+
+.ux-about .sx-points { margin: -14px 0 48px; max-width: 1080px; }
+.ux-about .sx-points.is-split {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 48px;
+}
+.ux-about .sx-points-k {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--rx-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--rx-teal); margin: 0 0 14px;
+}
+.ux-about .sx-points-k::after { content: ""; flex: 1; height: 1px; background: var(--rx-line-soft); }
+.ux-about .sx-points-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ux-about .sx-points-list li {
+  position: relative; margin: 0; padding-left: 20px; max-width: 76ch;
+  font-size: 16px; line-height: 1.6; color: var(--rx-ink-2);
+}
+.ux-about .sx-points-list li::before {
+  content: ""; position: absolute; left: 0; top: .66em; width: 7px; height: 7px; background: var(--rx-teal);
+}
+.ux-about .sx-points-list b { color: var(--rx-ink); font-weight: 700; }
+.rx .ux-about .sx-points-list a { color: var(--rx-teal-2); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 860px) {
+  .ux-about .sx-points.is-split { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 620px) {
+  .ux-about .sx-points { margin: -8px 0 40px; }
+  .ux-about .sx-points-list li { font-size: 15.5px; }
+}
+
+/* Timeline entries with several items: summary line, then the items. */
+.ux-about .wi-tl-pts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-width: var(--ab-measure); }
+.ux-about .wi-tl-pts li { position: relative; margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--rx-ink-2); }
+.ux-about .wi-tl-pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--rx-teal); }
+@media (min-width: 721px) {
+  .ux-about .wi-tl-pts.is-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 }

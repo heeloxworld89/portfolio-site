@@ -7,7 +7,14 @@ export default function CVClosingAsk() {
       phase="about"
       eyebrow="Contact"
       title="Review the research, reproduce the results, or discuss OXIEDO."
-      lead="Rokib Al Dhin Raadh, founder and CEO of OXIEDO, takes direct enquiries from researchers reviewing the ORMAS stability result, investors and partners in compute and regulated data, and engineers reproducing the 383 experiments. Each has a starting point below."
+      lead={
+        <>
+          Rokib Al Dhin Raadh, founder and CEO of OXIEDO, takes direct enquiries at{' '}
+          <a href="mailto:raadh@oxiedo.com">raadh@oxiedo.com</a>. Researchers reviewing the ORMAS stability result,
+          investors and partners in compute and regulated data, and engineers reproducing the 383 experiments each
+          have a starting point below.
+        </>
+      }
       last
     >
       <style>{`
