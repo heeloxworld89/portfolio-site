@@ -9,17 +9,52 @@ export default function CVRecognition() {
       title={<>Recognition in 2026, at <span className="age">18</span>.</>}
       lead={
         <>
-          In research: a sole-authored paper accepted after double-blind review at DeepMath 2026 and shown at its
-          poster session at The Ohio State University; two more sole-authored papers in November, a follow-up on
-          resets and a research project on a fire-safety problem in NASA&apos;s plans for the Moon; reviewer roles for IEEE Transactions on Neural Networks and
-          Learning Systems and the NeurIPS 2026 Workshop on Trustworthy AI for Good; invited talks at Cohere Labs and at ML Collective&apos;s
-          Deep Learning: Classics and Trends; the highest-ranked application in the Cosmos Institute review
-          cycle; and a finalist place at IARCO 2026, ranked 24th of 145 in the Junior division. In venture: OXIEDO
-          was offered a place by Freshmango, Raadh was a finalist for The Bridge by Entrepreneur First, and he reached
-          the final round of The Residency in San Francisco.
+          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a peer-reviewed DeepMath 2026 paper, reviewer
+          roles at IEEE TNNLS and a NeurIPS 2026 workshop, invited talks, independent rankings and venture-programme
+          selections.
         </>
       }
     >
+      {/* The year in one list, split the way the record is: research, then
+          venture. Each item has its own dated entry further down. */}
+      <div className="sx-points is-split">
+        <div className="sx-points-col">
+          <p className="sx-points-k">In research</p>
+          <ul className="sx-points-list">
+            <li>
+              <b>Peer-reviewed paper:</b> sole-authored, accepted after double-blind review at{' '}
+              <a href="/deepmath">DeepMath 2026</a> and shown at its poster session at The Ohio State University.
+            </li>
+            <li>
+              <b>Two more sole-authored papers in November:</b> a follow-up on resets, and a research project on a{' '}
+              <a href="/lunar-fire-safety">fire-safety problem in NASA&apos;s plans for the Moon</a>.
+            </li>
+            <li>
+              <b>Reviewer roles:</b> IEEE Transactions on Neural Networks and Learning Systems, and the NeurIPS 2026
+              Workshop on Trustworthy AI for Good.
+            </li>
+            <li>
+              <b>Invited talks:</b> Cohere Labs (2 Nov 2026), and ML Collective&apos;s Deep Learning: Classics and
+              Trends (4 Dec 2026).
+            </li>
+            <li>
+              <b>Cosmos Institute:</b> the highest-ranked application in its review cycle.
+            </li>
+            <li>
+              <b>IARCO 2026:</b> finalist, ranked 24th of 145 in the Junior division.
+            </li>
+          </ul>
+        </div>
+        <div className="sx-points-col">
+          <p className="sx-points-k">In venture</p>
+          <ul className="sx-points-list">
+            <li><b>Freshmango:</b> offered OXIEDO a place in its accelerator.</li>
+            <li><b>Entrepreneur First:</b> Raadh was a finalist for The Bridge.</li>
+            <li><b>The Residency:</b> Raadh reached the final round, in San Francisco.</li>
+          </ul>
+        </div>
+      </div>
+
       <style>{`
         .rec-card {
           background: var(--pf-surface);

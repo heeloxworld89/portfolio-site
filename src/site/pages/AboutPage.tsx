@@ -5,6 +5,8 @@ import CVOriginStatement from "@/components/common/cv/CVOriginStatement";
 import CVEducation from "@/components/common/cv/CVEducation";
 import CVClosingAsk from "@/components/common/cv/CVClosingAsk";
 import SiteLayout from "../SiteLayout";
+import KeyFacts from "../KeyFacts";
+import { links } from "../data";
 import "../ux/about.css";
 
 const toc = [
@@ -61,9 +63,52 @@ export default function AboutPage() {
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">About</h2>
             <h1>Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO.</h1>
-            <p>AI researcher, founder and CEO of OXIEDO, and inventor of ORMAS, a self-repairing neural network. He is the sole author of a paper accepted after double-blind review at DeepMath 2026, was a reviewer for a NeurIPS 2026 workshop and gave an invited talk at Cohere Labs. The recognition record, background, personal statement, education and contact follow.</p>
+            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network.</p>
           </div>
         </section>
+        {/* Summary first: the facts people and search engines ask for, as a
+            plain list. Every item is detailed, with sources, further down. */}
+        <div className="rx-wrap ab-glance">
+          <KeyFacts
+            items={[
+              { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
+              { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; inventor of ORMAS, a self-repairing neural network." },
+              {
+                k: "Peer review",
+                v: <>Sole author of a paper accepted after double-blind review at <a href="/deepmath">DeepMath 2026</a> (The Ohio State University); one of 41 accepted papers.</>,
+              },
+              {
+                k: "Reviewer roles",
+                v: <>Reviewer for IEEE TNNLS, recruited at 18 by Associate Editor Prof. Jindong Wang (William &amp; Mary), and for the <a href={links.neuripsReviewers}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a>.</>,
+              },
+              {
+                k: "Talks",
+                v: <>Invited talk at Cohere Labs, 2 Nov 2026 (<a href={links.cohereRecording}>recording</a>); invited to speak at ML Collective&apos;s <a href={links.dlct}>Deep Learning: Classics and Trends</a> on 4 Dec 2026.</>,
+              },
+              {
+                k: "Invention",
+                v: <><a href="/research">ORMAS</a> recovers to 80.3% accuracy on CIFAR-10 after two trained layers are zeroed; standard training stays at 10.0% (chance).</>,
+              },
+              {
+                k: "Software",
+                v: <><a href={links.monitor}>ormas-monitor</a>, an open-source PyTorch training monitor on PyPI: more than 1,700 downloads in its first five weeks (<a href={links.monitorDownloads}>pepy.tech</a>).</>,
+              },
+              {
+                k: "Recognition",
+                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist, 24th of 145 (Junior division); final round of The Residency, San Francisco.</>,
+              },
+              {
+                k: "Education",
+                v: "Homeschooled high school senior and prospective undergraduate; seven MIT Open Learning (MITx) programs; DeepLearning.AI Deep Learning Specialization.",
+              },
+              {
+                k: "Contact",
+                v: <><a href={`mailto:${links.email}`}>{links.email}</a>; replies are typically sent within one working day.</>,
+              },
+            ]}
+            note={<>The recognition record, background, personal statement, education and contact follow below. Every claim is listed with its source on the <a href="/evidence">Evidence page</a>.</>}
+          />
+        </div>
         <nav className="ab-toc" aria-label="On this page">
           <div className="rx-wrap ab-toc-in">
             <span className="ab-toc-k">On this page</span>

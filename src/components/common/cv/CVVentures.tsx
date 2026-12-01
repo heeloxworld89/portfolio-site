@@ -156,7 +156,7 @@ export default function CVVentures() {
         </p>
         <p>
           A structural problem needed a structural answer. That conclusion produced OXIMO; OXIMO&apos;s limit
-          on real-world data produced ORMAS; ORMAS is the technology OXIEDO licenses.
+          on real-world data produced ORMAS; ORMAS is the technology OXIEDO is building.
         </p>
       </div>
     </CVSection>

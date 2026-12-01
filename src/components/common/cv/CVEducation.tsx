@@ -9,12 +9,21 @@ export default function CVEducation() {
       lead={
         <>
           Rokib Al Dhin Raadh, <span className="age">18</span>, is in his final year of secondary school and chose to learn his field
-          independently, without a university or advisor. He completed seven MIT Open Learning (MITx) programmes
-          and Andrew Ng&apos;s Deep Learning Specialization, and learned whatever each problem required: control
-          theory for the ORMAS stability proof, market microstructure and UK company law alongside machine learning.
+          independently, without a university or advisor.
         </>
       }
     >
+      <div className="sx-points">
+        <ul className="sx-points-list">
+          <li><b>MIT Open Learning:</b> completed seven MITx programmes.</li>
+          <li><b>DeepLearning.AI:</b> completed Andrew Ng&apos;s Deep Learning Specialization.</li>
+          <li>
+            <b>Self-taught:</b> learned whatever each problem required: control theory for the ORMAS stability
+            proof, market microstructure and UK company law alongside machine learning.
+          </li>
+        </ul>
+      </div>
+
       <style>{`
         .edu-grid {
           display: grid;
@@ -167,7 +176,7 @@ export default function CVEducation() {
             <p className="mit-lede">
               As a high school senior, Raadh completed seven programs from MIT Open Learning, covering foundation
               models, AI in medicine, energy and transportation, and AI entrepreneurship: the same regulated sectors
-              OXIEDO now sells into.
+              OXIEDO is now building for.
             </p>
             <div className="mit-stats">
               <div><b>7</b><span>MIT programs completed</span></div>
