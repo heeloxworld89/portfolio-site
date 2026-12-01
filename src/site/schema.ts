@@ -10,11 +10,21 @@ const SITE = "https://www.raadh.me";
 const BUILT_AT = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
 const id = (frag: string) => `${SITE}/#${frag}`;
 const ref = (frag: string) => ({ "@id": id(frag) });
-// The one-sentence entity definition, repeated verbatim in the page meta,
-// public/llms.txt and here so every system that summarises him converges on it.
+// The entity definition: a complete answer to "Who is Rokib Al Dhin Raadh?"
+// that survives being quoted on its own. The first sentence is the fact
+// bank's one-line definition, also used in the home page meta and
+// public/llms.txt, so every system that summarises him converges on it.
+// Summary first: every other fact lives in its own structured property
+// (hasOccupation, award, memberOf, performerIn, the papers and the events).
 const DEFINITION =
-  "Rokib Al Dhin Raadh is an 18-year-old AI researcher and the founder and CEO of OXIEDO. He is the inventor of ORMAS, a self-repairing neural network, and the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026.";
+  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026.";
 const wiki = (name: string, slug: string) => ({ "@type": "Thing", name, sameAs: `https://en.wikipedia.org/wiki/${slug}` });
+const osu = {
+  "@type": "Place",
+  name: "The Ohio State University",
+  sameAs: "https://en.wikipedia.org/wiki/Ohio_State_University",
+  address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
+};
 
 const person = {
   "@type": "Person",
@@ -29,14 +39,28 @@ const person = {
     url: `${SITE}/assets/images/banner/header-left-user.jpg`,
     caption: "Rokib Al Dhin Raadh",
   },
-  description: `${DEFINITION} He developed ORMAS independently over 383 experiments on one RTX 3090. In November 2026 he published two more sole-authored papers: a follow-up proving which resets can revive a dead BatchNorm–ReLU unit, and a research project on a fire-safety problem in NASA's plans for the Moon. At 18 he was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS). He was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and gave an invited talk at Cohere Labs in November 2026; in December 2026 he was invited to speak at ML Collective's Deep Learning: Classics and Trends. His open-source tool ormas-monitor has been downloaded more than 1,700 times. Through OXIEDO he is building ORMAS for on-premise use in regulated industries.`,
+  description: DEFINITION,
   disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
   jobTitle: "AI Researcher; Founder & CEO, OXIEDO",
   hasOccupation: [
-    { "@type": "Occupation", name: "Founder & Chief Executive Officer" },
-    { "@type": "Occupation", name: "Inventor of ORMAS, a self-repairing neural network" },
-    { "@type": "Occupation", name: "Independent AI researcher" },
+    {
+      "@type": "Occupation",
+      name: "Founder & Chief Executive Officer",
+      description: "Founder and CEO of OXIEDO, which is building ORMAS for on-premise use in regulated industries; founder of Black Bloxie LTD (England and Wales).",
+    },
+    {
+      "@type": "Occupation",
+      name: "Inventor of ORMAS, a self-repairing neural network",
+      description: "Developed ORMAS independently over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.",
+    },
+    {
+      "@type": "Occupation",
+      name: "Independent AI researcher",
+      description: "Sole author of three papers in 2026: the DeepMath 2026 stability paper; a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and a research project on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
+    },
   ],
+  // Invited talks: Cohere Labs (2 Nov 2026, given) and DLCT (4 Dec 2026, upcoming).
+  performerIn: [ref("cohere-labs-talk-2026"), ref("dlct-talk-2026")],
   worksFor: ref("oxiedo"),
   homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" } },
   nationality: { "@type": "Country", name: "Bangladesh" },
@@ -65,24 +89,42 @@ const person = {
   ],
   award: [
     "DeepMath 2026: sole-authored paper accepted after double-blind review (poster), Conference on the Mathematical Theory of Deep Neural Networks, The Ohio State University",
-    "IARCO 2026: finalist, ranked 24th of 145 in the Junior division, International Academic Research Competition",
-    "Cosmos Institute: highest-ranked application in its 2026 review cycle",
+    "IARCO 2026: finalist, ranked 24th of 145 in the Junior division, International Academic Research Competition (about 500 participants from 60 countries)",
+    "Cosmos Institute: highest-ranked application in its 2026 review cycle, invited to the technical track",
     "The Bridge by Entrepreneur First, San Francisco: finalist (2026)",
+    "Freshmango accelerator: offered OXIEDO a place (2026)",
   ],
   memberOf: [
-    { "@type": "Organization", name: "Cohere Labs", url: "https://cohere.com/research" },
-    { "@type": "Organization", name: "FIAP", url: "https://www.fiap.com.br/" },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Invited member of the research community",
+      startDate: "2026-09-25",
+      description: "Cohere Labs invited Raadh into its research community on the basis of ORMAS, which it described as showing “remarkable initiative in ML safety and auditability.”",
+      memberOf: { "@type": "Organization", name: "Cohere Labs", url: "https://cohere.com/research" },
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Member",
+      description: "FIAP sponsored his place in MIT Open Learning's Universal AI program.",
+      memberOf: {
+        "@type": "Organization",
+        name: "FIAP",
+        url: "https://www.fiap.com.br/",
+        address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressCountry: "BR" },
+      },
+    },
     {
       "@type": "OrganizationRole",
       roleName: "Reviewer",
-      startDate: "2026",
+      startDate: "2026-09",
+      description: "Reviewed submissions on mechanistic interpretability, attribution, model auditing and post-deployment monitoring for the workshop, held at the Palais des Congrès de Paris on 12 December 2026. The workshop lists him among its reviewers.",
       memberOf: { "@type": "Organization", name: "NeurIPS 2026 Workshop on Trustworthy AI for Good", url: links.neurips },
     },
     {
       "@type": "OrganizationRole",
       roleName: "Reviewer",
       startDate: "2026-11",
-      description: "At 18, before starting university and with no institutional affiliation, Raadh was recruited as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary. He is reviewing a manuscript for the journal and has been added to its reviewer database.",
+      description: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), before starting university and with no institutional affiliation. He is reviewing a manuscript for the journal and has been added to its reviewer database.",
       memberOf: { "@type": "Periodical", name: "IEEE Transactions on Neural Networks and Learning Systems", alternateName: ["IEEE TNNLS", "TNNLS"], url: "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems" },
     },
   ],
@@ -126,17 +168,18 @@ const oxiedo = {
   founder: ref("person"),
   employee: ref("person"),
   description:
-    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change in a training run, for model-risk teams (SR 26-2) and the EU AI Act's high-risk obligations.",
-  knowsAbout: ["Auditable AI training", "AI model risk management", "EU AI Act compliance", "Self-repairing neural networks"],
-  makesOffer: {
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: "ORMAS on-premise licence with the Model Change Record",
-      description: "Annual on-premise licence for the ORMAS training architecture and a tamper-evident record of every weight change during training.",
-      provider: { "@id": id("oxiedo") },
-    },
-  },
+    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries such as banks and hospitals.",
+  disambiguatingDescription:
+    "AI company building ORMAS with the Model Change Record: a tamper-evident log of every weight change in a training run.",
+  // OXIEDO is building ORMAS and has no customers, so there is no Offer here.
+  knowsAbout: [
+    "Auditable AI training",
+    "AI model risk management",
+    "SR 26-2 model-risk validation",
+    "EU AI Act compliance",
+    "EU AI Act high-risk record-keeping obligations",
+    "Self-repairing neural networks",
+  ],
   sameAs: [links.oxiedo],
 };
 
@@ -152,7 +195,7 @@ const blackBloxie = {
   identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: "16711223", url: "https://find-and-update.company-information.service.gov.uk/company/16711223" },
   sameAs: ["https://www.blackbloxie.com/pages/leadership", "https://find-and-update.company-information.service.gov.uk/company/16711223"],
   description:
-    "UK company incorporated in England and Wales on 11 September 2025 and run on the OXIMO multi-agent system for a twelve-month controlled field study; removing OXIMO cut output by 91%.",
+    "Black Bloxie LTD is a UK e-commerce company founded by Rokib Al Dhin Raadh and incorporated in England and Wales on 11 September 2025. It ran on the OXIMO multi-agent system for a twelve-month controlled field study; removing OXIMO cut output by 91%.",
 };
 
 const deepmath = {
@@ -164,14 +207,22 @@ const deepmath = {
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   url: links.deepmath,
-  location: {
-    "@type": "Place",
-    name: "The Ohio State University",
-    sameAs: "https://en.wikipedia.org/wiki/Ohio_State_University",
-    address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
-  },
+  location: osu,
   description:
-    "Conference on the Mathematical Theory of Deep Neural Networks, in its eighth year, hosted in 2026 by The Ohio State University. Papers are accepted after double-blind review; 41 were accepted in 2026 (8 contributed talks and 33 posters). Invited speakers: Alfred Hero (University of Michigan), Renyuan Xu (Stanford University), Yuting Wei (University of Pennsylvania), Wenjing Liao (Georgia Tech), Randall Balestriero (Brown University) and Mo Zhou (University of Washington). The poster session included papers co-authored by René Vidal, Richard Baraniuk, Laura Balzano, Christos Thrampoulidis, Jonathan Keating, Ness Shroff, Aylin Yener and Zhihui Zhu, and paper 36 by Rokib Al Dhin Raadh, sole author.",
+    "Conference on the Mathematical Theory of Deep Neural Networks, in its eighth year, hosted in 2026 by The Ohio State University. Papers are accepted after double-blind review; 41 were accepted in 2026 (8 contributed talks and 33 posters).",
+  // The poster session that showed Raadh's paper, with the programme's detail.
+  subEvent: {
+    "@type": "Event",
+    name: "DeepMath 2026 poster session",
+    startDate: "2026-10-29",
+    endDate: "2026-10-29",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: osu,
+    description:
+      "Poster session of DeepMath 2026. It included papers co-authored by René Vidal, Richard Baraniuk, Laura Balzano, Christos Thrampoulidis, Jonathan Keating, Ness Shroff, Aylin Yener and Zhihui Zhu, and paper 36 by Rokib Al Dhin Raadh, sole author.",
+    workFeatured: ref("deepmath-paper"),
+  },
   // Invited speakers, as printed in the conference programme.
   performer: [
     ["Alfred Hero", "University of Michigan"], ["Renyuan Xu", "Stanford University"],
@@ -225,6 +276,27 @@ const cohereTalk = {
   },
 };
 
+// Upcoming on 1 Dec 2026: he is invited to speak, the talk has not happened yet.
+const dlctTalk = {
+  "@type": "Event",
+  "@id": id("dlct-talk-2026"),
+  name: "Dead channels in published models: what you can prove, and what you can only measure",
+  startDate: "2026-12-04T10:00:00-08:00",
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+  url: links.dlct,
+  location: { "@type": "VirtualLocation", url: links.dlct },
+  organizer: [
+    { "@type": "Organization", name: "ML Collective", url: "https://mlcollective.org/" },
+    { "@type": "Person", name: "Rosanne Liu" },
+    { "@type": "Person", name: "Jason Yosinski" },
+  ],
+  performer: ref("person"),
+  description:
+    "Invited talk by Rokib Al Dhin Raadh at Deep Learning: Classics and Trends (DLCT), ML Collective's weekly research reading group, running since 2018. It covers ORMAS, the DeepMath stability paper and dead channels in published torchvision models.",
+  about: [ref("ormas-preprint"), ref("deepmath-paper"), ref("dead-channels")],
+};
+
 const deepmathPaper = {
   "@type": "ScholarlyArticle",
   "@id": id("deepmath-paper"),
@@ -239,8 +311,12 @@ const deepmathPaper = {
   image: `${SITE}/assets/deepmath/poster-at-deepmath.jpg`,
   creativeWorkStatus: "Accepted (poster) after double-blind review, DeepMath 2026",
   keywords: ["Input-to-State Stability", "self-repairing neural networks", "training dynamics", "switched systems", "ORMAS"],
+  // Summary first; the results are in `abstract`, the poster session (paper
+  // 36, other authors in the session) in the DeepMath event's subEvent.
   description:
-    "Local stability analysis of self-repairing neural network training. Bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability), and per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel, so self-repairing training is a switched system. Sole author. Accepted after double-blind review at DeepMath 2026, The Ohio State University; poster session 29 October 2026; one of 41 accepted papers (paper 36), in the same poster session as papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano.",
+    "Local stability analysis of self-repairing neural network training by Rokib Al Dhin Raadh, sole author. Accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers; poster session 29 October 2026.",
+  abstract:
+    "Bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability), and per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel, so self-repairing training is a switched system.",
   about: [wiki("Input-to-state stability", "Input-to-state_stability"), wiki("Deep learning", "Deep_learning")],
   isBasedOn: ref("ormas-preprint"),
   subjectOf: ref("deepmath-2026"),
@@ -262,6 +338,8 @@ const ormasPreprint = {
   isAccessibleForFree: true,
   keywords: ["ORMAS", "self-repairing neural networks", "self-correcting neural networks", "auditable AI training", "interpretability"],
   description:
+    "Preprint by Rokib Al Dhin Raadh introducing ORMAS, a self-repairing neural network. After trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0%.",
+  abstract:
     "A neural network architecture that identifies, repairs and records its own failing components during training. After trained convolutional layers are zeroed (CIFAR-10, three seeds), ORMAS recovers to 80.3% accuracy while standard training stays at 10.0%. 383 controlled experiments across four architectures on a single RTX 3090.",
   about: [wiki("Neural networks", "Neural_network_(machine_learning)"), wiki("Explainable artificial intelligence", "Explainable_artificial_intelligence")],
   hasPart: ref("ormas-code"),
@@ -285,7 +363,9 @@ const resetsPreprint = {
   creativeWorkStatus: "Under review",
   keywords: ["input-to-state stability", "dead neurons", "resets", "dwell time", "batch normalization", "Polyak-Łojasiewicz condition", "hybrid systems", "training dynamics"],
   description:
-    "Models neural network training with repair as a hybrid system. Proves that a dead Conv–BatchNorm–ReLU channel is absorbing for SGD, heavy ball and Adam-type optimisers under stated conditions, and that a filter-only redraw cannot revive it: the reset must write the BatchNorm scale and shift. Bounded corrections keep gradient descent locally exponentially input-to-state stable on a Polyak–Łojasiewicz sublevel set, and redraws meeting a dwell-time condition keep it locally practically ISS. CIFAR-10, three seeds: 10.00% after a filter-only redraw, 81.2 ± 0.7% after a BatchNorm-only reset. Sole author.",
+    "Preprint by Rokib Al Dhin Raadh, sole author (Zenodo, 20 November 2026, under review). It proves that a dead BatchNorm–ReLU unit cannot be revived by gradient training or a filter-only redraw; the reset must write BatchNorm.",
+  abstract:
+    "Models neural network training with repair as a hybrid system. Proves that a dead Conv–BatchNorm–ReLU channel is absorbing for SGD, heavy ball and Adam-type optimisers under stated conditions, and that a filter-only redraw cannot revive it: the reset must write the BatchNorm scale and shift. Bounded corrections keep gradient descent locally exponentially input-to-state stable on a Polyak–Łojasiewicz sublevel set, and redraws meeting a dwell-time condition keep it locally practically ISS. CIFAR-10, three seeds: 10.00% after a filter-only redraw, 81.2 ± 0.7% after a BatchNorm-only reset.",
   about: [wiki("Input-to-state stability", "Input-to-state_stability"), wiki("Batch normalization", "Batch_normalization")],
   isBasedOn: ref("deepmath-paper"),
 };
@@ -306,8 +386,11 @@ const firePreprint = {
   license: "https://creativecommons.org/licenses/by/4.0/",
   isAccessibleForFree: true,
   keywords: ["spacecraft fire safety", "exploration atmosphere", "oxygen partial pressure", "maximum oxygen concentration", "reduced pressure", "NASA-STD-6016C exception (f)", "lunar burn-down test", "pre-registration"],
+  // Independent research on public NASA documents and data; no NASA affiliation.
   description:
-    "Proves an exact condition for when the oxygen partial-pressure rule of NASA-STD-6016C, exception (f), never licenses a failing atmosphere across a pressure interval: the secant slope of the limiting oxygen fraction against pressure must lie in [0, 1]. On NASA White Sands data for 22 materials the rule licenses no known failure, while reading by oxygen share alone licenses one on 38 of 44 upward pairs. Registers predictions for the FM2 lunar burn-down tests before any FM2 data were public. Sole author.",
+    "Proves when NASA's rule for carrying fire-test results across cabin pressures is safe, checks it on NASA White Sands data for 22 materials, and registers predictions for FM2, the first fire experiment planned on the Moon. Independent research by Rokib Al Dhin Raadh, sole author.",
+  abstract:
+    "NASA's lunar habitats are planned at 34% oxygen and 8.2 psia, above most of NASA's material fire data. The paper proves an exact condition for when the oxygen partial-pressure rule of NASA-STD-6016C, exception (f), never licenses a failing atmosphere across a pressure interval: the secant slope of the limiting oxygen fraction against pressure must lie in [0, 1]. On NASA White Sands data for 22 materials the rule licenses no known failure, while reading by oxygen share alone licenses one on 38 of 44 upward pairs. It registers predictions for the FM2 lunar burn-down tests before any FM2 data were public.",
   about: [wiki("Fire safety", "Fire_safety"), wiki("Cabin pressurization", "Cabin_pressurization")],
   isPartOf: ref("lunar-project"),
 };
@@ -320,8 +403,10 @@ const lunarProject = {
   url: `${SITE}/lunar-fire-safety`,
   founder: ref("person"),
   member: ref("person"),
+  // Summary first; the atmosphere figures, the data check and the FM2
+  // predictions are in the paper (fire-preprint) this project publishes.
   description:
-    "Research project by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. NASA's lunar habitats are planned at 34% oxygen and 8.2 psia, above most of NASA's material fire data. The project gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another (NASA-STD-6016C exception (f)), checks it on NASA White Sands data for 22 materials, and registers predictions for FM2, the first fire experiment planned on the lunar surface, before it flies.",
+    "Independent research project by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. It gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, for NASA's lunar habitats planned at 34% oxygen and 8.2 psia.",
   keywords: ["spacecraft fire safety", "lunar habitat atmosphere", "oxygen partial pressure", "NASA-STD-6016C", "FM2", "pre-registration"],
   subjectOf: ref("fire-preprint"),
   image: `${SITE}/og/lunar-fire-safety-v4.jpg`,
@@ -344,7 +429,7 @@ const ormasMonitor = {
   "@id": id("ormas-monitor"),
   name: "ormas-monitor",
   description:
-    "Open training monitor for PyTorch: per-layer alarms, dead-channel certification based on the DeepMath 2026 result, optional repair and a tamper-evident training log.",
+    "Open training monitor for PyTorch: per-layer alarms, dead-channel certification based on the DeepMath 2026 result, optional repair and a tamper-evident training log. Downloaded more than 1,700 times on PyPI in its first five weeks (pepy.tech).",
   url: links.monitor,
   codeRepository: links.monitor,
   programmingLanguage: "Python",
@@ -359,6 +444,8 @@ const oximo = {
   "@id": id("oximo"),
   name: "OXIMO",
   description: "A 40,933-line multi-agent operating system that turns a one-sentence brief into an organisation and creates the roles it lacks; 2,069 passing tests.",
+  dateCreated: "2023",
+  creativeWorkStatus: "Concluded (2023–2025)",
   codeRepository: links.oximoCode,
   programmingLanguage: "Python",
   author: ref("person"),
@@ -378,7 +465,8 @@ const oximoReport = {
 const deadChannels = {
   "@type": "TechArticle",
   "@id": id("dead-channels"),
-  headline: pages["/dead-channels"].title,
+  // The article's visible h1; the page <title> is a shorter form of it.
+  headline: "VGG-19-BN spends 18.6% of its compute on channels that output zero",
   description: pages["/dead-channels"].description,
   author: ref("person"),
   datePublished: "2026-11-05",
@@ -459,6 +547,6 @@ export function schemaFor(path: string): string {
       ],
     },
   };
-  const graph = [website, page, person, oxiedo, blackBloxie, ormasPreprint, deepmathPaper, resetsPreprint, firePreprint, lunarProject, deepmath, cohereTalk, ormasCode, ormasMonitor, oximo, oximoReport, deadChannels, articleList];
+  const graph = [website, page, person, oxiedo, blackBloxie, ormasPreprint, deepmathPaper, resetsPreprint, firePreprint, lunarProject, deepmath, cohereTalk, dlctTalk, ormasCode, ormasMonitor, oximo, oximoReport, deadChannels, articleList];
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
 }

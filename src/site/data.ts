@@ -256,60 +256,67 @@ export const publications = [
   },
 ];
 
-// title/description drive the tab, search results and link previews; image is
-// the share card rendered by assets-source/og/make.cjs.
+// title/description drive the tab, search results and link previews (og: and
+// twitter: tags reuse them); image is the share card rendered by
+// assets-source/og/make.cjs. Summary first, so nothing is cut off when quoted:
+// title at most 60 characters, most important words first; description
+// 120–155 characters, one or two complete sentences that answer the page's
+// main query. Every fact a description leaves out is on the page itself.
+// scripts/prerender.mjs warns when a value falls outside these limits.
 export const pages = {
   "/": {
-    title: "Rokib Al Dhin Raadh — AI Researcher, Founder of OXIEDO, Inventor of ORMAS",
+    title: "Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
     description:
-      "Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO. Sole-authored DeepMath 2026 paper; reviewer for IEEE TNNLS and NeurIPS 2026; Cohere Labs talk.",
+      "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, founder and CEO of OXIEDO, and inventor of ORMAS, a self-repairing neural network.",
     image: "/og/home-v5.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/research": {
-    title: "ORMAS: The Self-Repairing Neural Network — Rokib Al Dhin Raadh",
+    title: "ORMAS: Self-Repairing Neural Network — Rokib Al Dhin Raadh",
     description:
-      "ORMAS repairs its own failures during training: 80.3% accuracy after trained layers are zeroed, against 10.0% for standard training. Stability paper at DeepMath 2026.",
+      "ORMAS, Rokib Al Dhin Raadh's self-repairing neural network, recovers to 80.3% accuracy after trained layers are zeroed; standard training stays at 10.0%.",
     image: "/og/research-v3.jpg",
     imageAlt: "ORMAS, the self-repairing neural network, recovers to 80.3% after trained layers are zeroed; standard training stays at 10.0%",
   },
   "/work": {
-    title: "OXIEDO: Auditable AI Training — Founded by Rokib Al Dhin Raadh",
+    title: "OXIEDO: Auditable AI Training — Rokib Al Dhin Raadh",
     description:
-      "OXIEDO, founded by Rokib Al Dhin Raadh, is building ORMAS for on-premise use in regulated industries, with a tamper-evident record of every weight change in training.",
+      "OXIEDO, founded by Rokib Al Dhin Raadh, is building ORMAS for on-premise use in regulated industries, with a tamper-evident log of every weight change.",
     image: "/og/work-v5.jpg",
     imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, and the Model Change Record: a tamper-evident log of every weight change in training",
   },
   "/about": {
-    title: "About Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
+    title: "About Rokib Al Dhin Raadh — Background and Recognition",
     description:
-      "Rokib Al Dhin Raadh, 18, AI researcher and founder of OXIEDO: DeepMath 2026 paper, NeurIPS 2026 workshop reviewer, invited talks at Cohere Labs and DLCT.",
+      "Rokib Al Dhin Raadh, 18, is an AI researcher and founder of OXIEDO: sole author of a DeepMath 2026 paper and a reviewer for IEEE TNNLS and NeurIPS 2026.",
     image: "/og/about-v4.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/evidence": {
-    title: "Evidence: every claim, with its source — Rokib Al Dhin Raadh",
+    title: "Evidence: Every Claim and Its Source — Rokib Al Dhin Raadh",
     description:
-      "Each claim about Rokib Al Dhin Raadh, 18, founder of OXIEDO and inventor of ORMAS, with its source: DOI, ORCID, code, MITx records, and documents on request.",
+      "Every claim about Rokib Al Dhin Raadh, founder of OXIEDO and inventor of ORMAS, with its source: DOIs, ORCID, code, MITx records and documents on request.",
     image: "/og/about-v4.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/deepmath": {
-    title: "Self-Repair as a Bounded Disturbance · DeepMath 2026 · Rokib Al Dhin Raadh",
+    title: "DeepMath 2026 Paper: Self-Repair as a Bounded Disturbance",
     description:
-      "Sole-author DeepMath 2026 paper by Rokib Al Dhin Raadh, 18: one of 41 accepted after double-blind review, on a programme with René Vidal and Richard Baraniuk.",
+      "Sole-authored DeepMath 2026 paper by Rokib Al Dhin Raadh, 18, on the stability of self-repairing training: one of 41 accepted after double-blind review.",
     image: "/og/deepmath.png",
     imageAlt: "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics, DeepMath 2026 poster",
   },
   "/articles": {
-    title: "Articles · Rokib Al Dhin Raadh",
+    title: "Articles on Neural Network Training — Rokib Al Dhin Raadh",
     description:
       "Articles by Rokib Al Dhin Raadh, an independent AI researcher in Dhaka, on neural network training and the tools he builds.",
     image: "/og/home-v5.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/dead-channels": {
-    title: "VGG-19-BN spends 18.6% of its compute on channels that output zero",
+    // The page's own headline (h1) keeps the full wording: "VGG-19-BN spends
+    // 18.6% of its compute on channels that output zero".
+    title: "VGG-19-BN spends 18.6% of its compute on dead channels",
     description:
       "292 channels in torchvision's VGG-19-BN output exactly 0 on 10,000 test photos. Cutting them changed no answers and saved 18.6% of the operations.",
     image: "/og/dead-channels-v3.jpg",
@@ -318,7 +325,7 @@ export const pages = {
   "/lunar-fire-safety": {
     title: "Fire Safety in NASA's Moon Habitats — Rokib Al Dhin Raadh",
     description:
-      "NASA's lunar habitats will run at 34% oxygen, above most of its fire data. The exact rule for carrying fire tests there, checked on NASA's data, with FM2 predictions.",
+      "NASA's lunar habitats will run at 34% oxygen, above most of NASA's fire data. This project gives the exact rule for when a fire test still holds there.",
     image: "/og/lunar-fire-safety-v4.jpg",
     imageAlt: "Solving a fire-safety problem in NASA's plans for the Moon: a research project by Rokib Al Dhin Raadh",
   },
