@@ -1,12 +1,42 @@
 import { links } from "./data";
 import "./ux/room.css";
 
-/* The DeepMath 2026 programme as a short, plain note: what happened and who
-   else was on the programme. Every name is from the conference programme
-   (links.programme). Kept deliberately quiet; names are set in a slightly
-   darker weight so they can be picked out at a glance, nothing more. */
+/* DeepMath 2026: who else was on the programme. A small, light strip with the
+   names in aligned columns. Every name and affiliation is from the conference
+   programme (links.programme). */
 
-const N = ({ children }: { children: string }) => <b className="rx-room-n">{children}</b>;
+type Person = { name: string; where: string };
+
+const speakers: Person[] = [
+  { name: "Alfred Hero", where: "University of Michigan" },
+  { name: "Renyuan Xu", where: "Stanford" },
+  { name: "Yuting Wei", where: "Wharton, UPenn" },
+  { name: "Wenjing Liao", where: "Georgia Tech" },
+  { name: "Randall Balestriero", where: "Brown" },
+  { name: "Mo Zhou", where: "University of Washington" },
+];
+
+const session: Person[] = [
+  { name: "René Vidal", where: "UPenn" },
+  { name: "Richard Baraniuk", where: "Rice" },
+  { name: "Laura Balzano", where: "University of Michigan" },
+  { name: "Jonathan Keating", where: "Oxford" },
+  { name: "Christos Thrampoulidis", where: "UBC" },
+  { name: "Zhihui Zhu", where: "Ohio State" },
+];
+
+function Group({ label, people }: { label: string; people: Person[] }) {
+  return (
+    <div className="rx-room-group">
+      <h3 className="rx-room-k">{label}</h3>
+      <ul className="rx-room-list">
+        {people.map((p) => (
+          <li key={p.name}><b>{p.name}</b><span>{p.where}</span></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function DeepMathRoom({ headingId = "rx-room-h" }: { headingId?: string }) {
   return (
@@ -15,14 +45,12 @@ export default function DeepMathRoom({ headingId = "rx-room-h" }: { headingId?: 
         <div className="rx-room-card">
           <p className="rx-room-eb">DeepMath 2026 · Ohio State · 29–30 Oct</p>
           <div className="rx-room-body">
-            <h2 id={headingId}>The DeepMath 2026 programme</h2>
+            <h2 id={headingId}>Who else was on the programme</h2>
             <p>
-              The paper was one of 41 accepted at DeepMath, the Conference on the Mathematical Theory of Deep Neural
-              Networks, now in its eighth year. Prof. <N>Zhihui Zhu</N> of Ohio State printed and displayed the poster
-              in Columbus, in a session that also had papers from <N>René Vidal</N>&rsquo;s, <N>Richard Baraniuk</N>
-              &rsquo;s and <N>Laura Balzano</N>&rsquo;s groups. The invited talks were given by <N>Alfred Hero</N>,{" "}
-              <N>Renyuan Xu</N>, <N>Yuting Wei</N>, <N>Wenjing Liao</N>, <N>Randall Balestriero</N> and <N>Mo Zhou</N>.
+              One of 41 accepted papers. Prof. Zhihui Zhu of Ohio State displayed the poster in Columbus.
             </p>
+            <Group label="Invited talks" people={speakers} />
+            <Group label="Papers in the same poster session" people={session} />
             <p className="rx-room-src">
               From the <a href={links.programme} target="_blank" rel="noreferrer">conference programme (PDF)</a>; the
               paper is number 36.
