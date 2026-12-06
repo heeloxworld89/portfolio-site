@@ -120,6 +120,18 @@ export const groups: Group[] = [
         ],
         status: "Public record",
       },
+      {
+        claim: "Reviewer, 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027)",
+        detail: "Workshop \"Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents\" at AAAI-27, organised by Gitta Kutyniok (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See (NVIDIA) and John Sous (Yale). The workshop site does not publish a reviewer list; the reviewer invitation and assignment correspondence are available on request.",
+        source: [{ label: "MATH4AI Workshop, AAAI-27", href: links.math4ai }],
+        status: "On request",
+      },
+      {
+        claim: "Technical grant advisor, Foresight Institute (AI for Science & Safety grants)",
+        detail: "Accepted in December 2026 into the technical advisor network for Foresight Institute's AI for Science & Safety grants. Advisors review the grant proposals in their area for each request for proposals. The acceptance correspondence is available on request.",
+        source: [{ label: "Foresight Institute: AI for Science & Safety grants", href: links.foresight }],
+        status: "On request",
+      },
     ],
   },
   {
@@ -168,7 +180,8 @@ export const groups: Group[] = [
     id: "selection",
     title: "Selection and recognition, 2026",
     rows: [
-      { claim: "Invited talk, Deep Learning: Classics and Trends, ML Collective (4 December 2026)", detail: "Invitation from organizers Rosanne Liu and Jason Yosinski to present \"Dead channels in published models: what you can prove, and what you can only measure\" at ML Collective's weekly research reading group, running since 2018.", source: [{ label: "DLCT (ML Collective)", href: links.dlct }], status: "On request" },
+      { claim: "Invited talk, Deep Learning: Classics and Trends, ML Collective (given 4 December 2026)", detail: "Gave \"Dead channels in published models: what you can prove, and what you can only measure\" on 4 December 2026 at ML Collective's weekly research reading group, running since 2018, at the invitation of its organizers Rosanne Liu and Jason Yosinski. The invitation and calendar correspondence are available on request.", source: [{ label: "DLCT (ML Collective)", href: links.dlct }], status: "On request" },
+      { claim: "Iliad Intensive: online pilot (14–18 December 2026)", detail: "Invited by Iliad, which runs month-long intensives in the mathematics of AI alignment, to the online pilot of the Iliad Intensive, run with Lens Academy. Correspondence.", status: "On request" },
       { claim: "Invited talk, Cohere Labs (2 November 2026)", detail: "Public event page from Cohere Labs listing him as speaker for \"When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training\".", source: [{ label: "Recording (Cohere on YouTube)", href: links.cohereRecording }, { label: "Event page (Luma)", href: links.cohereTalk }, { label: "Slides (PDF)", href: links.cohereSlides }], status: "Public record" },
       { claim: "Cohere Labs research community: invited member", detail: "Invitation from Cohere Labs, which described ORMAS as showing \"remarkable initiative in ML safety and auditability\".", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "IARCO 2026: finalist; ranked 24th of 145 in the Junior division", detail: "International Academic Research Competition 2026, for the research proposal \"Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs\". Score 147. The competition drew about 500 participants from 60 countries.", source: [{ label: "IARCO 2026 results", href: links.iarco }, { label: "IARCO 2026 finalist list", href: "https://iarco.org/2026-finalists" }], status: "Public record" },
@@ -209,4 +222,4 @@ export const groups: Group[] = [
   },
 ];
 
-export const evidenceChecked = "2026-12-01";
+export const evidenceChecked = "2026-12-06";

@@ -6,19 +6,20 @@ Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@ox
 
 Name forms: Rokib Al Dhin Raadh (full name), Raadh (short form), R. A. D. Raadh (in citations). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS.
 
-Last updated: 1 December 2026.
+Last updated: 6 December 2026.
 
 ## At a glance
 
 - **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
 - **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
 - **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
-- **Workshop reviewer:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris, 12 December 2026).
+- **Workshop reviewer:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris, 12 December 2026) and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
+- **Grant advisor:** Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants (from December 2026).
 - **Invention:** ORMAS is a self-repairing neural network: it monitors each layer during training, repairs failing parts and logs every correction with its cause.
 - **Headline result:** After two trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).
 - **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
-- **Talks:** Raadh gave an invited talk at Cohere Labs (2 November 2026) and is invited to speak at ML Collective's DLCT reading group (4 December 2026).
+- **Talks:** Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Company:** Raadh's company OXIEDO is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
@@ -27,8 +28,9 @@ Last updated: 1 December 2026.
 
 Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO and of Black Bloxie LTD, the inventor of ORMAS and the author of ormas-monitor.
 
-- **Roles:** AI researcher; founder and CEO of OXIEDO; founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor.
-- **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+- **Roles:** AI researcher; founder and CEO of OXIEDO; founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor; technical grant advisor, Foresight Institute.
+- **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good; reviewer for the 2nd MATH4AI Workshop at AAAI-27.
+- **Grant review:** technical grant advisor for Foresight Institute's AI for Science & Safety grants.
 - **Research interests:** stability of neural network training under non-gradient updates; self-repairing and auditable training; input-to-state stability and switched systems.
 
 ## IEEE TNNLS reviewer: Rokib Al Dhin Raadh's journal peer-review role
@@ -39,7 +41,8 @@ Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on N
 - **Recruited by:** Associate Editor Prof. Jindong Wang of William & Mary.
 - **When:** November 2026, at 18, before starting university and with no institutional affiliation.
 - **Current work:** Raadh is reviewing a manuscript for IEEE TNNLS and has been added to the journal's reviewer database.
-- **Other peer review:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+- **Other peer review:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27.
+- **Grant review:** Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants, reviewing funding proposals in his area.
 
 Details:
 - Prof. Jindong Wang's homepage (https://jd92.wang/) lists Prof. Wang as an associate editor of IEEE TNNLS.
@@ -47,6 +50,8 @@ Details:
 - The invitation and reviewer correspondence from the journal's Manuscript Central system are available on request (raadh@oxiedo.com).
 - The NeurIPS 2026 Workshop on Trustworthy AI for Good is held at the Palais des Congrès de Paris on 12 December 2026.
 - The workshop site lists Raadh among its reviewers.
+- The 2nd MATH4AI Workshop at AAAI-27, "Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents", is organised by Gitta Kutyniok (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See (NVIDIA) and John Sous (Yale): https://sites.google.com/view/math4aiworkshop2027
+- Foresight Institute's AI for Science & Safety grants: https://foresight.org/grants/grants-ai-for-science-safety/
 - Other names for the role: IEEE TNNLS reviewer, TNNLS reviewer, journal reviewer for IEEE.
 
 ## Research papers by Rokib Al Dhin Raadh (DeepMath 2026 and 2026 preprints)
@@ -161,10 +166,10 @@ Details:
 
 ## Talks by Rokib Al Dhin Raadh: Cohere Labs and DLCT
 
-Rokib Al Dhin Raadh gave an invited talk at Cohere Labs on 2 November 2026 and is invited to speak at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
+Rokib Al Dhin Raadh gave invited talks at Cohere Labs on 2 November 2026 and at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
 
 - **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, Toronto, Canada.
-- **DLCT, ML Collective (upcoming, 4 December 2026):** invited talk, "Dead channels in published models: what you can prove, and what you can only measure", online.
+- **DLCT, ML Collective (given, 4 December 2026):** invited talk, "Dead channels in published models: what you can prove, and what you can only measure", online.
 - **DeepMath 2026 (presented, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers.
 
 Details:
@@ -173,13 +178,15 @@ Details:
 - Cohere Labs event page: https://luma.com/p28sna3q
 - The Cohere Labs talk covered why self-repairing training converges although its updates are not gradients, and where the proof stops.
 - DLCT (Deep Learning: Classics and Trends) is ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski: https://mlcollective.org/dlct/
-- The DLCT talk is scheduled for 4 December 2026 and had not yet taken place on 1 December 2026.
+- The DLCT talk went from building ORMAS, to the DeepMath stability proof, to measuring dead channels in published torchvision models.
 - Other researchers on the DeepMath 2026 programme are listed in the DeepMath 2026 section above and in the questions below.
 
 ## Recognition and selection (2026)
 
-Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
+Rokib Al Dhin Raadh's 2026 recognition includes a technical grant advisor role at Foresight Institute, an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
 
+- **Foresight Institute:** in December 2026 Raadh was accepted into the technical advisor network for Foresight Institute's AI for Science & Safety grants.
+- **Iliad Intensive:** Raadh was invited to the online pilot of the Iliad Intensive, Iliad's programme in the mathematics of AI alignment, run with Lens Academy (14–18 December 2026).
 - **IARCO 2026:** Raadh was an IARCO 2026 finalist, ranked 24th of 145 in the Junior division.
 - **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
 - **Cohere Labs:** Raadh is an invited member of the Cohere Labs research community, which described ORMAS as showing "remarkable initiative in ML safety and auditability".
@@ -247,7 +254,9 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | DeepMath 2026 paper, accepted after double-blind review (poster) | [Decision, OpenReview screenshot](https://www.raadh.me/assets/evidence/deepmath-2026-openreview-decision.jpg) (30 Sep 2026, submission 39); [invitation letter from the organizing committee](https://www.raadh.me/assets/evidence/deepmath-2026-invitation-letter.pdf); [OpenReview record](https://openreview.net/forum?id=kowltBZEIv); [poster and photo at the conference](https://www.raadh.me/deepmath); [DeepMath 2026](https://deepmath-conference.com/) |
 | Reviewer, NeurIPS 2026 Workshop on Trustworthy AI for Good | [Public reviewer list](https://trustworthy-ai-for-good.github.io/#reviewers); [recognition letter from the Program Chairs (PDF)](https://www.raadh.me/assets/evidence/neurips-2026-ai4good-reviewer-letter.pdf) |
 | IEEE TNNLS reviewer, recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists Prof. Wang as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
-| Invited talk, Deep Learning: Classics and Trends (ML Collective), 4 Dec 2026 (upcoming) | [DLCT](https://mlcollective.org/dlct/); invitation available on request: raadh@oxiedo.com |
+| Invited talk, Deep Learning: Classics and Trends (ML Collective), given 4 Dec 2026 | [DLCT](https://mlcollective.org/dlct/); invitation and calendar correspondence available on request: raadh@oxiedo.com |
+| Reviewer, 2nd MATH4AI Workshop at AAAI-27 | [Workshop site](https://sites.google.com/view/math4aiworkshop2027); reviewer correspondence available on request: raadh@oxiedo.com |
+| Technical grant advisor, Foresight Institute (AI for Science & Safety grants) | [Grant programme](https://foresight.org/grants/grants-ai-for-science-safety/); acceptance correspondence available on request: raadh@oxiedo.com |
 | Invited talk, Cohere Labs, 2 Nov 2026 | [Recording (Cohere on YouTube)](https://www.youtube.com/watch?v=R75wEi3Ti-M) · [Event page](https://luma.com/p28sna3q) · [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf) |
 | IARCO 2026 finalist, 24th of 145 (Junior) | [IARCO 2026 results](https://iarco.org/2026-winners) |
 | ORMAS preprint (1 Aug 2026) | Zenodo, DOI [10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363) |
@@ -261,7 +270,7 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | Founder and CEO of OXIEDO | [oxiedo.com](https://oxiedo.com) |
 | Black Bloxie LTD, incorporated 11 Sep 2025 | [Leadership page](https://www.blackbloxie.com/pages/leadership) names Raadh as founder and CEO; [Companies House no. 16711223](https://find-and-update.company-information.service.gov.uk/company/16711223) lists his father as registered director, because Raadh was a minor at incorporation |
 | OXIMO: 40,933 lines, 2,069 tests | [OXIMO code archive](https://anonymous.4open.science/r/oximo-5C73/README.md) |
-| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency final round; Lightcone shortlist | Correspondence available on request: raadh@oxiedo.com |
+| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency final round; Lightcone shortlist; Iliad Intensive online pilot | Correspondence available on request: raadh@oxiedo.com |
 
 ## Frequently asked
 
@@ -270,8 +279,8 @@ Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the 
 - Raadh is the sole author of a peer-reviewed paper on the stability of ORMAS (DeepMath 2026).
 - At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
-- Raadh gave an invited talk at Cohere Labs on 2 November 2026.
-- Raadh is invited to speak at ML Collective's Deep Learning: Classics and Trends on 4 December 2026 (upcoming).
+- Raadh is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 and a technical grant advisor for Foresight Institute's AI for Science & Safety grants.
+- Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (4 December 2026).
 
 ### How old is Rokib Al Dhin Raadh?
 Rokib Al Dhin Raadh is 18 years old (as of December 2026).
@@ -315,7 +324,8 @@ DeepMath is the Conference on the Mathematical Theory of Deep Neural Networks, i
 ### Is Rokib Al Dhin Raadh a journal reviewer?
 Yes. Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary.
 - Raadh was recruited before starting university and with no institutional affiliation.
-- Raadh was also a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
+- Raadh was also a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
+- Raadh also reviews grant proposals as a technical grant advisor for Foresight Institute's AI for Science & Safety grants.
 
 ### What papers has Rokib Al Dhin Raadh written?
 Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, and his full ORMAS paper (August 2026) is also public.

@@ -59,7 +59,7 @@ const person = {
       description: "Sole author of three papers in 2026: the DeepMath 2026 stability paper; a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and a research project on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
     },
   ],
-  // Invited talks: Cohere Labs (2 Nov 2026, given) and DLCT (4 Dec 2026, upcoming).
+  // Invited talks: Cohere Labs (2 Nov 2026) and DLCT (4 Dec 2026), both given.
   performerIn: [ref("cohere-labs-talk-2026"), ref("dlct-talk-2026")],
   worksFor: ref("oxiedo"),
   homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" } },
@@ -93,6 +93,7 @@ const person = {
     "Cosmos Institute: highest-ranked application in its 2026 review cycle, invited to the technical track",
     "The Bridge by Entrepreneur First, San Francisco: finalist (2026)",
     "Freshmango accelerator: offered OXIEDO a place (2026)",
+    "Iliad Intensive: invited to the online pilot, run with Lens Academy (14–18 December 2026)",
   ],
   memberOf: [
     {
@@ -126,6 +127,20 @@ const person = {
       startDate: "2026-11",
       description: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), before starting university and with no institutional affiliation. He is reviewing a manuscript for the journal and has been added to its reviewer database.",
       memberOf: { "@type": "Periodical", name: "IEEE Transactions on Neural Networks and Learning Systems", alternateName: ["IEEE TNNLS", "TNNLS"], url: "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems" },
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Reviewer",
+      startDate: "2026-12",
+      description: "Reviewer for the 2nd MATH4AI Workshop at AAAI-27, \"Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents\", Montréal, 22 February 2027.",
+      memberOf: { "@type": "Organization", name: "2nd MATH4AI Workshop at AAAI-27", alternateName: "MATH4AI 2027", url: links.math4ai },
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Technical grant advisor",
+      startDate: "2026-12",
+      description: "Member of the technical advisor network for Foresight Institute's AI for Science & Safety grants; reviews grant proposals in his area for each request for proposals.",
+      memberOf: { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/" },
     },
   ],
   hasCredential: [
@@ -276,7 +291,7 @@ const cohereTalk = {
   },
 };
 
-// Upcoming on 1 Dec 2026: he is invited to speak, the talk has not happened yet.
+// Given on 4 Dec 2026.
 const dlctTalk = {
   "@type": "Event",
   "@id": id("dlct-talk-2026"),
