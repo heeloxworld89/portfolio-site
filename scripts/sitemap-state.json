@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-06",
-    "hash": "6abd1c2d1740fc66"
+    "hash": "991a06afde12b4a9"
   },
   "/research": {
     "lastmod": "2026-12-01",
@@ -21,7 +21,7 @@
   },
   "/deepmath": {
     "lastmod": "2026-12-06",
-    "hash": "a835aa3df99be0af"
+    "hash": "d41208fb11b44d85"
   },
   "/lunar-fire-safety": {
     "lastmod": "2026-12-01",
@@ -57,6 +57,6 @@
   },
   "/llms-full.txt": {
     "lastmod": "2026-12-06",
-    "hash": "4c209f9f915256e9"
+    "hash": "33e714c950df903f"
   }
 }
