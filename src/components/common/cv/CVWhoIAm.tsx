@@ -74,7 +74,7 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     age: '18',
     year: '2026',
     kind: 'proof',
-    title: 'DeepMath 2026 · three papers · IEEE TNNLS, NeurIPS and AAAI reviewer · Foresight grant advisor · two invited talks',
+    title: 'Foresight Institute grant advisor · DeepMath 2026 · three papers · IEEE TNNLS, NeurIPS and AAAI reviewer · two invited talks',
     body: 'OXIEDO is building ORMAS for regulated industries, and the research behind it has passed peer review.',
     points: [
       'The stability paper is accepted at DeepMath 2026 after double-blind review and shown at The Ohio State University.',

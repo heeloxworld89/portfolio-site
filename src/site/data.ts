@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-06";
+export const CV_VERSION = "2026-12-06b";
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -68,7 +68,7 @@ export const news: NewsItem[] = [
   {
     date: "Dec 2026", kind: "Service",
     title: "Technical grant advisor for Foresight Institute's AI for Science & Safety grants",
-    body: "Foresight Institute accepted Raadh into the technical advisor network for its AI for Science & Safety grants, which fund open AI-for-science and AI safety projects. Advisors review the grant proposals in their area for each request for proposals.",
+    body: "Foresight Institute accepted Raadh into the technical advisor network for its AI for Science & Safety grants, which fund open AI-for-science and AI safety projects. Advisors review the grant proposals in their area for each request for proposals. Founded in 1986, Foresight is the research organization behind the Feynman Prize in Nanotechnology.",
     href: links.foresight,
   },
   {
@@ -288,8 +288,8 @@ export const pages = {
   "/": {
     title: "Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
     description:
-      "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, founder and CEO of OXIEDO, and inventor of ORMAS, a self-repairing neural network.",
-    image: "/og/home-v5.jpg",
+      "Rokib Al Dhin Raadh, 18, is an AI researcher from Dhaka, founder of OXIEDO, inventor of ORMAS and a technical grant advisor to Foresight Institute.",
+    image: "/og/home-v6.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/research": {
@@ -310,14 +310,14 @@ export const pages = {
     title: "About Rokib Al Dhin Raadh — Background and Recognition",
     description:
       "Rokib Al Dhin Raadh, 18, AI researcher and OXIEDO founder: DeepMath 2026 author, IEEE TNNLS reviewer and Foresight Institute technical grant advisor.",
-    image: "/og/about-v4.jpg",
+    image: "/og/about-v6.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/evidence": {
     title: "Evidence: Every Claim and Its Source — Rokib Al Dhin Raadh",
     description:
       "Every claim about Rokib Al Dhin Raadh, founder of OXIEDO and inventor of ORMAS, with its source: DOIs, ORCID, code, MITx records and documents on request.",
-    image: "/og/about-v4.jpg",
+    image: "/og/about-v6.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/deepmath": {
@@ -331,7 +331,7 @@ export const pages = {
     title: "Articles on Neural Network Training — Rokib Al Dhin Raadh",
     description:
       "Articles by Rokib Al Dhin Raadh, an independent AI researcher in Dhaka, on neural network training and the tools he builds.",
-    image: "/og/home-v5.jpg",
+    image: "/og/home-v6.jpg",
     imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
   },
   "/dead-channels": {

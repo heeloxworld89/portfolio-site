@@ -63,7 +63,7 @@ export default function AboutPage() {
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">About</h2>
             <h1>Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO.</h1>
-            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network.</p>
+            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a technical grant advisor for Foresight Institute&apos;s AI for Science &amp; Safety grants.</p>
           </div>
         </section>
         {/* Summary first: the facts people and search engines ask for, as a
@@ -74,16 +74,16 @@ export default function AboutPage() {
               { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
               { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; inventor of ORMAS, a self-repairing neural network." },
               {
+                k: "Foresight Institute",
+                v: <>Technical grant advisor for <a href={links.foresight}>Foresight Institute&apos;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.</>,
+              },
+              {
                 k: "Peer review",
                 v: <>Sole author of a paper accepted after double-blind review at <a href="/deepmath">DeepMath 2026</a> (The Ohio State University); one of 41 accepted papers.</>,
               },
               {
                 k: "Reviewer roles",
                 v: <>Reviewer for IEEE TNNLS, recruited at 18 by Associate Editor Prof. Jindong Wang (William &amp; Mary); for the <a href={links.neuripsReviewers}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a>; and for the <a href={links.math4ai}>2nd MATH4AI Workshop at AAAI-27</a> (Montréal, Feb 2027).</>,
-              },
-              {
-                k: "Grant advisor",
-                v: <>Technical grant advisor for <a href={links.foresight}>Foresight Institute&apos;s AI for Science &amp; Safety grants</a> (from Dec 2026), reviewing funding proposals in his area.</>,
               },
               {
                 k: "Talks",

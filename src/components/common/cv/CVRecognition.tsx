@@ -9,9 +9,9 @@ export default function CVRecognition() {
       title={<>Recognition in 2026, at <span className="age">18</span>.</>}
       lead={
         <>
-          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a peer-reviewed DeepMath 2026 paper, reviewer
-          roles at IEEE TNNLS and at NeurIPS 2026 and AAAI-27 workshops, a technical grant advisor role at Foresight
-          Institute, invited talks, independent rankings and venture-programme selections.
+          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a technical grant advisor role at Foresight
+          Institute, a peer-reviewed DeepMath 2026 paper, reviewer roles at IEEE TNNLS and at NeurIPS 2026 and
+          AAAI-27 workshops, invited talks, independent rankings and venture-programme selections.
         </>
       }
     >
@@ -21,6 +21,10 @@ export default function CVRecognition() {
         <div className="sx-points-col">
           <p className="sx-points-k">In research</p>
           <ul className="sx-points-list">
+            <li>
+              <b>Foresight Institute:</b> technical grant advisor for its AI for Science &amp; Safety grants. Founded
+              in 1986, Foresight is the research organization behind the Feynman Prize in Nanotechnology.
+            </li>
             <li>
               <b>Peer-reviewed paper:</b> sole-authored, accepted after double-blind review at{' '}
               <a href="/deepmath">DeepMath 2026</a> and shown at its poster session at The Ohio State University.
@@ -32,9 +36,6 @@ export default function CVRecognition() {
             <li>
               <b>Reviewer roles:</b> IEEE Transactions on Neural Networks and Learning Systems, the NeurIPS 2026
               Workshop on Trustworthy AI for Good, and the 2nd MATH4AI Workshop at AAAI-27.
-            </li>
-            <li>
-              <b>Foresight Institute:</b> technical grant advisor for its AI for Science &amp; Safety grants.
             </li>
             <li>
               <b>Invited talks:</b> Cohere Labs (2 Nov 2026) and ML Collective&apos;s Deep Learning: Classics and
@@ -741,6 +742,36 @@ export default function CVRecognition() {
 
         <div className="rec-label">The selections</div>
         <div className="rec-grid">
+          {/* Foresight Institute — technical grant advisor */}
+          <div className="rec-card">
+            <div className="rec-logo-row">
+              <div className="rec-logo-chip on-white">
+                <span className="rec-logo-text">Foresight Institute</span>
+              </div>
+              <span className="rec-date">Dec 2026</span>
+            </div>
+            <div className="rec-tag">Foresight Institute &middot; Grants &middot; Technical advisor</div>
+            <h3 className="rec-name">Technical Grant Advisor, Foresight Institute</h3>
+            <p className="rec-body">
+              Foresight Institute accepted Raadh into the technical advisor network for its{' '}
+              <a href="https://foresight.org/grants/grants-ai-for-science-safety/" target="_blank" rel="noreferrer">
+                AI for Science &amp; Safety grants
+              </a>
+              , which fund open AI-for-science and AI safety projects. Advisors review the proposals in their area for
+              each request for proposals. Founded in 1986, Foresight is the research organization behind the{' '}
+              <strong>Feynman Prize in Nanotechnology</strong>.
+            </p>
+            <div className="rec-stats">
+              <div className="rec-stat">
+                <span className="rec-stat-val">Advisor</span>
+                <span className="rec-stat-lbl">Grant review</span>
+              </div>
+              <div className="rec-stat">
+                <span className="rec-stat-val">1986</span>
+                <span className="rec-stat-lbl">Foresight founded</span>
+              </div>
+            </div>
+          </div>
           {/* NeurIPS — AI4GOOD workshop reviewer */}
           <div className="rec-card">
             <div className="rec-logo-row">
@@ -828,6 +859,11 @@ export default function CVRecognition() {
             </div>
           </div>
 
+
+        </div>
+
+        {/* An independent ranking and an alignment intensive. */}
+        <div className="rec-grid">
           {/* Cosmos Institute */}
           <div className="rec-card">
             <div className="rec-logo-row">
@@ -854,40 +890,6 @@ export default function CVRecognition() {
             </div>
           </div>
 
-        </div>
-
-        {/* December: a grant-review role and an alignment intensive. */}
-        <div className="rec-grid">
-
-          {/* Foresight Institute — technical grant advisor */}
-          <div className="rec-card">
-            <div className="rec-logo-row">
-              <div className="rec-logo-chip on-white">
-                <span className="rec-logo-text">Foresight Institute</span>
-              </div>
-              <span className="rec-date">Dec 2026</span>
-            </div>
-            <div className="rec-tag">Foresight Institute &middot; Grants &middot; Technical advisor</div>
-            <h3 className="rec-name">Technical Grant Advisor, Foresight Institute</h3>
-            <p className="rec-body">
-              Foresight Institute accepted Raadh into the technical advisor network for its{' '}
-              <a href="https://foresight.org/grants/grants-ai-for-science-safety/" target="_blank" rel="noreferrer">
-                AI for Science &amp; Safety grants
-              </a>
-              , which fund open AI-for-science and AI safety projects. Advisors review the proposals in their area for
-              each request for proposals.
-            </p>
-            <div className="rec-stats">
-              <div className="rec-stat">
-                <span className="rec-stat-val">Advisor</span>
-                <span className="rec-stat-lbl">Grant review</span>
-              </div>
-              <div className="rec-stat">
-                <span className="rec-stat-val">AI safety</span>
-                <span className="rec-stat-lbl">And AI for science</span>
-              </div>
-            </div>
-          </div>
 
           {/* Iliad — online pilot of the Iliad Intensive */}
           <div className="rec-card">
@@ -1145,10 +1147,11 @@ export default function CVRecognition() {
             review, and the poster was shown at The Ohio State University.
           </p>
           <p className="rec-verdict-body">
-            <strong>Standing in the field.</strong> Raadh reviewed for a NeurIPS 2026 workshop on interpretability and
-            model auditing, the area his own research addresses, and is reviewing for the AAAI-27 workshop on the
-            mathematical foundations of AI. Foresight Institute took him on as a technical grant advisor, and he gave
-            invited talks at Cohere Labs and at ML Collective&apos;s Deep Learning: Classics and Trends.
+            <strong>Standing in the field.</strong> Foresight Institute took him on as a technical grant advisor for
+            its AI safety and science grants. Raadh reviewed for a NeurIPS 2026 workshop on interpretability and model
+            auditing, the area his own research addresses, and is reviewing for the AAAI-27 workshop on the
+            mathematical foundations of AI. He gave invited talks at Cohere Labs and at ML Collective&apos;s Deep
+            Learning: Classics and Trends.
           </p>
           <p className="rec-verdict-body">
             <strong>Independent assessment.</strong> The Cosmos Institute ranked the work highest in its cycle and

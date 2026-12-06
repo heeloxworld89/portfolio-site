@@ -8,24 +8,23 @@ import { links, news, publications, talks, youtubeId } from "../data";
 import "../ux/home.css";
 
 type Mark = { name: string; logo?: string; word?: string; sup?: string; tag: string; note: string; feature?: { to: string; label: string; facts: string[] } };
+// Feature tiles (DeepMath, Foresight) span two columns; with eight single tiles
+// the wall fills twelve cells at every width (4×3, 3×4, 2×6).
 
 const L = "/assets/images/logos/";
 // Fixed at build time so the prerendered and hydrated markup agree.
 const BUILD_TIME = Number(import.meta.env.VITE_BUILD_TIME ?? Date.parse("2026-10-03T00:00:00Z"));
-// Eleven marks. The first (DeepMath) spans two columns, so the wall fills twelve
-// cells with no orphan at every width: 4×3 on desktop, 3×4 on tablet, 2×6 on phone.
 const marks: Mark[] = [
   { name: "DeepMath 2026", word: "DeepMath", tag: "Peer-reviewed · Sole author", note: "Stability paper accepted after double-blind review, in the same poster session as papers from René Vidal's and Richard Baraniuk's groups.", feature: { to: "/deepmath", label: "Read the paper", facts: ["1 of 41 papers", "Double-blind", "Ohio State"] } },
   { name: "NeurIPS 2026", word: "NeurIPS", tag: "Workshop reviewer", note: "Reviewer for the Workshop on Trustworthy AI for Good, Paris" },
   { name: "IEEE TNNLS", word: "IEEE", sup: "TNNLS", tag: "Journal reviewer", note: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems" },
+  { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical grant advisor", note: "Raadh reviews grant proposals in the technical advisor network for Foresight Institute's AI for Science & Safety grants. Founded in 1986, Foresight is the research organization behind the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "AI safety grants", "Since Dec 2026"] } },
   { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
-  { name: "Foresight Institute", word: "Foresight", tag: "Technical grant advisor", note: "Technical advisor network for its AI for Science & Safety grants, from December 2026" },
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
-  { name: "Freshmango", logo: L + "freshmango.png", tag: "Offer", note: "Offered a place in the Freshmango accelerator" },
 ];
 
 const Arrow = () => (
@@ -62,7 +61,8 @@ export default function Home() {
             </h1>
             <p className="rx-h2-sub ux-answer">
               <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder
-              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network.
+              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a technical
+              grant advisor for <strong>Foresight Institute</strong>&rsquo;s AI for Science &amp; Safety grants.
             </p>
             <div className="rx-btns">
               <Link className="rx-btn is-cta" to="/research">Read the research <Arrow /></Link>
@@ -101,12 +101,16 @@ export default function Home() {
           <KeyFacts
             summary={
               <>
-                In 2026, Rokib Al Dhin Raadh wrote three sole-authored papers, became a reviewer for IEEE TNNLS and
-                for NeurIPS 2026 and AAAI-27 workshops, gave invited talks at Cohere Labs and ML Collective, and
-                became a technical grant advisor to Foresight Institute.
+                In 2026, Rokib Al Dhin Raadh became a technical grant advisor for Foresight Institute, wrote three
+                sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
+                and gave invited talks at Cohere Labs and ML Collective.
               </>
             }
             items={[
+              {
+                k: "Foresight Institute",
+                v: <>Technical grant advisor for <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.</>,
+              },
               {
                 k: "Peer review",
                 v: <>Sole author of a peer-reviewed paper accepted after double-blind review at <Link to="/deepmath">DeepMath 2026</Link> (The Ohio State University); one of 41 accepted papers.</>,
@@ -118,10 +122,6 @@ export default function Home() {
               {
                 k: "Workshop reviewer",
                 v: <>Reviewer for the <a href={links.neuripsReviewers} {...ext(links.neuripsReviewers)}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a> (Paris, 12 Dec 2026) and the <a href={links.math4ai} {...ext(links.math4ai)}>2nd MATH4AI Workshop at AAAI-27</a> (Montréal, 22 Feb 2027).</>,
-              },
-              {
-                k: "Grant advisor",
-                v: <>Technical grant advisor for <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals in his area.</>,
               },
               {
                 k: "Talks",
@@ -179,9 +179,9 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              In 2026 Raadh was accepted at DeepMath after double-blind review, became a reviewer for IEEE TNNLS,
-              NeurIPS 2026 and AAAI-27, gave invited talks at Cohere Labs and at ML Collective&rsquo;s DLCT, joined
-              Foresight Institute as a technical grant advisor and was ranked highest by the Cosmos Institute.
+              In 2026 Raadh joined Foresight Institute as a technical grant advisor, was accepted at DeepMath after
+              double-blind review, became a reviewer for IEEE TNNLS, NeurIPS 2026 and AAAI-27, gave invited talks at
+              Cohere Labs and at ML Collective&rsquo;s DLCT, and was ranked highest by the Cosmos Institute.
             </p>
           </div>
           <ul className="rx-logos">
@@ -200,7 +200,9 @@ export default function Home() {
                   {m.feature ? (
                     <>
                       <span className="rx-logo-facts">{m.feature.facts.map((f) => <span key={f}>{f}</span>)}</span>
-                      <Link className="rx-logo-go" to={m.feature.to}>{m.feature.label} <Arrow /></Link>
+                      {m.feature.to.startsWith("/")
+                        ? <Link className="rx-logo-go" to={m.feature.to}>{m.feature.label} <Arrow /></Link>
+                        : <a className="rx-logo-go" href={m.feature.to} target="_blank" rel="noreferrer">{m.feature.label} <Arrow /></a>}
                     </>
                   ) : null}
                 </span>
@@ -253,6 +255,10 @@ export default function Home() {
               </p>
               <ul className="ux-list ux-bio-list">
                 <li>
+                  Technical grant advisor for{" "}
+                  <a href={links.foresight} target="_blank" rel="noreferrer">Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a>.
+                </li>
+                <li>
                   Sole author of a paper on the stability of ORMAS, accepted at <Link to="/deepmath">DeepMath 2026</Link>{" "}
                   after double-blind review.
                 </li>
@@ -264,10 +270,6 @@ export default function Home() {
                   Reviewer for the{" "}
                   <a href={links.neuripsReviewers} target="_blank" rel="noreferrer">NeurIPS 2026 Workshop on Trustworthy AI for Good</a>{" "}
                   and the <a href={links.math4ai} target="_blank" rel="noreferrer">2nd MATH4AI Workshop at AAAI-27</a>.
-                </li>
-                <li>
-                  Technical grant advisor for{" "}
-                  <a href={links.foresight} target="_blank" rel="noreferrer">Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a>.
                 </li>
                 <li>Gave invited talks at Cohere Labs and at ML Collective&rsquo;s Deep Learning: Classics and Trends.</li>
                 <li>
@@ -284,7 +286,8 @@ export default function Home() {
                 finds its own broken parts, repairs them mid-training and writes a tamper-evident record of every change,
                 so banks and hospitals can train AI on the data they have been locked out of. Raadh built it at 18, on one
                 graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
-                Transactions on Neural Networks and Learning Systems recruited him as a reviewer.
+                Transactions on Neural Networks and Learning Systems recruited him as a reviewer. Foresight Institute,
+                founded in 1986, took him into the technical advisor network for its AI safety and science grants.
               </p>
               <p>
                 He grew up in Dhaka, Bangladesh. He developed ORMAS independently over 383 controlled experiments on a
@@ -326,7 +329,7 @@ export default function Home() {
             </div>
             <div className="rx-fig" role="listitem">
               <div className="rx-fig-v">2026</div>
-              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; reviewer for IEEE TNNLS, NeurIPS and AAAI; invited talks at Cohere Labs and DLCT</div>
+              <div className="rx-fig-k">Foresight Institute grant advisor; three sole-authored papers, including DeepMath; reviewer for IEEE TNNLS, NeurIPS and AAAI</div>
             </div>
           </div>
         </div>
