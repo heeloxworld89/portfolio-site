@@ -16,3 +16,5 @@
 @media (max-width: 760px) {
   .rx-room-card { grid-template-columns: 1fr; gap: 10px; }
 }
+/* Names: a touch darker and heavier, with a faint marker underneath. */
+.rx .rx-room-body b.rx-room-n { font-weight: 600; color: var(--rx-ink, #14201f); background: linear-gradient(transparent 62%, rgba(11, 79, 92, .12) 62%); padding: 0 1px; }
