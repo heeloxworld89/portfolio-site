@@ -192,6 +192,7 @@ Details:
 - Cohere Labs event page: https://luma.com/p28sna3q
 - The Cohere Labs talk covered why self-repairing training converges although its updates are not gradients, and where the proof stops.
 - DLCT (Deep Learning: Classics and Trends) is ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski: https://mlcollective.org/dlct/
+- DLCT slides: https://www.raadh.me/assets/pdf/Raadh_DLCT_2026_Dead_Channels_in_Published_Models.pdf
 - The DLCT talk went from building ORMAS, to the DeepMath stability proof, to measuring dead channels in published torchvision models.
 - Other researchers on the DeepMath 2026 programme are listed in the DeepMath 2026 section above and in the questions below.
 
@@ -268,7 +269,7 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | DeepMath 2026 paper, accepted after double-blind review (poster) | [Decision, OpenReview screenshot](https://www.raadh.me/assets/evidence/deepmath-2026-openreview-decision.jpg) (30 Sep 2026, submission 39); [invitation letter from the organizing committee](https://www.raadh.me/assets/evidence/deepmath-2026-invitation-letter.pdf); [OpenReview record](https://openreview.net/forum?id=kowltBZEIv); [poster and photo at the conference](https://www.raadh.me/deepmath); [DeepMath 2026](https://deepmath-conference.com/) |
 | Reviewer, NeurIPS 2026 Workshop on Trustworthy AI for Good | [Public reviewer list](https://trustworthy-ai-for-good.github.io/#reviewers); [recognition letter from the Program Chairs (PDF)](https://www.raadh.me/assets/evidence/neurips-2026-ai4good-reviewer-letter.pdf) |
 | IEEE TNNLS reviewer, recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists Prof. Wang as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
-| Invited talk, Deep Learning: Classics and Trends (ML Collective), given 4 Dec 2026 | [DLCT](https://mlcollective.org/dlct/); invitation and calendar correspondence available on request: raadh@oxiedo.com |
+| Invited talk, Deep Learning: Classics and Trends (ML Collective), given 4 Dec 2026 | [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_DLCT_2026_Dead_Channels_in_Published_Models.pdf) · [DLCT](https://mlcollective.org/dlct/); invitation and calendar correspondence available on request: raadh@oxiedo.com |
 | Reviewer, 2nd MATH4AI Workshop at AAAI-27 | [Workshop site](https://sites.google.com/view/math4aiworkshop2027); reviewer correspondence available on request: raadh@oxiedo.com |
 | Technical grant advisor, Foresight Institute (AI for Science & Safety grants) | [Grant programme](https://foresight.org/grants/grants-ai-for-science-safety/); acceptance correspondence available on request: raadh@oxiedo.com |
 | Invited talk, Cohere Labs, 2 Nov 2026 | [Recording (Cohere on YouTube)](https://www.youtube.com/watch?v=R75wEi3Ti-M) · [Event page](https://luma.com/p28sna3q) · [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf) |

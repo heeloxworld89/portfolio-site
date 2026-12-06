@@ -312,6 +312,13 @@ const dlctTalk = {
     { "@type": "Person", name: "Jason Yosinski" },
   ],
   performer: ref("person"),
+  workFeatured: {
+    "@type": "PresentationDigitalDocument",
+    name: "Dead channels in published models (slides)",
+    url: `${SITE}${links.dlctSlides}`,
+    encodingFormat: "application/pdf",
+    author: ref("person"),
+  },
   description:
     "Invited talk by Rokib Al Dhin Raadh at Deep Learning: Classics and Trends (DLCT), ML Collective's weekly research reading group, running since 2018. It covers ORMAS, the DeepMath stability paper and dead channels in published torchvision models.",
   about: [ref("ormas-preprint"), ref("deepmath-paper"), ref("dead-channels")],
