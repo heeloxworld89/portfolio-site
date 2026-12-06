@@ -128,7 +128,7 @@ export const groups: Group[] = [
       },
       {
         claim: "Technical grant advisor, Foresight Institute (AI for Science & Safety grants)",
-        detail: "Accepted in December 2026 into the technical advisor network for Foresight Institute's AI for Science & Safety grants. Advisors review the grant proposals in their area for each request for proposals. The acceptance correspondence is available on request.",
+        detail: "Accepted in December 2026 into the technical advisor network for the AI for Science & Safety grants of Foresight Institute, the research organization founded in 1986 that awards the Feynman Prize in Nanotechnology. Advisors review the grant proposals in their area for each request for proposals. The acceptance correspondence is available on request.",
         source: [{ label: "Foresight Institute: AI for Science & Safety grants", href: links.foresight }],
         status: "On request",
       },
