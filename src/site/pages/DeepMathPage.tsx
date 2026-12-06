@@ -691,6 +691,7 @@ export default function DeepMathPage() {
               <ul className="dmp-links">
                 <li><a href={links.posterPdf} target="_blank" rel="noreferrer"><b>Poster</b><span>PDF, A0</span></a></li>
                 <li><a href={links.openreview} target="_blank" rel="noreferrer"><b>Paper</b><span>OpenReview</span></a></li>
+                <li><a href={links.dlctSlides} target="_blank" rel="noreferrer"><b>Talk slides</b><span>ML Collective DLCT, PDF</span></a></li>
                 <li><a href={links.cohereSlides} target="_blank" rel="noreferrer"><b>Talk slides</b><span>Cohere Labs, PDF</span></a></li>
                 <li><a href={links.orcid} target="_blank" rel="noreferrer"><b>ORCID</b><span>0009-0003-1178-5296</span></a></li>
                 <li><Link to="/research"><b>ORMAS</b><span>The full research record</span></Link></li>

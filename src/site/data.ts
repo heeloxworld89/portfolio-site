@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-06b";
+export const CV_VERSION = "2026-12-06c";
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -40,6 +40,8 @@ export const links = {
   monitorDocs: "https://oxiedo.github.io/ormas-monitor/",
   monitorDownloads: "https://pepy.tech/projects/ormas-monitor",
   dlct: "https://mlcollective.org/dlct/",
+  // Slides of the DLCT talk, 4 Dec 2026 (48 slides: 35 in the talk, a Q&A slide, backups and references).
+  dlctSlides: "/assets/pdf/Raadh_DLCT_2026_Dead_Channels_in_Published_Models.pdf",
   // Foresight Institute's AI for Science & Safety grants (technical grant advisor).
   foresight: "https://foresight.org/grants/grants-ai-for-science-safety/",
   // 2nd MATH4AI Workshop at AAAI-27, Montréal, 22 Feb 2027 (reviewer).
@@ -85,8 +87,8 @@ export const news: NewsItem[] = [
   {
     date: "4 Dec 2026", kind: "Invited talk",
     title: "Invited talk at Deep Learning: Classics and Trends (ML Collective)",
-    body: "Raadh gave an invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. “Dead channels in published models: what you can prove, and what you can only measure” followed one question through three steps: building ORMAS, proving when self-repair is safe (the DeepMath paper), and measuring dead channels in published torchvision models.",
-    href: links.dlct,
+    body: "Raadh gave an invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. “Dead channels in published models: what you can prove, and what you can only measure” followed one question through three steps: building ORMAS, proving when self-repair is safe (the DeepMath paper), and measuring dead channels in published torchvision models. The slides are public, with the backup proofs and a slide answering the main Q&A question.",
+    href: links.dlctSlides,
   },
   {
     date: "Dec 2026", kind: "Software",
@@ -214,6 +216,7 @@ export const talks: Talk[] = [
     where: "ML Collective, online",
     note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. The talk went from a self-repairing network, to a theorem, to dead channels in published models.",
     href: links.dlct, hrefLabel: "Event page",
+    slides: links.dlctSlides,
   },
 ];
 
