@@ -9,7 +9,9 @@ import "../ux/home.css";
 
 type Mark = { name: string; logo?: string; word?: string; sup?: string; tag: string; note: string; feature?: { to: string; label: string; facts: string[] } };
 // Feature tiles (DeepMath, Foresight) span two columns; with eight single tiles
-// the wall fills twelve cells at every width (4×3, 3×4, 2×6).
+// the wall fills twelve cells at every width (4×3, 3×4, 2×6). Foresight sits
+// sixth so the two dark tiles never stack: it lands on the right of row two at
+// four columns and on the left of row three at three.
 
 const L = "/assets/images/logos/";
 // Fixed at build time so the prerendered and hydrated markup agree.
@@ -18,9 +20,9 @@ const marks: Mark[] = [
   { name: "DeepMath 2026", word: "DeepMath", tag: "Peer-reviewed · Sole author", note: "Stability paper accepted after double-blind review, in the same poster session as papers from René Vidal's and Richard Baraniuk's groups.", feature: { to: "/deepmath", label: "Read the paper", facts: ["1 of 41 papers", "Double-blind", "Ohio State"] } },
   { name: "NeurIPS 2026", word: "NeurIPS", tag: "Workshop reviewer", note: "Reviewer for the Workshop on Trustworthy AI for Good, Paris" },
   { name: "IEEE TNNLS", word: "IEEE", sup: "TNNLS", tag: "Journal reviewer", note: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems" },
-  { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical grant advisor", note: "Raadh reviews grant proposals in the technical advisor network for Foresight Institute's AI for Science & Safety grants. Founded in 1986, Foresight is the research organization behind the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "AI safety grants", "Since Dec 2026"] } },
   { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
+  { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical grant advisor", note: "Reviews proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Since Dec 2026"] } },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
