@@ -74,7 +74,7 @@
 .rx .ux-home .rx-logos li.is-feature .rx-logo-note { color: rgba(251, 251, 249, .82); max-width: 46ch; }
 .rx .ux-home .rx-logos li.is-feature .rx-logo-note b { color: var(--rx-white); font-size: 15px; }
 .rx .ux-home .rx-logo-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.rx .ux-home .rx-logo-facts span {
+.rx .ux-home .rx-logo-facts span { white-space: nowrap;
   font-family: var(--rx-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
   padding: 4px 8px; border: 1px solid rgba(216, 238, 150, .45); color: #d8ee96;
 }
