@@ -1,23 +1,23 @@
 {
   "/": {
-    "lastmod": "2026-12-01",
-    "hash": "11a9dc47e2f5ae47"
+    "lastmod": "2026-12-06",
+    "hash": "1936a280adc172c4"
   },
   "/research": {
     "lastmod": "2026-12-01",
     "hash": "42215475f300fcd4"
   },
   "/evidence": {
-    "lastmod": "2026-12-01",
-    "hash": "d7a6704fcacc489d"
+    "lastmod": "2026-12-06",
+    "hash": "cbac92d09494e692"
   },
   "/work": {
     "lastmod": "2026-12-01",
     "hash": "bcbe04adb8a8aa10"
   },
   "/about": {
-    "lastmod": "2026-12-01",
-    "hash": "7bab68703c63f9fd"
+    "lastmod": "2026-12-06",
+    "hash": "085ceedb11b3cabe"
   },
   "/deepmath": {
     "lastmod": "2026-12-01",
@@ -36,8 +36,8 @@
     "hash": "e10753c766ebe6d6"
   },
   "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf": {
-    "lastmod": "2026-12-01",
-    "hash": "bf1070bba78950dd"
+    "lastmod": "2026-12-06",
+    "hash": "60a102cd2f251f6b"
   },
   "/assets/pdf/oxiedo_academic_research_paper.pdf": {
     "lastmod": "2026-09-26",
@@ -52,11 +52,11 @@
     "hash": "271e794af3dc30d0"
   },
   "/llms.txt": {
-    "lastmod": "2026-12-01",
-    "hash": "c008051324cc7bdc"
+    "lastmod": "2026-12-06",
+    "hash": "edcdc774a43dcaaf"
   },
   "/llms-full.txt": {
-    "lastmod": "2026-12-01",
-    "hash": "0e6611d548442830"
+    "lastmod": "2026-12-06",
+    "hash": "eb1f876bafdb3d8e"
   }
 }

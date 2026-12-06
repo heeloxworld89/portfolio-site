@@ -10,8 +10,8 @@ export default function CVRecognition() {
       lead={
         <>
           Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a peer-reviewed DeepMath 2026 paper, reviewer
-          roles at IEEE TNNLS and a NeurIPS 2026 workshop, invited talks, independent rankings and venture-programme
-          selections.
+          roles at IEEE TNNLS and at NeurIPS 2026 and AAAI-27 workshops, a technical grant advisor role at Foresight
+          Institute, invited talks, independent rankings and venture-programme selections.
         </>
       }
     >
@@ -30,12 +30,18 @@ export default function CVRecognition() {
               <a href="/lunar-fire-safety">fire-safety problem in NASA&apos;s plans for the Moon</a>.
             </li>
             <li>
-              <b>Reviewer roles:</b> IEEE Transactions on Neural Networks and Learning Systems, and the NeurIPS 2026
-              Workshop on Trustworthy AI for Good.
+              <b>Reviewer roles:</b> IEEE Transactions on Neural Networks and Learning Systems, the NeurIPS 2026
+              Workshop on Trustworthy AI for Good, and the 2nd MATH4AI Workshop at AAAI-27.
             </li>
             <li>
-              <b>Invited talks:</b> Cohere Labs (2 Nov 2026), and ML Collective&apos;s Deep Learning: Classics and
+              <b>Foresight Institute:</b> technical grant advisor for its AI for Science &amp; Safety grants.
+            </li>
+            <li>
+              <b>Invited talks:</b> Cohere Labs (2 Nov 2026) and ML Collective&apos;s Deep Learning: Classics and
               Trends (4 Dec 2026).
+            </li>
+            <li>
+              <b>Iliad Intensive:</b> invited to its online pilot, run with Lens Academy (14&ndash;18 Dec 2026).
             </li>
             <li>
               <b>Cosmos Institute:</b> the highest-ranked application in its review cycle.
@@ -611,12 +617,36 @@ export default function CVRecognition() {
 
           {[
             {
+              d: '14\u201318 Dec',
+              h: 'Online',
+              who: 'Iliad Intensive \u00b7 online pilot',
+              what: <><strong>Invited to the online pilot</strong> of Iliad&apos;s intensive in the mathematics of AI alignment, run with Lens Academy.</>,
+              pill: 'Upcoming',
+              now: true,
+            },
+            {
+              d: 'Dec',
+              h: 'Grants',
+              who: 'Foresight Institute \u00b7 AI for Science & Safety grants',
+              what: <><strong>Technical grant advisor</strong>: accepted into the advisor network that reviews proposals for its AI for Science &amp; Safety grants.</>,
+              pill: 'Advisor',
+              now: true,
+            },
+            {
+              d: 'Dec',
+              h: 'AAAI-27',
+              who: '2nd MATH4AI Workshop \u00b7 AAAI-27',
+              what: <><strong>Reviewer</strong> for &ldquo;Foretelling the Future of AI through Mathematical Foundations&rdquo;, Montr&eacute;al, 22 February 2027.</>,
+              pill: 'Reviewer',
+              now: true,
+            },
+            {
               d: '4 Dec',
               h: 'Online',
               who: 'Deep Learning: Classics and Trends \u00b7 ML Collective',
-              what: <><strong>Invited talk</strong>: dead channels in published models, what you can prove and what you can only measure. Organized by Rosanne Liu and Jason Yosinski.</>,
-              pill: 'Invited',
-              now: true,
+              what: <><strong>Invited talk</strong>: dead channels in published models, what you can prove and what you can only measure. Hosted by Rosanne Liu and Jason Yosinski.</>,
+              pill: 'Presented',
+              now: false,
             },
             {
               d: 'Nov',
@@ -696,7 +726,7 @@ export default function CVRecognition() {
             { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
             { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
             { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
-            { m: 'Dec', y: '2026', who: 'DLCT · ML Collective · ormas-monitor', what: 'Invited talk at Deep Learning: Classics and Trends; ormas-monitor passes 1,700 downloads', state: 'live' },
+            { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; Foresight Institute technical grant advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
             <div className={`rec-run-cell is-${r.state}`} key={r.m}>
               <div className="rec-run-m">
@@ -767,6 +797,37 @@ export default function CVRecognition() {
             </div>
           </div>
 
+          {/* AAAI-27 — MATH4AI workshop reviewer */}
+          <div className="rec-card">
+            <div className="rec-logo-row">
+              <div className="rec-logo-chip on-white">
+                <span className="rec-logo-text">AAAI-27</span>
+              </div>
+              <span className="rec-date">Dec 2026</span>
+            </div>
+            <div className="rec-tag">AAAI-27 &middot; Workshop &middot; Reviewer</div>
+            <h3 className="rec-name">Reviewer, 2nd MATH4AI Workshop at AAAI-27</h3>
+            <p className="rec-body">
+              Raadh is a reviewer for{' '}
+              <a href="https://sites.google.com/view/math4aiworkshop2027" target="_blank" rel="noreferrer">
+                &ldquo;Foretelling the Future of AI through Mathematical Foundations&rdquo;
+              </a>
+              , the second MATH4AI workshop, at AAAI-27 in Montr&eacute;al on 22 February 2027. It is organised by{' '}
+              <strong>Gitta Kutyniok</strong> (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See
+              (NVIDIA) and John Sous (Yale).
+            </p>
+            <div className="rec-stats">
+              <div className="rec-stat">
+                <span className="rec-stat-val">AAAI</span>
+                <span className="rec-stat-lbl">2027 workshop</span>
+              </div>
+              <div className="rec-stat">
+                <span className="rec-stat-val">3rd</span>
+                <span className="rec-stat-lbl">Reviewer role</span>
+              </div>
+            </div>
+          </div>
+
           {/* Cosmos Institute */}
           <div className="rec-card">
             <div className="rec-logo-row">
@@ -789,6 +850,68 @@ export default function CVRecognition() {
               <div className="rec-stat">
                 <span className="rec-stat-val">Invited</span>
                 <span className="rec-stat-lbl">Technical track</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* December: a grant-review role and an alignment intensive. */}
+        <div className="rec-grid">
+
+          {/* Foresight Institute — technical grant advisor */}
+          <div className="rec-card">
+            <div className="rec-logo-row">
+              <div className="rec-logo-chip on-white">
+                <span className="rec-logo-text">Foresight Institute</span>
+              </div>
+              <span className="rec-date">Dec 2026</span>
+            </div>
+            <div className="rec-tag">Foresight Institute &middot; Grants &middot; Technical advisor</div>
+            <h3 className="rec-name">Technical Grant Advisor, Foresight Institute</h3>
+            <p className="rec-body">
+              Foresight Institute accepted Raadh into the technical advisor network for its{' '}
+              <a href="https://foresight.org/grants/grants-ai-for-science-safety/" target="_blank" rel="noreferrer">
+                AI for Science &amp; Safety grants
+              </a>
+              , which fund open AI-for-science and AI safety projects. Advisors review the proposals in their area for
+              each request for proposals.
+            </p>
+            <div className="rec-stats">
+              <div className="rec-stat">
+                <span className="rec-stat-val">Advisor</span>
+                <span className="rec-stat-lbl">Grant review</span>
+              </div>
+              <div className="rec-stat">
+                <span className="rec-stat-val">AI safety</span>
+                <span className="rec-stat-lbl">And AI for science</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Iliad — online pilot of the Iliad Intensive */}
+          <div className="rec-card">
+            <div className="rec-logo-row">
+              <div className="rec-logo-chip on-white">
+                <span className="rec-logo-text">Iliad</span>
+              </div>
+              <span className="rec-date">14&ndash;18 Dec 2026</span>
+            </div>
+            <div className="rec-tag">Iliad &middot; Lens Academy &middot; Online pilot</div>
+            <h3 className="rec-name">Online Pilot, Iliad Intensive</h3>
+            <p className="rec-body">
+              Iliad runs month-long intensives in the mathematics of AI alignment and selects for technical depth in
+              mathematics, theoretical physics and theoretical computer science. It invited Raadh to the online pilot of
+              the Iliad Intensive, run with <strong>Lens Academy</strong>.
+            </p>
+            <div className="rec-stats">
+              <div className="rec-stat">
+                <span className="rec-stat-val">5 days</span>
+                <span className="rec-stat-lbl">14&ndash;18 December</span>
+              </div>
+              <div className="rec-stat">
+                <span className="rec-stat-val">Online</span>
+                <span className="rec-stat-lbl">Pilot cohort</span>
               </div>
             </div>
           </div>
@@ -1023,8 +1146,9 @@ export default function CVRecognition() {
           </p>
           <p className="rec-verdict-body">
             <strong>Standing in the field.</strong> Raadh reviewed for a NeurIPS 2026 workshop on interpretability and
-            model auditing, the area his own research addresses, gave an invited talk at Cohere Labs, and was invited to
-            speak at ML Collective&apos;s Deep Learning: Classics and Trends.
+            model auditing, the area his own research addresses, and is reviewing for the AAAI-27 workshop on the
+            mathematical foundations of AI. Foresight Institute took him on as a technical grant advisor, and he gave
+            invited talks at Cohere Labs and at ML Collective&apos;s Deep Learning: Classics and Trends.
           </p>
           <p className="rec-verdict-body">
             <strong>Independent assessment.</strong> The Cosmos Institute ranked the work highest in its cycle and

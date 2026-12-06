@@ -18,13 +18,13 @@ const marks: Mark[] = [
   { name: "DeepMath 2026", word: "DeepMath", tag: "Peer-reviewed · Sole author", note: "Stability paper accepted after double-blind review, in the same poster session as papers from René Vidal's and Richard Baraniuk's groups.", feature: { to: "/deepmath", label: "Read the paper", facts: ["1 of 41 papers", "Double-blind", "Ohio State"] } },
   { name: "NeurIPS 2026", word: "NeurIPS", tag: "Workshop reviewer", note: "Reviewer for the Workshop on Trustworthy AI for Good, Paris" },
   { name: "IEEE TNNLS", word: "IEEE", sup: "TNNLS", tag: "Journal reviewer", note: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems" },
+  { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
+  { name: "Foresight Institute", word: "Foresight", tag: "Technical grant advisor", note: "Technical advisor network for its AI for Science & Safety grants, from December 2026" },
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
+  { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
-  { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited to speak at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
-  { name: "The Residency", word: "Residency", tag: "Final round", note: "Final round of The Residency, a three-month residency in San Francisco for deep-tech founders and researchers" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
-  { name: "FIAP", logo: L + "fiap.svg", tag: "Member", note: "Member of FIAP, São Paulo; sponsored for MIT Open Learning’s Universal AI program" },
   { name: "Freshmango", logo: L + "freshmango.png", tag: "Offer", note: "Offered a place in the Freshmango accelerator" },
 ];
 
@@ -39,8 +39,8 @@ const ext = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", r
 
 export default function Home() {
   // The featured card below is written for the Cohere Labs talk (it holds the
-  // recording), so pick that item by its link rather than by kind: the upcoming
-  // DLCT talk is also an "Invited talk" and belongs in the list.
+  // recording), so pick that item by its link rather than by kind: the DLCT
+  // talk is also an "Invited talk" and belongs in the list.
   const featured = news.find((n) => n.href === links.cohereTalk) ?? news[0];
   const rest = news.filter((n) => n !== featured);
   const recording = youtubeId(links.cohereRecording);
@@ -101,8 +101,9 @@ export default function Home() {
           <KeyFacts
             summary={
               <>
-                In 2026, Rokib Al Dhin Raadh wrote three sole-authored papers, was recruited as a reviewer for IEEE
-                TNNLS, reviewed for a NeurIPS 2026 workshop and was invited to speak at Cohere Labs and DLCT.
+                In 2026, Rokib Al Dhin Raadh wrote three sole-authored papers, became a reviewer for IEEE TNNLS and
+                for NeurIPS 2026 and AAAI-27 workshops, gave invited talks at Cohere Labs and ML Collective, and
+                became a technical grant advisor to Foresight Institute.
               </>
             }
             items={[
@@ -116,11 +117,15 @@ export default function Home() {
               },
               {
                 k: "Workshop reviewer",
-                v: <>Reviewer for the <a href={links.neuripsReviewers} {...ext(links.neuripsReviewers)}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a> (Paris, 12 Dec 2026).</>,
+                v: <>Reviewer for the <a href={links.neuripsReviewers} {...ext(links.neuripsReviewers)}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a> (Paris, 12 Dec 2026) and the <a href={links.math4ai} {...ext(links.math4ai)}>2nd MATH4AI Workshop at AAAI-27</a> (Montréal, 22 Feb 2027).</>,
+              },
+              {
+                k: "Grant advisor",
+                v: <>Technical grant advisor for <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals in his area.</>,
               },
               {
                 k: "Talks",
-                v: <>Invited talk at Cohere Labs on 2 Nov 2026 (<a href={links.cohereRecording} {...ext(links.cohereRecording)}>recording</a>); invited to speak at ML Collective&rsquo;s <a href={links.dlct} {...ext(links.dlct)}>Deep Learning: Classics and Trends (DLCT)</a> on 4 Dec 2026.</>,
+                v: <>Invited talks at Cohere Labs on 2 Nov 2026 (<a href={links.cohereRecording} {...ext(links.cohereRecording)}>recording</a>) and at ML Collective&rsquo;s <a href={links.dlct} {...ext(links.dlct)}>Deep Learning: Classics and Trends (DLCT)</a> on 4 Dec 2026.</>,
               },
               {
                 k: "Result",
@@ -140,7 +145,7 @@ export default function Home() {
               },
               {
                 k: "Recognition",
-                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist, 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco.</>,
+                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist, 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Location and contact",
@@ -174,9 +179,9 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              In 2026 Raadh was accepted at DeepMath after double-blind review, became a reviewer for IEEE TNNLS and
-              NeurIPS 2026, was invited to speak at Cohere Labs and at ML Collective&rsquo;s DLCT, and was ranked highest
-              by the Cosmos Institute.
+              In 2026 Raadh was accepted at DeepMath after double-blind review, became a reviewer for IEEE TNNLS,
+              NeurIPS 2026 and AAAI-27, gave invited talks at Cohere Labs and at ML Collective&rsquo;s DLCT, joined
+              Foresight Institute as a technical grant advisor and was ranked highest by the Cosmos Institute.
             </p>
           </div>
           <ul className="rx-logos">
@@ -257,9 +262,14 @@ export default function Home() {
                 </li>
                 <li>
                   Reviewer for the{" "}
-                  <a href={links.neuripsReviewers} target="_blank" rel="noreferrer">NeurIPS 2026 Workshop on Trustworthy AI for Good</a>.
+                  <a href={links.neuripsReviewers} target="_blank" rel="noreferrer">NeurIPS 2026 Workshop on Trustworthy AI for Good</a>{" "}
+                  and the <a href={links.math4ai} target="_blank" rel="noreferrer">2nd MATH4AI Workshop at AAAI-27</a>.
                 </li>
-                <li>Gave an invited talk at Cohere Labs.</li>
+                <li>
+                  Technical grant advisor for{" "}
+                  <a href={links.foresight} target="_blank" rel="noreferrer">Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a>.
+                </li>
+                <li>Gave invited talks at Cohere Labs and at ML Collective&rsquo;s Deep Learning: Classics and Trends.</li>
                 <li>
                   Applies the same theory, in a side project, to{" "}
                   <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>: the exact
@@ -316,7 +326,7 @@ export default function Home() {
             </div>
             <div className="rx-fig" role="listitem">
               <div className="rx-fig-v">2026</div>
-              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; IEEE TNNLS and NeurIPS reviewer; invited talks at Cohere Labs and DLCT</div>
+              <div className="rx-fig-k">Three sole-authored papers, including DeepMath; reviewer for IEEE TNNLS, NeurIPS and AAAI; invited talks at Cohere Labs and DLCT</div>
             </div>
           </div>
         </div>
@@ -469,8 +479,8 @@ export default function Home() {
         <div className="rx-wrap">
           <h2 className="rx-label">Invited talks <small>Talks · poster · 2026</small></h2>
           <p className="ux-sec-lead">
-            Raadh presented a poster at DeepMath 2026 on 29 Oct, gave an invited talk at Cohere Labs on 2 Nov and was
-            invited to speak at ML Collective&rsquo;s Deep Learning: Classics and Trends (DLCT) on 4 Dec 2026.
+            Raadh presented a poster at DeepMath 2026 on 29 Oct and gave invited talks at Cohere Labs on 2 Nov and at
+            ML Collective&rsquo;s Deep Learning: Classics and Trends (DLCT) on 4 Dec 2026.
           </p>
           <div className="ux-talks">
             {talks.map((t) => {

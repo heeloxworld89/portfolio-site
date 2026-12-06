@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-01";
+export const CV_VERSION = "2026-12-06";
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -40,6 +40,10 @@ export const links = {
   monitorDocs: "https://oxiedo.github.io/ormas-monitor/",
   monitorDownloads: "https://pepy.tech/projects/ormas-monitor",
   dlct: "https://mlcollective.org/dlct/",
+  // Foresight Institute's AI for Science & Safety grants (technical grant advisor).
+  foresight: "https://foresight.org/grants/grants-ai-for-science-safety/",
+  // 2nd MATH4AI Workshop at AAAI-27, Montréal, 22 Feb 2027 (reviewer).
+  math4ai: "https://sites.google.com/view/math4aiworkshop2027",
   calendly: "https://calendly.com/raadh",
   posterPdf: "/assets/pdf/DeepMath2026_Poster_Raadh_A0.pdf?v=20261023",
   programme: "https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view",
@@ -62,9 +66,26 @@ export type NewsItem = { date: string; kind: string; title: string; body: string
 
 export const news: NewsItem[] = [
   {
+    date: "Dec 2026", kind: "Service",
+    title: "Technical grant advisor for Foresight Institute's AI for Science & Safety grants",
+    body: "Foresight Institute accepted Raadh into the technical advisor network for its AI for Science & Safety grants, which fund open AI-for-science and AI safety projects. Advisors review the grant proposals in their area for each request for proposals.",
+    href: links.foresight,
+  },
+  {
+    date: "Dec 2026", kind: "Service",
+    title: "Reviewer for the MATH4AI Workshop at AAAI-27",
+    body: "Raadh is a reviewer for the 2nd MATH4AI Workshop, “Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents,” at AAAI-27 in Montréal (22 February 2027), organised by Gitta Kutyniok (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See (NVIDIA) and John Sous (Yale). It is his third reviewer role, after IEEE TNNLS and the NeurIPS 2026 Workshop on Trustworthy AI for Good.",
+    href: links.math4ai,
+  },
+  {
+    date: "Dec 2026", kind: "Selection",
+    title: "Joining the online pilot of the Iliad Intensive",
+    body: "Iliad, which runs month-long intensives in the mathematics of AI alignment, invited Raadh to the online pilot of the Iliad Intensive, run with Lens Academy from 14 to 18 December 2026.",
+  },
+  {
     date: "4 Dec 2026", kind: "Invited talk",
     title: "Invited talk at Deep Learning: Classics and Trends (ML Collective)",
-    body: "Rosanne Liu and Jason Yosinski invited Raadh to present at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, running since 2018. The talk follows one question through three steps: building ORMAS, proving when self-repair is safe (the DeepMath paper), and measuring dead channels in published torchvision models.",
+    body: "Raadh gave an invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. “Dead channels in published models: what you can prove, and what you can only measure” followed one question through three steps: building ORMAS, proving when self-repair is safe (the DeepMath paper), and measuring dead channels in published torchvision models.",
     href: links.dlct,
   },
   {
@@ -191,7 +212,7 @@ export const talks: Talk[] = [
     kind: "Invited talk", host: "Deep Learning: Classics and Trends", logo: "", mark: "DLCT",
     title: "Dead channels in published models: what you can prove, and what you can only measure",
     where: "ML Collective, online",
-    note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. From a self-repairing network, to a theorem, to published models.",
+    note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. The talk went from a self-repairing network, to a theorem, to dead channels in published models.",
     href: links.dlct, hrefLabel: "Event page",
   },
 ];
@@ -288,7 +309,7 @@ export const pages = {
   "/about": {
     title: "About Rokib Al Dhin Raadh — Background and Recognition",
     description:
-      "Rokib Al Dhin Raadh, 18, is an AI researcher and founder of OXIEDO: sole author of a DeepMath 2026 paper and a reviewer for IEEE TNNLS and NeurIPS 2026.",
+      "Rokib Al Dhin Raadh, 18, AI researcher and OXIEDO founder: DeepMath 2026 author, IEEE TNNLS reviewer and Foresight Institute technical grant advisor.",
     image: "/og/about-v4.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },

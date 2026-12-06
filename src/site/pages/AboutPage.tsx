@@ -79,11 +79,15 @@ export default function AboutPage() {
               },
               {
                 k: "Reviewer roles",
-                v: <>Reviewer for IEEE TNNLS, recruited at 18 by Associate Editor Prof. Jindong Wang (William &amp; Mary), and for the <a href={links.neuripsReviewers}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a>.</>,
+                v: <>Reviewer for IEEE TNNLS, recruited at 18 by Associate Editor Prof. Jindong Wang (William &amp; Mary); for the <a href={links.neuripsReviewers}>NeurIPS 2026 Workshop on Trustworthy AI for Good</a>; and for the <a href={links.math4ai}>2nd MATH4AI Workshop at AAAI-27</a> (Montréal, Feb 2027).</>,
+              },
+              {
+                k: "Grant advisor",
+                v: <>Technical grant advisor for <a href={links.foresight}>Foresight Institute&apos;s AI for Science &amp; Safety grants</a> (from Dec 2026), reviewing funding proposals in his area.</>,
               },
               {
                 k: "Talks",
-                v: <>Invited talk at Cohere Labs, 2 Nov 2026 (<a href={links.cohereRecording}>recording</a>); invited to speak at ML Collective&apos;s <a href={links.dlct}>Deep Learning: Classics and Trends</a> on 4 Dec 2026.</>,
+                v: <>Invited talks at Cohere Labs, 2 Nov 2026 (<a href={links.cohereRecording}>recording</a>), and at ML Collective&apos;s <a href={links.dlct}>Deep Learning: Classics and Trends</a>, 4 Dec 2026.</>,
               },
               {
                 k: "Invention",
@@ -95,7 +99,7 @@ export default function AboutPage() {
               },
               {
                 k: "Recognition",
-                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist, 24th of 145 (Junior division); final round of The Residency, San Francisco.</>,
+                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist, 24th of 145 (Junior division); final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Education",
