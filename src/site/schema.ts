@@ -40,7 +40,7 @@ const person = {
     caption: "Rokib Al Dhin Raadh",
   },
   description: DEFINITION,
-  disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
+  disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, Technical Grant Advisor at Foresight Institute, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
   jobTitle: "AI Researcher; Founder & CEO, OXIEDO; Technical Grant Advisor, Foresight Institute",
   hasOccupation: [
     {
