@@ -215,9 +215,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── the DeepMath programme ───────────────────────────────────── */}
-      <DeepMathRoom />
-
       {/* ── publications ─────────────────────────────────────────────── */}
       <section className="rx-sec" id="publications">
         <div className="rx-wrap">
@@ -242,6 +239,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── the DeepMath programme ───────────────────────────────────── */}
+      <DeepMathRoom />
 
       {/* ── bio: one-sentence lead, the record as a list, then the story ── */}
       <section className="rx-sec rx-bio" id="about" aria-labelledby="about-h">
