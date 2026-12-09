@@ -154,7 +154,7 @@ export default function SiteLayout({ children, hideCompanyLink = false }: { chil
           <div className="rx-foot-top">
             <div className="rx-foot-id">
               <Link className="rx-mark" to="/">Rokib Al Dhin Raadh</Link>
-              <p>AI researcher · Founder &amp; CEO, OXIEDO · Inventor of ORMAS · Technical grant advisor, Foresight Institute</p>
+              <p>AI researcher · Founder &amp; CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute</p>
             </div>
             <nav className="rx-foot-col" aria-label="Footer">
               <h2>Pages</h2>
