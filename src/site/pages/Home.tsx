@@ -59,7 +59,7 @@ export default function Home() {
             <h1>
               <span className="ux-h1-name">Rokib Al Dhin Raadh</span>{" "}
               is building neural networks that can account for what they learned.{" "}
-              <span className="rx-h2-age">Peer-reviewed at <em>eighteen.</em></span>
+              <span className="rx-h2-age">Researcher, founder, reviewer and grant advisor, <em>at eighteen.</em></span>
             </h1>
             <p className="rx-h2-sub ux-answer">
               <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder
