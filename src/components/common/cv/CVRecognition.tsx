@@ -9,8 +9,8 @@ export default function CVRecognition() {
       title={<>Recognition in 2026, at <span className="age">18</span>.</>}
       lead={
         <>
-          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans a technical grant advisor role at Foresight
-          Institute, a peer-reviewed DeepMath 2026 paper, reviewer roles at IEEE TNNLS and at NeurIPS 2026 and
+          Rokib Al Dhin Raadh&apos;s recognition in 2026, at 18, spans joining Foresight Institute as a Technical
+          Grant Advisor, a peer-reviewed DeepMath 2026 paper, reviewer roles at IEEE TNNLS and at NeurIPS 2026 and
           AAAI-27 workshops, invited talks, independent rankings and venture-programme selections.
         </>
       }
@@ -22,8 +22,8 @@ export default function CVRecognition() {
           <p className="sx-points-k">In research</p>
           <ul className="sx-points-list">
             <li>
-              <b>Foresight Institute:</b> technical grant advisor for its AI for Science &amp; Safety grants. Founded
-              in 1986, Foresight is the research organization behind the Feynman Prize in Nanotechnology.
+              <b>Foresight Institute:</b> joined as a Technical Grant Advisor for its AI for Science &amp; Safety
+              grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.
             </li>
             <li>
               <b>Peer-reviewed paper:</b> sole-authored, accepted after double-blind review at{' '}
@@ -629,8 +629,8 @@ export default function CVRecognition() {
               d: 'Dec',
               h: 'Grants',
               who: 'Foresight Institute \u00b7 AI for Science & Safety grants',
-              what: <><strong>Technical grant advisor</strong>: accepted into the advisor network that reviews proposals for its AI for Science &amp; Safety grants.</>,
-              pill: 'Advisor',
+              what: <><strong>Joined as Technical Grant Advisor</strong>, reviewing proposals for its AI for Science &amp; Safety grants.</>,
+              pill: 'Joined',
               now: true,
             },
             {
@@ -727,7 +727,7 @@ export default function CVRecognition() {
             { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
             { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
             { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
-            { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; Foresight Institute technical grant advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
+            { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; joined Foresight Institute as Technical Grant Advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
             <div className={`rec-run-cell is-${r.state}`} key={r.m}>
               <div className="rec-run-m">
@@ -750,21 +750,21 @@ export default function CVRecognition() {
               </div>
               <span className="rec-date">Dec 2026</span>
             </div>
-            <div className="rec-tag">Foresight Institute &middot; Grants &middot; Technical advisor</div>
+            <div className="rec-tag">Foresight Institute &middot; Joined December 2026</div>
             <h3 className="rec-name">Technical Grant Advisor, Foresight Institute</h3>
             <p className="rec-body">
-              Foresight Institute accepted Raadh into the technical advisor network for its{' '}
+              In December 2026 Raadh joined <strong>Foresight Institute</strong> as a Technical Grant Advisor for its{' '}
               <a href="https://foresight.org/grants/grants-ai-for-science-safety/" target="_blank" rel="noreferrer">
                 AI for Science &amp; Safety grants
               </a>
-              , which fund open AI-for-science and AI safety projects. Advisors review the proposals in their area for
-              each request for proposals. Founded in 1986, Foresight is the research organization behind the{' '}
+              , which fund open AI-for-science and AI safety projects. He reviews the proposals in his area for each
+              request for proposals. Founded in 1986, Foresight is the research organization behind the{' '}
               <strong>Feynman Prize in Nanotechnology</strong>.
             </p>
             <div className="rec-stats">
               <div className="rec-stat">
-                <span className="rec-stat-val">Advisor</span>
-                <span className="rec-stat-lbl">Grant review</span>
+                <span className="rec-stat-val">Dec 2026</span>
+                <span className="rec-stat-lbl">Joined</span>
               </div>
               <div className="rec-stat">
                 <span className="rec-stat-val">1986</span>
@@ -1147,8 +1147,8 @@ export default function CVRecognition() {
             review, and the poster was shown at The Ohio State University.
           </p>
           <p className="rec-verdict-body">
-            <strong>Standing in the field.</strong> Foresight Institute took him on as a technical grant advisor for
-            its AI safety and science grants. Raadh reviewed for a NeurIPS 2026 workshop on interpretability and model
+            <strong>Standing in the field.</strong> Foresight Institute brought him on as a Technical Grant Advisor
+            for its AI safety and science grants. Raadh reviewed for a NeurIPS 2026 workshop on interpretability and model
             auditing, the area his own research addresses, and is reviewing for the AAAI-27 workshop on the
             mathematical foundations of AI. He gave invited talks at Cohere Labs and at ML Collective&apos;s Deep
             Learning: Classics and Trends.

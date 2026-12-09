@@ -22,7 +22,7 @@ const marks: Mark[] = [
   { name: "IEEE TNNLS", word: "IEEE", sup: "TNNLS", tag: "Journal reviewer", note: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems" },
   { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
-  { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical grant advisor", note: "Reviews proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Since Dec 2026"] } },
+  { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical Grant Advisor", note: "Raadh joined Foresight Institute in December 2026 to review proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Joined Dec 2026"] } },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
   { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
@@ -63,8 +63,8 @@ export default function Home() {
             </h1>
             <p className="rx-h2-sub ux-answer">
               <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder
-              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a technical
-              grant advisor for <strong>Foresight Institute</strong>&rsquo;s AI for Science &amp; Safety grants.
+              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a Technical Grant
+              Advisor at <strong>Foresight Institute</strong>.
             </p>
             <div className="rx-btns">
               <Link className="rx-btn is-cta" to="/research">Read the research <Arrow /></Link>
@@ -103,15 +103,19 @@ export default function Home() {
           <KeyFacts
             summary={
               <>
-                In 2026, Rokib Al Dhin Raadh became a technical grant advisor for Foresight Institute, wrote three
-                sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
+                In 2026, Rokib Al Dhin Raadh, founder and CEO of OXIEDO, joined Foresight Institute as a Technical
+                Grant Advisor, wrote three sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
                 and gave invited talks at Cohere Labs and ML Collective.
               </>
             }
             items={[
               {
+                k: "OXIEDO",
+                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
+              },
+              {
                 k: "Foresight Institute",
-                v: <>Technical grant advisor for <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.</>,
+                v: <>Joined <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute</a> as a Technical Grant Advisor in Dec 2026, reviewing proposals for its AI for Science &amp; Safety grants. Foresight, founded in 1986, awards the Feynman Prize in Nanotechnology.</>,
               },
               {
                 k: "Peer review",
@@ -140,10 +144,6 @@ export default function Home() {
               {
                 k: "Papers",
                 v: <>Three sole-authored papers in 2026: the DeepMath paper, a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review) and a <Link to="/lunar-fire-safety">lunar fire-safety preprint</Link> (22 Nov).</>,
-              },
-              {
-                k: "Company",
-                v: <><a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a> is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
               },
               {
                 k: "Recognition",
@@ -181,7 +181,7 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              In 2026 Raadh joined Foresight Institute as a technical grant advisor, was accepted at DeepMath after
+              In 2026 Raadh joined Foresight Institute as a Technical Grant Advisor, was accepted at DeepMath after
               double-blind review, became a reviewer for IEEE TNNLS, NeurIPS 2026 and AAAI-27, gave invited talks at
               Cohere Labs and at ML Collective&rsquo;s DLCT, and was ranked highest by the Cosmos Institute.
             </p>
@@ -257,8 +257,9 @@ export default function Home() {
               </p>
               <ul className="ux-list ux-bio-list">
                 <li>
-                  Technical grant advisor for{" "}
-                  <a href={links.foresight} target="_blank" rel="noreferrer">Foresight Institute&rsquo;s AI for Science &amp; Safety grants</a>.
+                  Technical Grant Advisor at{" "}
+                  <a href={links.foresight} target="_blank" rel="noreferrer">Foresight Institute</a>, reviewing proposals
+                  for its AI for Science &amp; Safety grants.
                 </li>
                 <li>
                   Sole author of a paper on the stability of ORMAS, accepted at <Link to="/deepmath">DeepMath 2026</Link>{" "}
@@ -288,8 +289,9 @@ export default function Home() {
                 finds its own broken parts, repairs them mid-training and writes a tamper-evident record of every change,
                 so banks and hospitals can train AI on the data they have been locked out of. Raadh built it at 18, on one
                 graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
-                Transactions on Neural Networks and Learning Systems recruited him as a reviewer. Foresight Institute,
-                founded in 1986, took him into the technical advisor network for its AI safety and science grants.
+                Transactions on Neural Networks and Learning Systems recruited him as a reviewer. In December 2026 he
+                joined Foresight Institute, founded in 1986, as a Technical Grant Advisor for its AI safety and science
+                grants.
               </p>
               <p>
                 He grew up in Dhaka, Bangladesh. He developed ORMAS independently over 383 controlled experiments on a
@@ -526,10 +528,10 @@ export default function Home() {
       {/* ── company + earlier work ───────────────────────────────────── */}
       <section className="rx-sec" id="work">
         <div className="rx-wrap">
-          <h2 className="rx-label">OXIEDO and earlier work <small>OXIEDO · OXIMO · Black Bloxie</small></h2>
+          <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute · OXIMO · Black Bloxie</small></h2>
           <p className="ux-sec-lead">
-            Raadh is the founder and CEO of OXIEDO, which is building ORMAS for regulated industries; before ORMAS he
-            built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK e-commerce business.
+            Raadh is the founder and CEO of OXIEDO, which is building ORMAS for regulated industries, and a Technical
+            Grant Advisor at Foresight Institute. Before ORMAS he built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK e-commerce business.
           </p>
 
           <article className="rx-work-hero">
@@ -551,6 +553,20 @@ export default function Home() {
               <div><b>Dec 2027</b><span>EU AI Act high-risk obligations</span></div>
               <div><b>1,700+</b><span>ormas-monitor downloads</span></div>
             </div>
+          </article>
+
+          <article className="rx-work-card rx-work-role">
+            <div>
+              <div className="k">Role · Since December 2026</div>
+              <h3>Technical Grant Advisor, Foresight Institute</h3>
+              <p>
+                Raadh reviews proposals for Foresight Institute&rsquo;s AI for Science &amp; Safety grants, which fund
+                open AI-for-science and AI safety projects. Founded in 1986, Foresight is the research organization behind
+                the Feynman Prize in Nanotechnology.
+              </p>
+              <a className="more" href={links.foresight} target="_blank" rel="noreferrer">The grant programme →</a>
+            </div>
+            <div className="rx-work-num">1986<small>Foresight Institute founded</small></div>
           </article>
 
           <div className="rx-work-pair">

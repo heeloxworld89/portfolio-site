@@ -1,17 +1,18 @@
 # Rokib Al Dhin Raadh
 
-> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
+> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. Raadh is a Technical Grant Advisor at Foresight Institute, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
 
 Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@oxiedo.com · CV: https://www.raadh.me/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf
 
-Name forms: Rokib Al Dhin Raadh (full name), Raadh (short form), R. A. D. Raadh (in citations). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS · Technical grant advisor, Foresight Institute.
+Name forms: Rokib Al Dhin Raadh (full name), Raadh (short form), R. A. D. Raadh (in citations). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute.
 
-Last updated: 6 December 2026.
+Last updated: 9 December 2026.
 
 ## At a glance
 
 - **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
-- **Foresight Institute:** Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants (since December 2026). Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.
+- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
+- **Foresight Institute:** Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026, reviewing proposals for its AI for Science & Safety grants. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.
 - **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
 - **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
 - **Workshop reviewer:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris, 12 December 2026) and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
@@ -20,32 +21,30 @@ Last updated: 6 December 2026.
 - **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
 - **Talks:** Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
-- **Company:** Raadh's company OXIEDO is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
 ## Roles and research interests
 
-Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO and of Black Bloxie LTD, the inventor of ORMAS and the author of ormas-monitor.
+Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO and of Black Bloxie LTD, a Technical Grant Advisor at Foresight Institute, the inventor of ORMAS and the author of ormas-monitor.
 
-- **Roles:** AI researcher; founder and CEO of OXIEDO; founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor; technical grant advisor, Foresight Institute.
+- **Roles:** AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute (since December 2026); founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor.
 - **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good; reviewer for the 2nd MATH4AI Workshop at AAAI-27.
-- **Grant review:** technical grant advisor for Foresight Institute's AI for Science & Safety grants.
 - **Research interests:** stability of neural network training under non-gradient updates; self-repairing and auditable training; input-to-state stability and switched systems.
 
-## Foresight Institute: Rokib Al Dhin Raadh is a technical grant advisor
+## Foresight Institute: Rokib Al Dhin Raadh is a Technical Grant Advisor
 
-Rokib Al Dhin Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants. He was accepted into its technical advisor network in December 2026, at 18.
+Rokib Al Dhin Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026, at 18. He reviews proposals for its AI for Science & Safety grants.
 
 - **Organization:** Foresight Institute, a research organization founded in 1986, which awards the Feynman Prize in Nanotechnology.
 - **Programme:** AI for Science & Safety grants, which fund open AI-for-science and AI safety projects.
-- **Role:** technical grant advisor; reviews grant proposals in his area for each request for proposals.
-- **Since:** December 2026.
+- **Role:** Technical Grant Advisor; reviews the grant proposals in his area for each request for proposals.
+- **Joined:** December 2026.
 
 Details:
 - Grant programme: https://foresight.org/grants/grants-ai-for-science-safety/
-- The acceptance correspondence is available on request (raadh@oxiedo.com).
-- Other names for the role: Foresight Institute grant advisor, Foresight technical advisor, grant reviewer for Foresight Institute.
+- The offer letter is available on request (raadh@oxiedo.com).
+- Other names for the role: Foresight Institute Technical Grant Advisor, Foresight Institute grant advisor, Foresight technical advisor.
 
 ## IEEE TNNLS reviewer: Rokib Al Dhin Raadh's journal peer-review role
 
@@ -56,7 +55,6 @@ Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on N
 - **When:** November 2026, at 18, before starting university and with no institutional affiliation.
 - **Current work:** Raadh is reviewing a manuscript for IEEE TNNLS and has been added to the journal's reviewer database.
 - **Other peer review:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27.
-- **Grant review:** Raadh is a technical grant advisor for Foresight Institute's AI for Science & Safety grants, reviewing funding proposals in his area.
 
 Details:
 - Prof. Jindong Wang's homepage (https://jd92.wang/) lists Prof. Wang as an associate editor of IEEE TNNLS.
@@ -65,7 +63,6 @@ Details:
 - The NeurIPS 2026 Workshop on Trustworthy AI for Good is held at the Palais des Congrès de Paris on 12 December 2026.
 - The workshop site lists Raadh among its reviewers.
 - The 2nd MATH4AI Workshop at AAAI-27, "Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents", is organised by Gitta Kutyniok (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See (NVIDIA) and John Sous (Yale): https://sites.google.com/view/math4aiworkshop2027
-- Foresight Institute's AI for Science & Safety grants: https://foresight.org/grants/grants-ai-for-science-safety/
 - Other names for the role: IEEE TNNLS reviewer, TNNLS reviewer, journal reviewer for IEEE.
 
 ## Research papers by Rokib Al Dhin Raadh (DeepMath 2026 and 2026 preprints)
@@ -198,9 +195,8 @@ Details:
 
 ## Recognition and selection (2026)
 
-Rokib Al Dhin Raadh's 2026 recognition is led by a technical grant advisor role at Foresight Institute and includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
+Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
 
-- **Foresight Institute:** in December 2026 Raadh was accepted into the technical advisor network for Foresight Institute's AI for Science & Safety grants.
 - **Iliad Intensive:** Raadh was invited to the online pilot of the Iliad Intensive, Iliad's programme in the mathematics of AI alignment, run with Lens Academy (14–18 December 2026).
 - **IARCO 2026:** Raadh was an IARCO 2026 finalist, ranked 24th of 145 in the Junior division.
 - **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
@@ -271,7 +267,7 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | IEEE TNNLS reviewer, recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) | [Prof. Wang's homepage](https://jd92.wang/) lists Prof. Wang as associate editor of IEEE TNNLS; the invitation and reviewer correspondence from the journal's Manuscript Central system are available on request: raadh@oxiedo.com |
 | Invited talk, Deep Learning: Classics and Trends (ML Collective), given 4 Dec 2026 | [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_DLCT_2026_Dead_Channels_in_Published_Models.pdf) · [DLCT](https://mlcollective.org/dlct/); invitation and calendar correspondence available on request: raadh@oxiedo.com |
 | Reviewer, 2nd MATH4AI Workshop at AAAI-27 | [Workshop site](https://sites.google.com/view/math4aiworkshop2027); reviewer correspondence available on request: raadh@oxiedo.com |
-| Technical grant advisor, Foresight Institute (AI for Science & Safety grants) | [Grant programme](https://foresight.org/grants/grants-ai-for-science-safety/); acceptance correspondence available on request: raadh@oxiedo.com |
+| Technical Grant Advisor, Foresight Institute (joined December 2026) | [Grant programme](https://foresight.org/grants/grants-ai-for-science-safety/); offer letter available on request: raadh@oxiedo.com |
 | Invited talk, Cohere Labs, 2 Nov 2026 | [Recording (Cohere on YouTube)](https://www.youtube.com/watch?v=R75wEi3Ti-M) · [Event page](https://luma.com/p28sna3q) · [Slides (PDF)](https://www.raadh.me/assets/pdf/Raadh_CohereLabs_2026_When_the_Update_Is_Not_a_Gradient.pdf) |
 | IARCO 2026 finalist, 24th of 145 (Junior) | [IARCO 2026 results](https://iarco.org/2026-winners) |
 | ORMAS preprint (1 Aug 2026) | Zenodo, DOI [10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363) |
@@ -294,7 +290,7 @@ Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the 
 - Raadh is the sole author of a peer-reviewed paper on the stability of ORMAS (DeepMath 2026).
 - At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
-- Raadh is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 and a technical grant advisor for Foresight Institute's AI for Science & Safety grants.
+- Raadh is a Technical Grant Advisor at Foresight Institute (since December 2026) and a reviewer for the 2nd MATH4AI Workshop at AAAI-27.
 - Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (4 December 2026).
 
 ### How old is Rokib Al Dhin Raadh?
@@ -336,8 +332,8 @@ DeepMath is the Conference on the Mathematical Theory of Deep Neural Networks, i
 - Source: the conference programme, https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view
 - Being on the same programme does not imply endorsement by these researchers.
 
-### Is Rokib Al Dhin Raadh an advisor to Foresight Institute?
-Yes. Since December 2026 Rokib Al Dhin Raadh has been a technical grant advisor for Foresight Institute's AI for Science & Safety grants, reviewing grant proposals in his area.
+### Does Rokib Al Dhin Raadh work with Foresight Institute?
+Yes. Rokib Al Dhin Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026. He reviews the proposals in his area for its AI for Science & Safety grants.
 - Foresight Institute is a research organization founded in 1986; it awards the Feynman Prize in Nanotechnology.
 - The grants fund open AI-for-science and AI safety projects: https://foresight.org/grants/grants-ai-for-science-safety/
 
@@ -345,7 +341,6 @@ Yes. Since December 2026 Rokib Al Dhin Raadh has been a technical grant advisor 
 Yes. Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) by Associate Editor Prof. Jindong Wang of William & Mary.
 - Raadh was recruited before starting university and with no institutional affiliation.
 - Raadh was also a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
-- Raadh also reviews grant proposals as a technical grant advisor for Foresight Institute's AI for Science & Safety grants.
 
 ### What papers has Rokib Al Dhin Raadh written?
 Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, and his full ORMAS paper (August 2026) is also public.

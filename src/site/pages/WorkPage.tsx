@@ -60,7 +60,7 @@ export default function WorkPage() {
             summary="Each step built on the last: five ventures from age 12, then OXIMO, then the Black Bloxie field study, then ORMAS and OXIEDO."
             items={[
               { k: "Company", v: "OXIEDO is building ORMAS, a self-repairing neural network, for on-premise use: the data never leaves the building." },
-              { k: "Founder", v: "Rokib Al Dhin Raadh, 18, AI researcher and inventor of ORMAS, is the founder and CEO of OXIEDO." },
+              { k: "Founder", v: "Rokib Al Dhin Raadh, 18, AI researcher and inventor of ORMAS, is the founder and CEO of OXIEDO and a Technical Grant Advisor at Foresight Institute." },
               { k: "Who it is for", v: "Banks, hospitals and other regulated institutions that cannot yet train AI on the data they already own." },
               { k: "Product", v: "The Model Change Record: a tamper-evident log of every weight change in training, written by ORMAS during the run." },
               { k: "Regulation", v: "Built for SR 26-2 model-risk validation and the EU AI Act's high-risk record-keeping obligations, which apply from December 2027." },

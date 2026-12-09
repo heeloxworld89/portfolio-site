@@ -324,3 +324,13 @@
   .rx .ux-home .rx-pub.has-thumb { grid-template-columns: 1fr; gap: 16px; }
   .rx .ux-home .rx-pub.has-thumb .pt { max-width: 520px; }
 }
+
+/* Work: the Foresight role card, full width under the OXIEDO card. */
+.rx .ux-home .rx-work-role { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin-top: 20px; }
+.rx .ux-home .rx-work-role h3 { font-size: 30px; margin-top: 14px; }
+.rx .ux-home .rx-work-role p { max-width: 62ch; }
+.rx .ux-home .rx-work-role .rx-work-num { margin: 0; text-align: right; }
+@media (max-width: 760px) {
+  .rx .ux-home .rx-work-role { grid-template-columns: 1fr; gap: 8px; }
+  .rx .ux-home .rx-work-role .rx-work-num { text-align: left; margin-top: 8px; }
+}

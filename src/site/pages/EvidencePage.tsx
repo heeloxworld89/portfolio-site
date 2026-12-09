@@ -74,7 +74,7 @@ export default function EvidencePage() {
               },
               {
                 k: "On request",
-                v: <>Correspondence for the IEEE TNNLS and AAAI-27 MATH4AI reviewer roles, the Foresight Institute technical grant advisor role, the DLCT talk (4 December 2026) and the 2026 selections, from <a href={`mailto:${links.founderEmail}?subject=Verifying%20a%20claim%20on%20raadh.me`}>{links.founderEmail}</a>.</>,
+                v: <>Correspondence for the IEEE TNNLS and AAAI-27 MATH4AI reviewer roles, the Foresight Institute role (offer letter), the DLCT talk (4 December 2026) and the 2026 selections, from <a href={`mailto:${links.founderEmail}?subject=Verifying%20a%20claim%20on%20raadh.me`}>{links.founderEmail}</a>.</>,
               },
             ]}
             note="Each claim, its detail and every source link follow below, section by section."

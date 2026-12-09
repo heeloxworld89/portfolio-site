@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const VERSION = "v6";
+const VERSION = "v7";
 const dir = __dirname;
 const b64 = (f) => fs.readFileSync(path.join(dir, f)).toString("base64");
 const portrait = "data:image/webp;base64," + fs.readFileSync("public/assets/images/portrait.webp").toString("base64");
@@ -25,7 +25,7 @@ const cards = {
     k: "Founder & CEO, OXIEDO · Dhaka",
     name: true,
     t: "The 18-year-old founder of OXIEDO and inventor of ORMAS, the self-repairing neural network.",
-    chips: [["Foresight Institute", "Grant advisor"], ["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"]],
+    chips: [["Foresight Institute", "Technical Grant Advisor"], ["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"]],
     right: "portrait",
   },
   research: {
@@ -45,8 +45,8 @@ const cards = {
   about: {
     k: "About · Founder & CEO, OXIEDO",
     name: true,
-    t: "Technical grant advisor to Foresight Institute at eighteen, and sole author of a peer-reviewed DeepMath 2026 paper.",
-    chips: [["Foresight", "Grant advisor"], ["3", "papers in 2026"], ["7", "MIT programmes"]],
+    t: "Technical Grant Advisor at Foresight Institute at eighteen, and sole author of a peer-reviewed DeepMath 2026 paper.",
+    chips: [["Foresight Institute", "Technical Grant Advisor"], ["3", "papers in 2026"], ["7", "MIT programmes"]],
     right: "portrait",
   },
   // Article card: the article's own title, description and figures; no right panel.

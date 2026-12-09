@@ -126,23 +126,23 @@ export const groups: Group[] = [
         source: [{ label: "MATH4AI Workshop, AAAI-27", href: links.math4ai }],
         status: "On request",
       },
-      {
-        claim: "Technical grant advisor, Foresight Institute (AI for Science & Safety grants)",
-        detail: "Accepted in December 2026 into the technical advisor network for the AI for Science & Safety grants of Foresight Institute, the research organization founded in 1986 that awards the Feynman Prize in Nanotechnology. Advisors review the grant proposals in their area for each request for proposals. The acceptance correspondence is available on request.",
-        source: [{ label: "Foresight Institute: AI for Science & Safety grants", href: links.foresight }],
-        status: "On request",
-      },
     ],
   },
   {
     id: "company",
-    title: "Company and systems",
+    title: "Roles, company and systems",
     rows: [
       {
         claim: "Founder and CEO of OXIEDO",
         detail: "OXIEDO is building ORMAS for on-premise use in regulated industries.",
         source: [{ label: "oxiedo.com", href: links.oxiedo }],
         status: "Public record",
+      },
+      {
+        claim: "Technical Grant Advisor, Foresight Institute (joined December 2026)",
+        detail: "Joined Foresight Institute in December 2026 as a Technical Grant Advisor for its AI for Science & Safety grants, reviewing the proposals in his area for each request for proposals. Foresight Institute, founded in 1986, awards the Feynman Prize in Nanotechnology. The offer letter is available on request.",
+        source: [{ label: "Foresight Institute: AI for Science & Safety grants", href: links.foresight }],
+        status: "On request",
       },
       {
         claim: "OXIMO: 40,933-line multi-agent operating system, 2,069 passing tests",

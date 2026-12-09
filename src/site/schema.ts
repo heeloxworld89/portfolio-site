@@ -17,7 +17,7 @@ const ref = (frag: string) => ({ "@id": id(frag) });
 // Summary first: every other fact lives in its own structured property
 // (hasOccupation, award, memberOf, performerIn, the papers and the events).
 const DEFINITION =
-  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and a technical grant advisor for Foresight Institute's AI for Science & Safety grants.";
+  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and a Technical Grant Advisor at Foresight Institute.";
 const wiki = (name: string, slug: string) => ({ "@type": "Thing", name, sameAs: `https://en.wikipedia.org/wiki/${slug}` });
 const osu = {
   "@type": "Place",
@@ -40,13 +40,13 @@ const person = {
     caption: "Rokib Al Dhin Raadh",
   },
   description: DEFINITION,
-  disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
+  disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, Technical Grant Advisor at Foresight Institute, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
   jobTitle: "AI Researcher; Founder & CEO, OXIEDO; Technical Grant Advisor, Foresight Institute",
   hasOccupation: [
     {
       "@type": "Occupation",
       name: "Technical Grant Advisor, Foresight Institute",
-      description: "Member of the technical advisor network for Foresight Institute's AI for Science & Safety grants since December 2026; reviews grant proposals for its requests for proposals. Foresight Institute, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.",
+      description: "Joined Foresight Institute in December 2026 as a Technical Grant Advisor for its AI for Science & Safety grants, reviewing the proposals in his area for each request for proposals. Foresight Institute, founded in 1986, awards the Feynman Prize in Nanotechnology.",
     },
     {
       "@type": "Occupation",
@@ -66,7 +66,10 @@ const person = {
   ],
   // Invited talks: Cohere Labs (2 Nov 2026) and DLCT (4 Dec 2026), both given.
   performerIn: [ref("cohere-labs-talk-2026"), ref("dlct-talk-2026")],
-  worksFor: ref("oxiedo"),
+  worksFor: [
+    ref("oxiedo"),
+    { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
+  ],
   homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" } },
   nationality: { "@type": "Country", name: "Bangladesh" },
   email: `mailto:${links.founderEmail}`,
@@ -139,13 +142,6 @@ const person = {
       startDate: "2026-12",
       description: "Reviewer for the 2nd MATH4AI Workshop at AAAI-27, \"Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents\", Montréal, 22 February 2027.",
       memberOf: { "@type": "Organization", name: "2nd MATH4AI Workshop at AAAI-27", alternateName: "MATH4AI 2027", url: links.math4ai },
-    },
-    {
-      "@type": "OrganizationRole",
-      roleName: "Technical grant advisor",
-      startDate: "2026-12",
-      description: "Member of the technical advisor network for Foresight Institute's AI for Science & Safety grants; reviews grant proposals in his area for each request for proposals.",
-      memberOf: { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
     },
   ],
   hasCredential: [

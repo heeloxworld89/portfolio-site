@@ -63,7 +63,7 @@ export default function AboutPage() {
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">About</h2>
             <h1>Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO.</h1>
-            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a technical grant advisor for Foresight Institute&apos;s AI for Science &amp; Safety grants.</p>
+            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a Technical Grant Advisor at Foresight Institute.</p>
           </div>
         </section>
         {/* Summary first: the facts people and search engines ask for, as a
@@ -72,10 +72,14 @@ export default function AboutPage() {
           <KeyFacts
             items={[
               { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
-              { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; inventor of ORMAS, a self-repairing neural network." },
+              { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute; inventor of ORMAS, a self-repairing neural network." },
+              {
+                k: "OXIEDO",
+                v: <>Founder and CEO of <a href={links.oxiedo}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries, with a tamper-evident record of every weight change in training.</>,
+              },
               {
                 k: "Foresight Institute",
-                v: <>Technical grant advisor for <a href={links.foresight}>Foresight Institute&apos;s AI for Science &amp; Safety grants</a> since Dec 2026, reviewing funding proposals. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.</>,
+                v: <>Joined <a href={links.foresight}>Foresight Institute</a> as a Technical Grant Advisor in Dec 2026, reviewing proposals for its AI for Science &amp; Safety grants. Foresight, founded in 1986, awards the Feynman Prize in Nanotechnology.</>,
               },
               {
                 k: "Peer review",
