@@ -103,12 +103,16 @@ export default function Home() {
           <KeyFacts
             summary={
               <>
-                In 2026, Rokib Al Dhin Raadh joined Foresight Institute as a Technical Grant Advisor, wrote three
-                sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
+                In 2026, Rokib Al Dhin Raadh, founder and CEO of OXIEDO, joined Foresight Institute as a Technical
+                Grant Advisor, wrote three sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
                 and gave invited talks at Cohere Labs and ML Collective.
               </>
             }
             items={[
+              {
+                k: "OXIEDO",
+                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
+              },
               {
                 k: "Foresight Institute",
                 v: <>Joined <a href={links.foresight} {...ext(links.foresight)}>Foresight Institute</a> as a Technical Grant Advisor in Dec 2026, reviewing proposals for its AI for Science &amp; Safety grants. Foresight, founded in 1986, awards the Feynman Prize in Nanotechnology.</>,
@@ -140,10 +144,6 @@ export default function Home() {
               {
                 k: "Papers",
                 v: <>Three sole-authored papers in 2026: the DeepMath paper, a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review) and a <Link to="/lunar-fire-safety">lunar fire-safety preprint</Link> (22 Nov).</>,
-              },
-              {
-                k: "Company",
-                v: <><a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a> is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
               },
               {
                 k: "Recognition",

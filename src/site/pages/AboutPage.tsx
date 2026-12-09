@@ -74,6 +74,10 @@ export default function AboutPage() {
               { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
               { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute; inventor of ORMAS, a self-repairing neural network." },
               {
+                k: "OXIEDO",
+                v: <>Founder and CEO of <a href={links.oxiedo}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries, with a tamper-evident record of every weight change in training.</>,
+              },
+              {
                 k: "Foresight Institute",
                 v: <>Joined <a href={links.foresight}>Foresight Institute</a> as a Technical Grant Advisor in Dec 2026, reviewing proposals for its AI for Science &amp; Safety grants. Foresight, founded in 1986, awards the Feynman Prize in Nanotechnology.</>,
               },

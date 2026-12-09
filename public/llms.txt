@@ -11,6 +11,7 @@ Last updated: 9 December 2026.
 ## At a glance
 
 - **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
+- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
 - **Foresight Institute:** Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026, reviewing proposals for its AI for Science & Safety grants. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.
 - **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
 - **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
@@ -20,7 +21,6 @@ Last updated: 9 December 2026.
 - **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
 - **Talks:** Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
-- **Company:** Raadh's company OXIEDO is building ORMAS for on-premise use in regulated industries, with the Model Change Record: a tamper-evident log of every weight change.
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
