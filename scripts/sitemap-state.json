@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-13",
-    "hash": "f7f4a68f8b4d0dd9"
+    "hash": "98573b14431f1d04"
   },
   "/research": {
     "lastmod": "2026-12-13",
@@ -13,7 +13,7 @@
   },
   "/work": {
     "lastmod": "2026-12-13",
-    "hash": "ad5322dd30fbcec0"
+    "hash": "b5ee6ede1e744480"
   },
   "/about": {
     "lastmod": "2026-12-13",
@@ -57,6 +57,6 @@
   },
   "/llms-full.txt": {
     "lastmod": "2026-12-13",
-    "hash": "1abd9f6431a17828"
+    "hash": "2d8738a526d06ef0"
   }
 }

@@ -144,7 +144,7 @@ export default function Home() {
               },
               {
                 k: "Papers",
-                v: <>Three sole-authored papers in 2026: the DeepMath paper, a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review) and, as a side project, a <Link to="/lunar-fire-safety">lunar fire-safety preprint</Link> (22 Nov).</>,
+                v: <>Sole-authored papers on ORMAS in 2026: the DeepMath paper and a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review).</>,
               },
               {
                 k: "Recognition",
@@ -166,6 +166,7 @@ export default function Home() {
             <a href="#research">Research</a>
             <a href="#talks">Talks</a>
             <a href="#work">Work</a>
+            <a href="#prior-work">Prior work</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -276,12 +277,6 @@ export default function Home() {
                   and the <a href={links.math4ai} target="_blank" rel="noreferrer">2nd MATH4AI Workshop at AAAI-27</a>.
                 </li>
                 <li>Gave invited talks at Cohere Labs and at ML Collective&rsquo;s Deep Learning: Classics and Trends.</li>
-                <li>
-                  Prior work, as a side project: applied the same theory to{" "}
-                  <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>: the exact
-                  rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions for the first
-                  fire experiment on the lunar surface registered before it flies.
-                </li>
               </ul>
             </div>
             <div className="ux-bio-story">
@@ -302,8 +297,7 @@ export default function Home() {
               </p>
               <p>
                 Through OXIEDO he is building ORMAS so that neural network training spends its compute only where the
-                network is learning. His prior work includes OXIMO, a 40,933-line multi-agent system, and five ventures
-                founded between the ages of 12 and 17, including the EWM trading algorithm, sold for about $10,000 at 15.
+                network is learning.
               </p>
             </div>
             <div className="rx-links">
@@ -452,8 +446,7 @@ export default function Home() {
               <p>
                 A follow-up paper (November 2026, under review) proves which resets can bring a dead unit back: for a
                 BatchNorm&ndash;ReLU unit the reset must rewrite the BatchNorm scale and shift, not only the filter, and
-                repeated resets stay stable if they are spaced far enough apart. The same theory now drives a side
-                project on <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>.
+                repeated resets stay stable if they are spaced far enough apart.
               </p>
               <div className="rx-btns">
                 <Link className="rx-btn" to="/research">Read the research <Arrow /></Link>
@@ -529,11 +522,10 @@ export default function Home() {
       {/* ── company + earlier work ───────────────────────────────────── */}
       <section className="rx-sec" id="work">
         <div className="rx-wrap">
-          <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute · prior work</small></h2>
+          <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute</small></h2>
           <p className="ux-sec-lead">
             Raadh is the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI
-            needs less compute, and a Technical Grant Advisor at Foresight Institute. His prior work includes OXIMO, a
-            multi-agent system tested for twelve months on Black Bloxie LTD, a live UK e-commerce business.
+            needs less compute, and a Technical Grant Advisor at Foresight Institute.
           </p>
 
           <article className="rx-work-hero">
@@ -571,27 +563,49 @@ export default function Home() {
             <div className="rx-work-num">1986<small>Foresight Institute founded</small></div>
           </article>
 
-          <h3 className="ux-sub">Prior work</h3>
-          <div className="rx-work-pair">
+        </div>
+      </section>
+
+      {/* ── prior work and the side project, kept below the current work ─ */}
+      <section className="rx-sec" id="prior-work">
+        <div className="rx-wrap">
+          <h2 className="rx-label">Prior work <small>Before OXIEDO · side project</small></h2>
+          <p className="ux-sec-lead">
+            Before OXIEDO, Raadh built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK
+            e-commerce business, after five ventures from age 12. Separately, a side project applies the same theory as
+            ORMAS to fire safety on the Moon.
+          </p>
+          <div className="rx-work-pair ux-prior-grid">
             <article className="rx-work-card">
-              <div className="k">Prior work · System · 2023–2026</div>
+              <div className="k">System · 2023–2026</div>
               <div className="rx-work-num">40,933<small>lines</small></div>
               <h3>OXIMO</h3>
               <p>
                 A multi-agent system of 40,933 lines of Python with 2,069 tests. Agents create new specialist roles as
                 tasks require.
               </p>
-              <Link className="more" to="/work">How OXIMO works →</Link>
+              <Link className="more" to="/work#oximo">How OXIMO works →</Link>
             </article>
             <article className="rx-work-card">
-              <div className="k">Prior work · Field study · 2025–2026</div>
+              <div className="k">Field study · 2025–2026</div>
               <div className="rx-work-num">−91%<small>output without OXIMO</small></div>
               <h3>Black Bloxie LTD</h3>
               <p>
                 A twelve-month controlled study of OXIMO on a live UK e-commerce business. Output fell 91% when the system
                 was removed and exceeded its original level after it was restored.
               </p>
-              <Link className="more" to="/work">Read the field study →</Link>
+              <Link className="more" to="/work#black-bloxie">Read the field study →</Link>
+            </article>
+            <article className="rx-work-card">
+              <div className="k">Side project · Nov 2026</div>
+              <div className="rx-work-num">34%<small>oxygen in NASA&apos;s lunar habitats</small></div>
+              <h3>Lunar fire safety</h3>
+              <p>
+                The exact rule for when a fire test passed in one cabin atmosphere still holds in another, checked on
+                NASA&apos;s data for 22 materials, with predictions registered before FM2, the first fire experiment
+                planned on the Moon, flies.
+              </p>
+              <Link className="more" to="/lunar-fire-safety">The side project →</Link>
             </article>
           </div>
         </div>
