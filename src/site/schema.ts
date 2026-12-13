@@ -17,7 +17,7 @@ const ref = (frag: string) => ({ "@id": id(frag) });
 // Summary first: every other fact lives in its own structured property
 // (hasOccupation, award, memberOf, performerIn, the papers and the events).
 const DEFINITION =
-  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and a Technical Grant Advisor at Foresight Institute.";
+  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and is a Technical Grant Advisor at Foresight Institute.";
 const wiki = (name: string, slug: string) => ({ "@type": "Thing", name, sameAs: `https://en.wikipedia.org/wiki/${slug}` });
 const osu = {
   "@type": "Place",
@@ -51,7 +51,7 @@ const person = {
     {
       "@type": "Occupation",
       name: "Founder & Chief Executive Officer",
-      description: "Founder and CEO of OXIEDO, which is building ORMAS for on-premise use in regulated industries; founder of Black Bloxie LTD (England and Wales).",
+      description: "Founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute; earlier, founder of Black Bloxie LTD (England and Wales).",
     },
     {
       "@type": "Occupation",
@@ -61,7 +61,7 @@ const person = {
     {
       "@type": "Occupation",
       name: "Independent AI researcher",
-      description: "Sole author of three papers in 2026: the DeepMath 2026 stability paper; a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and a research project on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
+      description: "Sole author of three papers in 2026: the DeepMath 2026 stability paper; a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and, as a side project, a paper on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
     },
   ],
   // Invited talks: Cohere Labs (2 Nov 2026) and DLCT (4 Dec 2026), both given.
@@ -82,7 +82,6 @@ const person = {
     wiki("Explainable artificial intelligence", "Explainable_artificial_intelligence"),
     wiki("Input-to-state stability", "Input-to-state_stability"),
     wiki("Control theory", "Control_theory"),
-    wiki("Model risk", "Model_risk"),
     wiki("Catastrophic interference", "Catastrophic_interference"),
     wiki("Multi-agent system", "Multi-agent_system"),
     wiki("PyTorch", "PyTorch"),
@@ -184,16 +183,15 @@ const oxiedo = {
   founder: ref("person"),
   employee: ref("person"),
   description:
-    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is building ORMAS, his self-repairing neural network, for on-premise use in regulated industries such as banks and hospitals.",
+    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is opening the black box of neural network training so AI needs less compute, using ORMAS, his self-repairing neural network, which shows ML teams which parts of a network are learning, failing or dead while it trains. The same transparency also opens regulated data to training.",
   disambiguatingDescription:
-    "AI company building ORMAS with the Model Change Record: a tamper-evident log of every weight change in a training run.",
+    "AI company whose mission is less compute, by making neural network training transparent with ORMAS.",
   // OXIEDO is building ORMAS and has no customers, so there is no Offer here.
   knowsAbout: [
-    "Auditable AI training",
-    "AI model risk management",
-    "SR 26-2 model-risk validation",
-    "EU AI Act compliance",
-    "EU AI Act high-risk record-keeping obligations",
+    "Neural network training",
+    "Transparent neural network training",
+    "Compute-efficient AI training",
+    "Dead-channel detection",
     "Self-repairing neural networks",
   ],
   sameAs: [links.oxiedo],
@@ -429,10 +427,10 @@ const lunarProject = {
   // Summary first; the atmosphere figures, the data check and the FM2
   // predictions are in the paper (fire-preprint) this project publishes.
   description:
-    "Independent research project by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. It gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, for NASA's lunar habitats planned at 34% oxygen and 8.2 psia.",
+    "Side project (prior work) by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. It gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, for NASA's lunar habitats planned at 34% oxygen and 8.2 psia.",
   keywords: ["spacecraft fire safety", "lunar habitat atmosphere", "oxygen partial pressure", "NASA-STD-6016C", "FM2", "pre-registration"],
   subjectOf: ref("fire-preprint"),
-  image: `${SITE}/og/lunar-fire-safety-v4.jpg`,
+  image: `${SITE}/og/lunar-fire-safety-v8.jpg`,
 };
 
 const ormasCode = {
@@ -539,8 +537,9 @@ const pageMeta: Record<PageKey, { type: string; name: string; main: string; abou
   "/lunar-fire-safety": { type: "WebPage", name: "Lunar fire safety", main: "lunar-project", about: ["lunar-project", "fire-preprint"] },
 };
 
-/** Pages that sit under Research in the menu, so their breadcrumb goes Home › Research › page. */
-const RESEARCH_CHILDREN = new Set<string>(["/deepmath", "/lunar-fire-safety"]);
+/** Pages that sit under Research in the menu, so their breadcrumb goes Home › Research › page.
+ *  /lunar-fire-safety is a side project (prior work), linked from the footer, not the menu. */
+const RESEARCH_CHILDREN = new Set<string>(["/deepmath"]);
 
 export function schemaFor(path: string): string {
   const key = (path in pages ? path : "/") as PageKey;

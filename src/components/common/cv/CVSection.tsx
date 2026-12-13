@@ -13,7 +13,7 @@ export type Phase = 'now' | 'before' | 'about';
 
 const phaseLabel: Record<Phase, string> = {
   now: 'Now',
-  before: 'Before This',
+  before: 'Prior work',
   about: 'About',
 };
 

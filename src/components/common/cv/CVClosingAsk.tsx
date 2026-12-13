@@ -11,7 +11,7 @@ export default function CVClosingAsk() {
         <>
           Rokib Al Dhin Raadh, founder and CEO of OXIEDO, takes direct enquiries at{' '}
           <a href="mailto:raadh@oxiedo.com">raadh@oxiedo.com</a>. Researchers reviewing the ORMAS stability result,
-          investors and partners in compute and regulated data, and engineers reproducing the 383 experiments each
+          investors and partners, and engineers reproducing the 383 experiments each
           have a starting point below.
         </>
       }
@@ -131,7 +131,7 @@ export default function CVClosingAsk() {
 
           <div className="ask-card">
             <div className="ask-for">Investors and partners</div>
-            <div className="ask-audience">Fund the next phase: compute and regulated data</div>
+            <div className="ask-audience">Fund the next phase: Transformer-scale validation</div>
             <p className="ask-body">
               The next phase requires multi-node compute for Transformer-scale validation and a data partner with regulated data. The round, milestones and risk register are set out on the company site.
             </p>

@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const VERSION = "v7";
+const VERSION = "v8";
 const dir = __dirname;
 const b64 = (f) => fs.readFileSync(path.join(dir, f)).toString("base64");
 const portrait = "data:image/webp;base64," + fs.readFileSync("public/assets/images/portrait.webp").toString("base64");
@@ -24,7 +24,7 @@ const cards = {
   home: {
     k: "Founder & CEO, OXIEDO · Dhaka",
     name: true,
-    t: "The 18-year-old founder of OXIEDO and inventor of ORMAS, the self-repairing neural network.",
+    t: "Founder of OXIEDO: opening the black box of neural network training, so AI needs less compute.",
     chips: [["Foresight Institute", "Technical Grant Advisor"], ["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"]],
     right: "portrait",
   },
@@ -37,9 +37,9 @@ const cards = {
   },
   work: {
     k: "Company · OXIEDO",
-    h: "An audit trail for <em>what AI learned.</em>",
-    t: "OXIEDO is building ORMAS for banks, hospitals and other regulated teams, on their own servers.",
-    chips: [["ormas-monitor", "1,700+ downloads"], ["OXIMO", "40,933 lines"], ["Black Bloxie", "12-month live study"]],
+    h: "Opening the black box of <em>neural network training.</em>",
+    t: "So AI needs less compute. ORMAS shows ML teams which parts of a network are learning, failing or dead while it trains.",
+    chips: [["Less compute", "the mission"], ["ORMAS", "transparent training"], ["ormas-monitor", "1,700+ downloads"]],
     right: "company",
   },
   about: {
@@ -58,7 +58,7 @@ const cards = {
     wide: true,
   },
   "lunar-fire-safety": {
-    k: "Research project · Lunar fire safety",
+    k: "Side project · Lunar fire safety",
     h: "Solving a fire-safety problem in <em>NASA's plans for the Moon.</em>",
     t: "NASA's lunar habitats will run at 34% oxygen, above most of its fire data. An exact rule for carrying fire tests there, checked on NASA's own data.",
     chips: [["34%", "oxygen planned"], ["0 vs 38 of 44", "failures let through"], ["Pre-flight", "FM2 predictions"]],
@@ -72,8 +72,8 @@ const right = {
     <div class="bar"><div class="bt"><span>ORMAS</span><b>80.3%</b></div><div class="tr"><i style="width:80.3%"></i></div></div>
     <div class="bar bad"><div class="bt"><span>Standard network</span><b>10.0%</b></div><div class="tr"><i style="width:10%"></i></div></div>
     <div class="pf">+70.3 points recovered · CIFAR-10 · 3 seeds</div></div>`,
-  company: `<div class="panel co"><div class="pk">OXIEDO</div><div class="cob">Model Change<br>Record</div>
-    <div class="pf">A tamper-evident log of every weight change in training, built for SR 26-2 and the EU AI Act.</div></div>`,
+  company: `<div class="panel co"><div class="pk">OXIEDO</div><div class="cob">Less<br>compute</div>
+    <div class="pf">Training that can see itself spends compute only where the network is learning.</div></div>`,
 };
 
 const html = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}

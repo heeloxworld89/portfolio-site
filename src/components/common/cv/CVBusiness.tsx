@@ -1,35 +1,23 @@
 import { useState } from 'react';
 import Icon from '@/components/common/Icon';
 import VerticalModal from '@/components/common/VerticalModal';
-import OxidoVisualization from './OxidoVisualization';
 import CVSection from './CVSection';
 
 /* Bump on every deck recompile so browsers refetch rather than serving cache. */
 const DECK_VERSION = '2026-12-01b';
 
 /**
- * OXIEDO — the business.
- *
- * This section used to carry 3,660 words of market analysis plus 3,342 words of
- * vertical deep-dives. All of that now lives on oxiedo.com, written better and
- * kept current. A portfolio that restates its own company's website is a
- * portfolio competing with itself, so this says what the company is, what my
- * job in it is, and then sends the reader there.
+ * OXIEDO, the company. One mission: less compute. One method: open the black
+ * box of neural network training. ORMAS and OXIEDO are the same idea, the
+ * method and the company that builds it. The detail lives on oxiedo.com.
  */
 
-const sectors = [
-  { n: 'AI Training',               q: 'Is this run failing, and which component?', w: 'A lab whose long training run keeps failing, with no way to say which component broke' },
-  { n: 'Regulated Finance',         q: 'What changed, and can a validator verify it?', w: 'A bank whose model cannot clear SR 26-2 validation' },
-  { n: 'Medical AI',                q: 'Which site caused this, and can we show it?', w: 'A hospital whose approved model may never be updated' },
-  { n: 'Data Obligation',           q: 'What data is in here, and can I take it back out?', w: 'A controller facing erasure against trained weights' },
-  { n: 'Defence & Safety-Critical', q: 'What did it do to itself in the field?', w: 'A programme that ends if the answer is “we cannot say”' },
-];
-
 const position = [
-  { k: 'Stage',     v: 'Licensing model defined. Conversations with model-risk and compliance teams are under way.' },
-  { k: 'Entity',    v: 'Delaware C-corporation in formation; the ORMAS IP is held by the founder and will be assigned to it.' },
-  { k: 'Evidence',  v: '383 ORMAS experiments on CIFAR-10 and CIFAR-100, every one reproducible from seed. Next: validation on clinical, financial and defence data with a data-custodian partner.' },
-  { k: 'Team',      v: 'Founder-led: Raadh invented ORMAS and wrote its 16,316-line PyTorch codebase. The first use of funds is a research engineer.' },
+  { k: 'Mission',  v: 'Less compute. A network that can be seen while it trains does not have to pay for the parts that are doing nothing.' },
+  { k: 'Method',   v: 'Open the black box of training: ORMAS watches every layer as the network trains, finds the parts that are failing or dead, repairs them and logs each change with its cause.' },
+  { k: 'Evidence', v: '383 ORMAS experiments, every one reproducible from seed; a stability paper accepted after double-blind review at DeepMath 2026; ormas-monitor, which found 18.6% of VGG-19-BN\u2019s compute going to channels that output zero.' },
+  { k: 'Team',     v: 'Founder-led: Raadh invented ORMAS and wrote its 16,316-line PyTorch codebase. The first use of funds is a research engineer.' },
+  { k: 'Entity',   v: 'Delaware C-corporation in formation; the ORMAS IP is held by the founder and will be assigned to it.' },
 ];
 
 export default function CVBusiness() {
@@ -39,19 +27,20 @@ export default function CVBusiness() {
     <CVSection
       id="oxiedo"
       phase="now"
-      eyebrow="OXIEDO · The Business"
-      title="OXIEDO is building ORMAS so regulated industries can train AI on data they already own."
+      eyebrow="OXIEDO · Founder & CEO"
+      title="OXIEDO is opening the black box of neural network training, so AI needs less compute."
       lead={
         <>
-          OXIEDO is building ORMAS, a self-repairing neural network, for on-premise use at banks, hospitals and
-          other regulated institutions.
+          ML teams train networks they cannot see inside. ORMAS shows them, while the model trains, which parts are
+          learning, which are failing and which are dead weight, and repairs them as it goes. Training that can see
+          itself wastes less compute. The same transparency also opens regulated data to training.
         </>
       }
       meta={[
-        { k: 'Model', v: 'On-premise licence' },
+        { k: 'Mission', v: 'Less compute' },
+        { k: 'Method', v: 'Transparent training' },
+        { k: 'Built on', v: 'ORMAS' },
         { k: 'ormas-monitor', v: '1,700+ downloads' },
-        { k: 'Lead product', v: 'Model Change Record' },
-        { k: 'Markets', v: 'Five regulated' },
       ]}
     >
       <style>{`
@@ -75,12 +64,6 @@ export default function CVBusiness() {
         .bz-thesis p { font-size: 17px; line-height: 1.7; color: var(--pf-ink-2); margin: 0; max-width: 72ch; }
         .bz-thesis strong { color: var(--pf-ink); font-weight: 700; }
 
-        .bz-sectors { display: grid; gap: 1px; background: var(--pf-border); border: 1px solid var(--pf-border); margin-bottom: 48px; }
-        .bz-sector { display: grid; grid-template-columns: 240px 1fr; gap: 24px; background: var(--pf-surface); padding: 16px 22px; }
-        .bz-sector-n { font-size: 15px; font-weight: 700; color: var(--pf-ink); }
-        .bz-sector-q { font-size: 16px; color: var(--pf-ink); line-height: 1.55; }
-        .bz-sector-w { font-size: 14px; color: var(--pf-ink-3); line-height: 1.55; margin-top: 3px; }
-        @media (max-width: 640px) { .bz-sector { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; } }
 
         .bz-pos { display: grid; gap: 1px; background: var(--pf-border); border: 1px solid var(--pf-border); margin-bottom: 32px; }
         .bz-pos-row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; background: var(--pf-surface); padding: 16px 22px; }
@@ -129,65 +112,37 @@ export default function CVBusiness() {
         .bz-cta:hover .bz-cta-b { background: var(--rx-teal-2, #146273); }
       `}</style>
 
-      {/* The company in one list. Problem, product, markets and position are
-          each set out in full below. */}
+      {/* The company in one list; each point is set out below. */}
       <div className="sx-points">
         <ul className="sx-points-list">
           <li>
-            <b>The problem:</b> regulated institutions&apos; records are among the most valuable training data in
-            existence, and most of it sits unused, because conventional models cannot account for what they learned
-            from it.
+            <b>The problem:</b> a neural network is a black box while it trains. Nobody can see which parts are
+            working, so compute is spent on parts that do nothing, and failed runs are rerun blind.
           </li>
           <li>
-            <b>The product:</b> ORMAS writes an account of what the model learned during training: the{' '}
-            <strong>Model Change Record</strong>, a tamper-evident log of every weight change in a run.
+            <b>The method:</b> ORMAS opens that black box. It measures every layer during training, repairs the
+            parts that fail and records every change with its cause.
           </li>
           <li>
-            <b>Regulation:</b> built for SR 26-2 model-risk validation and for the EU AI Act&apos;s high-risk
-            record-keeping obligations, which apply from December 2027.
-          </li>
-          <li><b>Deployment:</b> on-premise by design, so the data never leaves the building.</li>
-          <li>
-            <b>Markets:</b> five regulated markets: AI training, regulated finance, medical AI, data obligation, and
-            defence and safety-critical.
+            <b>The mission:</b> less compute than ever before, by training only what is working.
           </li>
           <li>
-            <b>Stage:</b> founder-led; the licensing model is defined, and conversations with model-risk and
-            compliance teams are under way.
+            <b>Also:</b> a model that can account for what it learned can be trained on regulated data.
           </li>
         </ul>
       </div>
 
-      <p className="bz-label"><span className="bz-step">Problem</span></p>
+      <p className="bz-label"><span className="bz-step">Why</span>Compute is spent on what cannot be seen</p>
       <div className="bz-thesis">
         <p>
-          Institutions do not buy audit trails for their own sake. A hospital wants to train on its own
-          patient records without regulatory exposure; a bank wants a model its validators can sign off.{' '}
-          <strong>Transparency is the mechanism; the value is access to data these institutions already own
-          but cannot yet use.</strong> Interpretability tools sell an explanation after the fact; OXIEDO is
-          building the ability to train on that data in the first place.
+          A trained network can carry parts that output nothing at all. In torchvision&apos;s VGG-19-BN, 292
+          channels output exactly zero on 10,000 test photos; removing them changed no answers and saved 18.6% of
+          the operations. <strong>You cannot remove what you cannot see. OXIEDO makes training visible, so the
+          compute goes only where the network is actually learning.</strong>
         </p>
       </div>
 
-      <p className="bz-label"><span className="bz-step">Product</span>On-premise by design: the data never leaves the building</p>
-      <OxidoVisualization />
-
-      <div className="bz-gap" />
-
-      <p className="bz-label"><span className="bz-step">Markets</span>Five regulated markets, one question regulators ask</p>
-      <div className="bz-sectors">
-        {sectors.map((s) => (
-          <div className="bz-sector" key={s.n}>
-            <div className="bz-sector-n">{s.n}</div>
-            <div>
-              <div className="bz-sector-q">{s.q}</div>
-              <div className="bz-sector-w">{s.w}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p className="bz-label"><span className="bz-step">Position</span>Current position: founder-led, licence defined</p>
+      <p className="bz-label"><span className="bz-step">Position</span>Where OXIEDO is now</p>
       <div className="bz-pos">
         {position.map((p) => (
           <div className="bz-pos-row" key={p.k}>
@@ -211,10 +166,9 @@ export default function CVBusiness() {
 
         <a className="bz-cta" href="https://oxiedo.com" target="_blank" rel="noreferrer">
           <span className="bz-cta-l">
-            <span className="bz-cta-h">Product, licensing and pricing at oxiedo.com</span>
+            <span className="bz-cta-h">The company at oxiedo.com</span>
             <span className="bz-cta-p">
-              OXIEDO&apos;s one on-premise ORMAS licence, sector coverage and full risk register are published on
-              the company site.
+              What OXIEDO is building, and how to work with it, is published on the company site.
             </span>
           </span>
           <span className="bz-cta-b">

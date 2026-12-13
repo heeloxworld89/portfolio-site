@@ -61,10 +61,10 @@ export const groups: Group[] = [
   },
   {
     id: "fire",
-    title: "Research: spacecraft fire safety",
+    title: "Side project (prior work): spacecraft fire safety",
     rows: [
       {
-        claim: "Lunar fire-safety project: a fire-safety rule problem in NASA's lunar habitat plans, paper published 22 November 2026 (sole author)",
+        claim: "Lunar fire-safety side project: a fire-safety rule problem in NASA's lunar habitat plans, paper published 22 November 2026 (sole author)",
         detail: "39-page preprint on Zenodo (CC BY 4.0) with the code and data that regenerate its numbers. It proves an exact condition for when the oxygen partial-pressure rule of NASA-STD-6016C, exception (f), never licenses a failing atmosphere across a pressure interval, and tests it on the 22-material NASA White Sands Test 1 table of Harper et al. (2016): exception (f) licenses no known failure, while reading by oxygen share alone licenses one on 38 of 44 upward pairs up to 14.7 psia.",
         source: [
           { label: "Zenodo · DOI 10.5281/zenodo.24435363", href: links.fireDoi },
@@ -130,11 +130,11 @@ export const groups: Group[] = [
   },
   {
     id: "company",
-    title: "Roles, company and systems",
+    title: "Roles, company and prior work",
     rows: [
       {
         claim: "Founder and CEO of OXIEDO",
-        detail: "OXIEDO is building ORMAS for on-premise use in regulated industries.",
+        detail: "OXIEDO is opening the black box of neural network training so AI needs less compute, using ORMAS.",
         source: [{ label: "oxiedo.com", href: links.oxiedo }],
         status: "Public record",
       },
@@ -145,13 +145,13 @@ export const groups: Group[] = [
         status: "On request",
       },
       {
-        claim: "OXIMO: 40,933-line multi-agent operating system, 2,069 passing tests",
+        claim: "Prior work: OXIMO, a 40,933-line multi-agent operating system, 2,069 passing tests",
         detail: "Source archive of the system described on the Work page.",
         source: [{ label: "OXIMO code archive", href: links.oximoCode }],
         status: "Public record",
       },
       {
-        claim: "Founder and CEO of Black Bloxie LTD (England & Wales, company no. 16711223)",
+        claim: "Prior work: founder and CEO of Black Bloxie LTD (England & Wales, company no. 16711223)",
         detail:
           "Incorporated on 11 September 2025. The company's leadership page names Raadh as founder and CEO. He was a minor at incorporation, so his father is the registered director and shareholder at Companies House.",
         source: [
@@ -161,7 +161,7 @@ export const groups: Group[] = [
         status: "Public record",
       },
       {
-        claim: "OXIMO / Black Bloxie twelve-month field study",
+        claim: "Prior work: OXIMO / Black Bloxie twelve-month field study",
         detail: "Technical report and commercial whitepaper with the full method and figures.",
         source: [
           { label: "Technical report (PDF)", href: links.techPaper },
@@ -170,7 +170,7 @@ export const groups: Group[] = [
         status: "Public record",
       },
       {
-        claim: "Five ventures between ages 12 and 17; the EWM trading algorithm sold for about $10,000 at 15",
+        claim: "Prior work: five ventures between ages 12 and 17; the EWM trading algorithm sold for about $10,000 at 15",
         detail: "A tournament gaming app (co-founded), the EWM trading algorithm, a web-development sales agency, an e-commerce store and a blockchain software project that was discontinued. The algorithm was sold to a U.S. client. Records of the ventures and of the sale.",
         status: "On request",
       },

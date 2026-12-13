@@ -75,13 +75,13 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     year: '2026',
     kind: 'proof',
     title: 'Technical Grant Advisor, Foresight Institute · DeepMath 2026 · three papers · IEEE TNNLS, NeurIPS and AAAI reviewer · two invited talks',
-    body: 'OXIEDO is building ORMAS for regulated industries, and the research behind it has passed peer review.',
+    body: 'OXIEDO is opening the black box of neural network training so AI needs less compute, and the research behind it has passed peer review.',
     points: [
       'The stability paper is accepted at DeepMath 2026 after double-blind review and shown at The Ohio State University.',
       'Raadh reviews for IEEE Transactions on Neural Networks and Learning Systems, the NeurIPS 2026 Workshop on Trustworthy AI for Good and the 2nd MATH4AI Workshop at AAAI-27.',
       'In December 2026 he joined Foresight Institute as a Technical Grant Advisor for its AI for Science & Safety grants.',
       'He gave invited talks at Cohere Labs (2 Nov 2026) and at ML Collective\'s Deep Learning: Classics and Trends (4 Dec 2026).',
-      'In November he published a follow-up on resets and a research project on a fire-safety problem in NASA\'s plans for the Moon.',
+      'In November he published a follow-up on resets and, as a side project, a paper on a fire-safety problem in NASA\'s plans for the Moon.',
     ],
   },
 ];
@@ -99,9 +99,9 @@ const systems = [
   {
     name: 'OXIEDO',
     role: 'The business',
-    line: 'Building ORMAS for institutions that cannot yet train on their own regulated data.',
+    line: 'Opening the black box of neural network training, so AI needs less compute.',
     stat: 'Live',
-    statLbl: 'oxiedo.com · five sectors',
+    statLbl: 'oxiedo.com',
     href: '/work#oxiedo',
     state: 'Live',
   },
@@ -136,7 +136,7 @@ const systems = [
 
 const router = [
   { a: 'Researchers', d: 'The ISS derivation, all 383 runs, the telemetry design and the adverse results. Scrutiny of the stability bound is especially welcome.', h: '/research', l: 'The research' },
-  { a: 'Investors', d: 'The product, the regulatory drivers and timeline, and a full risk register.', h: '/work#oxiedo', l: 'The company' },
+  { a: 'Investors', d: 'The mission, the method and where the company is now.', h: '/work#oxiedo', l: 'The company' },
   { a: 'Engineers', d: '40,933 lines and 2,069 tests: a system that turns one sentence into a working organisation.', h: '/work#oximo', l: 'The codebase' },
   { a: 'Sceptics', d: 'A twelve-month controlled study on a live company with real customers, with every figure disclosed.', h: '/work#black-bloxie', l: 'The experiment' },
 ];

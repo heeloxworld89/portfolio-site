@@ -63,7 +63,7 @@ export default function AboutPage() {
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">About</h2>
             <h1>Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO.</h1>
-            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a Technical Grant Advisor at Foresight Institute.</p>
+            <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, and is a Technical Grant Advisor at Foresight Institute.</p>
           </div>
         </section>
         {/* Summary first: the facts people and search engines ask for, as a
@@ -75,7 +75,7 @@ export default function AboutPage() {
               { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute; inventor of ORMAS, a self-repairing neural network." },
               {
                 k: "OXIEDO",
-                v: <>Founder and CEO of <a href={links.oxiedo}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries, with a tamper-evident record of every weight change in training.</>,
+                v: <>Founder and CEO of <a href={links.oxiedo}>OXIEDO</a>, which is opening the black box of neural network training so AI needs less compute.</>,
               },
               {
                 k: "Foresight Institute",

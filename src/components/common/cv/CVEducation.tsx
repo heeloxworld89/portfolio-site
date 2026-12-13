@@ -175,8 +175,7 @@ export default function CVEducation() {
             <h4 className="mit-h">Seven MIT programs. <em>Before finishing school.</em></h4>
             <p className="mit-lede">
               As a high school senior, Raadh completed seven programs from MIT Open Learning, covering foundation
-              models, AI in medicine, energy and transportation, and AI entrepreneurship: the same regulated sectors
-              OXIEDO is now building for.
+              models, AI in medicine, energy and transportation, and AI entrepreneurship.
             </p>
             <div className="mit-stats">
               <div><b>7</b><span>MIT programs completed</span></div>
