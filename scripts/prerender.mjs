@@ -292,7 +292,7 @@ const SITEMAP = [
   { loc: "/work", freq: "monthly", prio: "0.8", name: "Work: OXIEDO", note: "Working to open the black box of neural network training, so AI needs less compute; then prior work: OXIMO, Black Bloxie, ventures" },
   { loc: "/about", freq: "monthly", prio: "0.8", name: "About", note: "Recognition, background, education and contact" },
   { loc: "/deepmath", freq: "weekly", prio: "0.7", name: "DeepMath 2026 paper and poster", note: "Peer-reviewed stability paper, poster, figures and questions" },
-  { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project)", note: "A fire-safety problem in NASA's plans for the Moon, with registered predictions" },
+  { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project, prior work)", note: "A fire-safety problem in NASA's plans for the Moon, with registered predictions" },
   { loc: "/dead-channels", freq: "monthly", prio: "0.7", name: "VGG-19-BN spends 18.6% of its compute on dead channels", note: "Article, November 2026" },
   { loc: "/articles", freq: "weekly", prio: "0.6", name: "Articles", note: "Writing on neural network training" },
   { loc: "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", file: "dist/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", freq: "monthly", prio: "0.8", name: "Curriculum vitae" },

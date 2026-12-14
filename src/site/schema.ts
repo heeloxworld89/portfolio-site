@@ -448,7 +448,7 @@ const lunarProject = {
   // Summary first; the atmosphere figures, the data check and the FM2
   // predictions are in the paper (fire-preprint) this project publishes.
   description:
-    "Side project by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. It gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, for NASA's lunar habitats planned at 34% oxygen and 8.2 psia.",
+    "Side project (prior work) by Rokib Al Dhin Raadh, built on the same stability theory as ORMAS. It gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, for NASA's lunar habitats planned at 34% oxygen and 8.2 psia.",
   keywords: ["spacecraft fire safety", "lunar habitat atmosphere", "oxygen partial pressure", "NASA-STD-6016C", "FM2", "pre-registration"],
   subjectOf: ref("fire-preprint"),
   image: `${SITE}/og/lunar-fire-safety-v8.jpg`,

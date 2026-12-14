@@ -1,35 +1,35 @@
 {
   "/": {
     "lastmod": "2026-12-14",
-    "hash": "deb9d31ab31cf282"
+    "hash": "bb260100932965f7"
   },
   "/research": {
     "lastmod": "2026-12-14",
-    "hash": "af57d3f48c148421"
+    "hash": "47d4e617d0c09104"
   },
   "/work": {
     "lastmod": "2026-12-14",
-    "hash": "cc3b2b9dedaee6f8"
+    "hash": "fe8fd0e7b932abf2"
   },
   "/about": {
     "lastmod": "2026-12-14",
-    "hash": "457cc2b15a7328aa"
+    "hash": "027ee4b11cbd65d0"
   },
   "/evidence": {
     "lastmod": "2026-12-14",
-    "hash": "1274ba1eb78ba3fc"
+    "hash": "94159bb6d587950f"
   },
   "/deepmath": {
-    "lastmod": "2026-12-06",
-    "hash": "c18c0377a42d656e"
+    "lastmod": "2026-12-14",
+    "hash": "e5f0354914d7dc5d"
   },
   "/dead-channels": {
-    "lastmod": "2026-12-01",
-    "hash": "c61e4c23c8dacbbc"
+    "lastmod": "2026-12-14",
+    "hash": "39a7d0cf7b480649"
   },
   "/lunar-fire-safety": {
-    "lastmod": "2026-12-13",
-    "hash": "74dedbb418cd5d81"
+    "lastmod": "2026-12-14",
+    "hash": "3b1a98a4e3298300"
   },
   "/articles": {
     "lastmod": "2026-12-09",
@@ -37,7 +37,7 @@
   },
   "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf": {
     "lastmod": "2026-12-14",
-    "hash": "05e65cf2925aaf19"
+    "hash": "962f48e36c39c0e4"
   },
   "/assets/pdf/oxiedo_academic_research_paper.pdf": {
     "lastmod": "2026-09-26",
@@ -45,6 +45,6 @@
   },
   "/llms.txt": {
     "lastmod": "2026-12-14",
-    "hash": "e1d69b854a3dabed"
+    "hash": "77035d63ff7b25ac"
   }
 }
