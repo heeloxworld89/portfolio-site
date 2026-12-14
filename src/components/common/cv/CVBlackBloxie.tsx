@@ -11,22 +11,22 @@ import CVSection from './CVSection';
 const removal = [
   { m: 'Commercial output',        p: '−91%',  n: 'Phase 1 baseline → Phase 2 dead zone' },
   { m: 'New customer acquisition', p: '−100%', n: 'Complete cessation, every channel at once' },
-  { m: 'Conversion rate',          p: '−77%',  n: 'Cross-channel collapse rules out seasonality' },
+  { m: 'Conversion rate',          p: '−77%',  n: 'Cross-channel collapse argues against seasonality' },
   { m: 'Order volume',             p: '−72%',  n: 'Residual orders from pre-existing sessions only' },
 ];
 
 const recovery = [
   { m: 'Commercial output', p: '+1,300%', n: 'Against the Phase 2 ablated baseline' },
   { m: 'Sessions',          p: '+1,422%', n: 'Full LLM referral channel rebuild' },
-  { m: 'Order volume',      p: '+340%',   n: 'Exceeded the Phase 1 average by 3.3×' },
+  { m: 'Order volume',      p: '+340%',   n: '+340% against Phase 2' },
   { m: 'Conversion rate',   p: '+214%',   n: 'Compounded memory advantage over Phase 1' },
 ];
 
 const rungs = [
   { n: '01', phase: 'Phase 1 · Aug–Oct 2025 · Cold start', q: 'Can an autonomous system originate commercial demand at all?', a: 'The hardest available starting point: a brand-new store (incorporated as Black Bloxie LTD on 11 September 2025), zero domain authority, zero brand equity, zero advertising budget, no human in the acquisition loop. The store went live cold. Customers arrived, every one through LLM-referred channels.', v: 'Yes. Demand originated where there was none.' },
   { n: '02', phase: 'Phase 1 · Baseline established', q: 'How much can it sell, and at what unit economics?', a: 'A capability claim needs a cost structure. The pipeline produced a complete 12-asset product suite for $0.0043 against a $50–$150 human benchmark. Baseline output was locked across all channels as the control condition.', v: 'The marginal cost of output collapses to near zero.' },
-  { n: '03', phase: 'Phase 2 · Nov 2025–Feb 2026 · The lesion', q: 'Strip the system out. Was it ever the architecture, or was it the market?', a: 'The central test of the study. Every generated asset was removed and the store reverted to bare platform defaults — same products, same prices, same supplier, same category, same seasonality. One variable withdrawn.', v: 'The architecture was the causal variable, not the market.' },
-  { n: '04', phase: 'Phase 2 · Dead zone', q: 'What does complete system removal look like?', a: 'Not decay. Cessation. Acquisition went to zero and stayed there for four months. The collapse landed across every channel on the same day rather than tapering channel by channel — the specific signature that rules out seasonality and macro conditions.', v: '−100% acquisition. Simultaneous, not gradual.' },
+  { n: '03', phase: 'Phase 2 · Nov 2025–Feb 2026 · The lesion', q: 'Strip the system out. Was it ever the architecture, or was it the market?', a: 'The central test of the study. Every generated asset was removed and the store reverted to bare platform defaults — same products, same prices, same supplier, same category, same seasonality. One variable withdrawn.', v: 'In this single-company study, output fell when the system was removed and recovered when it was restored.' },
+  { n: '04', phase: 'Phase 2 · Dead zone', q: 'What does complete system removal look like?', a: 'Not decay. Cessation. Acquisition went to zero and stayed there for four months. The collapse landed across every channel on the same day rather than tapering channel by channel — the specific signature that argues against seasonality and macro conditions.', v: '−100% acquisition. Simultaneous, not gradual.' },
   { n: '05', phase: 'Phase 3 · Mar–Jul 2026 · Re-injection', q: 'Is the collapse reversible?', a: 'A one-directional result is only half a proof. If the system caused the output, restoring it should restore the output — and if it does not, the causal claim fails from the other side. Redeployed into the same entity with no other change.', v: 'Yes. The dead zone was a lesion, not a wound.' },
   { n: '06', phase: 'Phase 3 · Recovery ablation', q: 'Does it return to baseline, or past it?', a: 'It overshot: the study’s most significant result. The knowledge graph had retained everything learned in Phase 1, so the system restarted with everything it had learned in Phase 1 (August–October 2025) instead of starting cold. It came back knowing things it did not know the first time.', v: 'Recovery compounds. Institutional memory survives.' },
   { n: '07', phase: 'Phase 4 · 13 Aug 2026 · High-value test', q: 'Can it close a high-value transaction, or does trust break at the price point?', a: 'The residual objection: low-consideration purchases are easy. So the final phase listed high-value inventory and let the architecture run the entire funnel unassisted — discovery, positioning, objection handling, close.', v: 'Yes: the system carried a buyer to a $4,386 order at $0.00 acquisition cost. The customer later cancelled it.' },
@@ -272,7 +272,7 @@ export default function CVBlackBloxie() {
         <div className="bb-money-grid">
           {[
             { v: '$6,691.68', l: 'Total order value', s: '12 months, including the $4,386 order later cancelled' },
-            { v: '79+', l: 'Orders', s: 'Across 10 countries' },
+            { v: '79', l: 'Orders', s: 'Across 10 countries' },
             { v: '~$30', l: 'Typical order', s: 'The other 78 orders average $29.56' },
             { v: '$4,386', l: 'Largest single order', s: 'The Rung 7 test · 13 Aug 2026 · $0.00 CAC · later cancelled by the customer', hero: true },
           ].map((m) => (

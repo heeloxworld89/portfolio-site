@@ -43,9 +43,13 @@ export default function CVOriginStatement() {
       title="Personal statement: from a first venture at 12 to DeepMath 2026 at 18."
       lead={
         <>
-          In his own words, Rokib Al Dhin Raadh sets out how he built ORMAS and OXIEDO alone and self-funded,
-          and the three resources the next phase requires: multi-node compute, capacity to train Project Cherry,
-          and a control theorist.
+          In his own words, Rokib Al Dhin Raadh sets out how he built ORMAS and OXIEDO alone and self-funded
+          {SHOW_INVESTMENT ? (
+            <>
+              , and the three resources the next phase requires: multi-node compute, capacity to train Project Cherry,
+              and a control theorist.
+            </>
+          ) : '.'}
         </>
       }
     >
@@ -264,10 +268,11 @@ export default function CVOriginStatement() {
         <div className="os-band">
           {[
             { v: '14–16 hrs', l: 'A normal working day' },
-            { v: '28', l: 'Working days livestreamed' },
+            { v: '28', l: 'Working sessions livestreamed (two weeks)' },
             { v: 'Self-funded', l: 'Every experiment on his own hardware' },
             { v: 'Solo', l: 'Sole author of ORMAS' },
-            { v: '100%', l: 'IP ownership' },
+            // Investment content: shown only when SHOW_INVESTMENT is true (src/site/data.ts).
+            ...(SHOW_INVESTMENT ? [{ v: '100%', l: 'IP ownership' }] : []),
           ].map((s, i) => (
             <div key={i} className="os-band-cell">
               <div className="os-band-val">{s.v}</div>
@@ -284,7 +289,7 @@ export default function CVOriginStatement() {
 
         <div className="os-body">
           <p className="os-p">
-            I started my first venture at 12 and ran five by 17. Each failed at a different layer, and together
+            I started my first venture at 12 and ran five by 17. Each venture hit a different limit, and together
             they showed me the constraint was coordination, not individual capability. At 15 I sold the EWM
             trading algorithm to a U.S. client for about $10,000; that money bought the RTX 3090 that later ran
             every ORMAS experiment. OXIMO was my answer to coordination. Running it on a live UK company for twelve months
@@ -341,6 +346,8 @@ export default function CVOriginStatement() {
           </ExpandableSection>
         </div>
 
+        {/* Investment content: Part Two shows only when SHOW_INVESTMENT is true (src/site/data.ts). */}
+        {SHOW_INVESTMENT && (<>
         <hr className="os-rule" />
 
         {/* ══ ACT V ═══════════════════════════════════════════════ */}
@@ -385,11 +392,12 @@ export default function CVOriginStatement() {
               </tr>
               <tr>
                 <td>A control theorist</td>
-                <td data-label="Why it matters">The ISS characterization passed double-blind review at DeepMath 2026 by deep-learning theorists. The next step is scrutiny from control theory.</td>
+                <td data-label="Why it matters">The ISS characterization passed double-blind review at DeepMath 2026. The next step is scrutiny from control theory.</td>
               </tr>
             </tbody>
           </table>
         </div>
+        </>)}
 
         {SHOW_INVESTMENT && (
         <div className="os-close">

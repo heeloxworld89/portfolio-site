@@ -29,7 +29,7 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     year: '2020–25',
     kind: 'venture',
     title: 'Five ventures between 12 and 17',
-    body: 'Each failed at a different layer, and together they pointed to one finding: the constraint was coordination, not individual capability.',
+    body: 'Each venture hit a different limit, and together they pointed to one finding: the constraint was coordination, not individual capability.',
     points: [
       'A tournament gaming app (co-founded)',
       'The EWM trading algorithm',
@@ -66,7 +66,7 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
   },
   {
     age: '17–18',
-    year: '2025–26',
+    year: '2024–26',
     kind: 'build',
     title: 'ORMAS: 383 experiments on one GPU',
     body: 'A network that diagnoses and repairs its own damage during training, tested across four architectures and six noise regimes: 80.3% recovery after trained layers are zeroed, where standard training stays at 10.0%.',
@@ -75,7 +75,7 @@ const timeline: { age: string; year: string; kind: Kind; title: string; body: st
     age: '18',
     year: '2026',
     kind: 'proof',
-    title: 'Technical Grant Advisor, Foresight Institute · DeepMath 2026 · three papers · IEEE TNNLS, NeurIPS and AAAI reviewer · two invited talks',
+    title: 'Technical Grant Advisor, Foresight Institute · DeepMath 2026 · four papers · IEEE TNNLS, NeurIPS and AAAI reviewer · two invited talks',
     body: 'OXIEDO is working to open the black box of neural network training so AI needs less compute, and the research behind it has passed peer review.',
     points: [
       'The stability paper is accepted at DeepMath 2026 after double-blind review and shown at The Ohio State University.',
@@ -101,10 +101,10 @@ const systems = [
     name: 'OXIEDO',
     role: 'The business',
     line: 'Working to open the black box of neural network training, so AI needs less compute.',
-    stat: 'Live',
+    stat: 'Active',
     statLbl: 'oxiedo.com',
     href: '/work#oxiedo',
-    state: 'Live',
+    state: 'Active',
   },
   {
     name: 'OXIMO',

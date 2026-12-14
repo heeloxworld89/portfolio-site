@@ -151,7 +151,7 @@ export default function CVVentures() {
       <div className="vn-finding">
         <div className="vn-finding-k">What five ventures taught him</div>
         <p>
-          Each venture failed at a different point, and all for the same reason.{' '}
+          Each venture hit a different limit, and all for the same reason.{' '}
           <strong>The constraint was coordination, not individual capability.</strong>
         </p>
         <p>

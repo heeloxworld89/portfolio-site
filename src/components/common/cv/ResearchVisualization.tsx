@@ -264,11 +264,12 @@ epoch 43  loss 2.910 → 3.221
 
       {/* ══ BALDWIN EFFECT ══════════════════════════════════════════ */}
       <div className="rvz-chart">
-        <h4 className="rvz-chart-title">ORMAS corrections decline to zero by epoch 50</h4>
+        <h4 className="rvz-chart-title">Under 40% label noise, corrections peak early and stop by epoch 50</h4>
         <p className="rvz-chart-sub">
           A regulariser such as dropout acts at a constant rate. ORMAS corrections instead peak early, decay and reach{' '}
           <strong style={{ color: 'var(--pf-pos)' }}>exactly zero</strong>: the network adapts structurally rather than
-          relying on continued intervention, as the ISS analysis predicts.
+          relying on continued intervention. The ISS bound needs repairs to shrink, not to vanish; after a shock they
+          shrink about 90% but not to zero (DeepMath, Table 1).
         </p>
 
         <svg viewBox="0 0 460 190" className="rvz-svg" role="img"

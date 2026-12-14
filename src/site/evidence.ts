@@ -190,7 +190,8 @@ export const groups: Group[] = [
       { claim: "The Bridge by Entrepreneur First (San Francisco): finalist", detail: "Reached the final round after a first-round interview with Entrepreneur First in London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "The Residency (San Francisco): final round", detail: "The Residency, a three-month residency in San Francisco for deep-tech founders and researchers, took him through its final round in November 2026. Correspondence.", status: "On request" },
       { claim: "Lightcone Research Fellowship (UC Berkeley BIDS and CNRS, backed by Eric and Wendy Schmidt): shortlisted", detail: "Shortlisted from more than 350 applicants for fewer than 10 places, and invited to keep collaborating on the project. Correspondence.", status: "On request" },
-      { claim: "Onstage W26: invited to the pre-pitch event", detail: "Invitation to the pre-pitch event in Central London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
+      // Investment content: shown only when SHOW_INVESTMENT is true (data.ts).
+      ...(SHOW_INVESTMENT ? [{ claim: "Onstage W26: invited to the pre-pitch event", detail: "Invitation to the pre-pitch event in Central London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" as const }] : []),
       { claim: "FIAP (São Paulo, Brazil): member", detail: "FIAP sponsored his place in MIT Open Learning's Universal AI program.", status: "On request" },
     ],
   },
@@ -199,7 +200,7 @@ export const groups: Group[] = [
     title: "Education",
     rows: [
       {
-        claim: "Seven MIT Open Learning (MITx) programmes completed",
+        claim: "Seven MIT Open Learning (MITx) programs completed",
         detail: "Shared MITx Online records. MITx Online sometimes fails to load shared records; certificates are available on request.",
         source: [
           { label: "Universal AI Foundational Models", href: MITX + "776b490f-67be-46a2-8ddc-86d3b86bb9c0/" },

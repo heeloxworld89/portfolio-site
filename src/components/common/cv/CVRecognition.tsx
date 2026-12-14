@@ -1,5 +1,6 @@
 import Icon from '@/components/common/Icon';
 import CVSection from './CVSection';
+import { SHOW_INVESTMENT } from '@/site/data';
 export default function CVRecognition() {
   return (
     <CVSection
@@ -581,13 +582,13 @@ export default function CVRecognition() {
             <div className="rec-week-top">
               <span className="rec-week-badge">
                 <span className="rec-date-dot" aria-hidden="true" />
-                Presented
+                Shown
               </span>
               <span className="rec-week-stamp">29 Oct 2026</span>
             </div>
 
             <h3 className="rec-week-t">
-              Poster presented at DeepMath 2026.
+              Poster shown at DeepMath 2026.
             </h3>
             <div className="rec-week-cols">
             <div className="rec-week-copy">
@@ -622,7 +623,7 @@ export default function CVRecognition() {
               h: 'Online',
               who: 'Iliad Intensive \u00b7 online pilot',
               what: <><strong>Invited to the online pilot</strong> of Iliad&apos;s intensive in the mathematics of AI alignment, run with Lens Academy.</>,
-              pill: 'Upcoming',
+              pill: 'Attending',
               now: true,
             },
             {
@@ -683,7 +684,7 @@ export default function CVRecognition() {
             },
             {
               d: '2 Nov',
-              h: 'Toronto',
+              h: 'Online',
               who: 'Cohere Labs \u00b7 Invited talk',
               what: <><strong>When the Update Is Not a Gradient</strong>: input-to-state stability of self-repairing neural network training.</>,
               pill: 'Presented',
@@ -694,7 +695,7 @@ export default function CVRecognition() {
               h: 'Columbus, Ohio',
               who: 'DeepMath 2026 \u00b7 Mathematical Theory of Deep Neural Networks',
               what: <><strong>Poster session.</strong> Accepted after double-blind review on 30 September; one of 41 accepted papers. <a href="/deepmath">Poster and paper</a>.</>,
-              pill: 'Presented',
+              pill: 'Shown',
               now: false,
             },
           ].map((r) => (
@@ -725,7 +726,7 @@ export default function CVRecognition() {
             { m: 'Jul', y: '2026', who: 'Cosmos Institute', what: 'Highest-ranked application in its cycle', state: 'done' },
             { m: 'Aug', y: '2026', who: 'Entrepreneur First', what: 'First-round interview, London', state: 'done' },
             { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
-            { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
+            { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster shown at Ohio State; monitor released on PyPI', state: 'done' },
             { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
             { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; joined Foresight Institute as Technical Grant Advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
@@ -933,11 +934,19 @@ export default function CVRecognition() {
             </div>
             <div className="rec-tag">Freshmango &middot; Accelerator &middot; Offer</div>
             <h3 className="rec-name">Offered a Place in the Freshmango Accelerator</h3>
+            {/* Investment content: the programme terms show only when SHOW_INVESTMENT is true (data.ts). */}
+            {SHOW_INVESTMENT ? (
             <p className="rec-body">
               On 22 September Freshmango offered OXIEDO a place in its equity-free programme, with access to a{' '}
               <strong>5,000-founder network</strong>, <strong>$4M in AI credits</strong> and introductions across{' '}
               <strong>160 venture funds</strong>.
             </p>
+            ) : (
+            <p className="rec-body">
+              On 22 September Freshmango offered OXIEDO a place in its accelerator.
+            </p>
+            )}
+            {SHOW_INVESTMENT && (
             <div className="rec-stats">
               <div className="rec-stat">
                 <span className="rec-stat-val">0%</span>
@@ -952,6 +961,7 @@ export default function CVRecognition() {
                 <span className="rec-stat-lbl">Venture funds</span>
               </div>
             </div>
+            )}
           </div>
 
           {/* The Residency — final round */}
@@ -1028,7 +1038,7 @@ export default function CVRecognition() {
               </div>
               <span className="rec-date">Nov 2026</span>
             </div>
-            <div className="rec-tag">Cohere Labs &middot; Toronto &middot; Invited talk</div>
+            <div className="rec-tag">Cohere Labs &middot; Online &middot; Invited talk</div>
             <h3 className="rec-name">Invited Talk, Cohere Labs</h3>
             <p className="rec-body">
               Cohere Labs is the research lab of <strong>Cohere</strong> in Toronto. In September it invited Raadh into
@@ -1154,7 +1164,7 @@ export default function CVRecognition() {
             Learning: Classics and Trends.
           </p>
           <p className="rec-verdict-body">
-            <strong>Independent assessment.</strong> The Cosmos Institute ranked the work highest in its cycle and
+            <strong>Independent assessment.</strong> His application was the highest-ranked in its Cosmos Institute review cycle, and
             IARCO ranked his proposal 24th of 145.
           </p>
         </div>

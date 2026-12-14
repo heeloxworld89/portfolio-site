@@ -261,7 +261,9 @@ body:has(.rx) { background: #e7e7e2; }
 .rx-cell { border-right: 1px solid var(--rx-line); border-bottom: 1px solid var(--rx-line); padding: 26px 24px; background: rgba(251, 251, 249, .35); }
 .rx-cell .k { font-family: var(--rx-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--rx-ink-3); margin-bottom: 10px; }
 .rx .rx-cell h3 { font-size: 26px; line-height: 1.12; margin: 0 0 10px; }
-.rx .rx-cell h4 { font-family: var(--rx-sans); font-weight: 700; font-size: 15.5px; color: var(--rx-ink); margin: 0 0 8px; letter-spacing: 0; }
+.rx .rx-cell h4, .rx .rx-cell h3.rx-cell-h { font-family: var(--rx-sans); font-weight: 700; font-size: 15.5px; color: var(--rx-ink); margin: 0 0 8px; letter-spacing: 0; }
+/* Contact cell titles are h3 for the outline; keep the former h4 line height. */
+.rx .rx-cell h3.rx-cell-h { line-height: 1.25; }
 .rx-cell p { font-size: 14px; line-height: 1.65; color: var(--rx-ink-2); margin: 0 0 12px; }
 .rx .rx-cell a.more { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 @media (max-width: 900px) { .rx-grid { grid-template-columns: 1fr 1fr; } }
@@ -273,7 +275,7 @@ body:has(.rx) { background: #e7e7e2; }
 .rx-foot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
 .rx-foot .rx-mark { font-size: 40px; }
 .rx-foot-id p { margin: 14px 0 0; font-family: var(--rx-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--rx-ink-2); }
-.rx .rx-foot-col h2 { margin: 6px 0 14px; font-family: var(--rx-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rx-ink-3); }
+.rx .rx-foot-col h2, .rx .rx-foot-col .rx-foot-h { margin: 6px 0 14px; line-height: 1.23; font-family: var(--rx-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rx-ink-3); }
 .rx-foot-col ul { list-style: none; margin: 0; padding: 0; }
 .rx-foot-col li { margin: 0; }
 .rx .rx-foot-col a { display: inline-flex; align-items: center; min-height: 32px; font-size: 15px; color: var(--rx-ink); text-decoration: none; overflow-wrap: anywhere; }
@@ -610,6 +612,8 @@ body:has(.rx) { background: #e7e7e2; }
 /* Section rhythm on the deep pages: each legacy section reads as a chapter. */
 .rx-page-head { padding: 56px 0 48px; }
 .rx .rx-page-head .rx-label { font-family: var(--rx-mono); font-weight: 500; font-size: 12.5px; letter-spacing: .12em; color: var(--rx-ink-2); margin: 0 0 22px; }
+/* The page label is a <p> (not a heading) so the h1 comes first; undo .rx-page-head p. */
+.rx .rx-page-head p.rx-label { max-width: none; }
 .rx .rx-page-head .rx-label::before { content: ""; width: 28px; height: 1px; background: var(--rx-teal); }
 .rx-page-head p { font-size: 18px; line-height: 1.7; max-width: 70ch; }
 .rx .rx-deep .sx-eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--rx-ink-2); }

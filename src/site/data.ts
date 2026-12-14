@@ -105,7 +105,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "22 Nov 2026", kind: "Preprint",
-    title: "Solving a fire-safety problem in NASA's plans for the Moon",
+    title: "An exact rule for a fire-safety question in NASA's plans for the Moon",
     body: "NASA's lunar habitats are planned to run at 34% oxygen, and NASA's own engineering review says it has limited fire data above 30%. Raadh's side project, built on the same theory as ORMAS, gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, checks it against NASA's White Sands data for 22 materials (NASA's rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 moves), and registers predictions for FM2, which its team calls the first combustion experiments on another world, before it flies.",
     href: "/lunar-fire-safety",
   },
@@ -133,7 +133,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "29 Oct 2026", kind: "Conference",
-    title: "Poster presented at DeepMath 2026, The Ohio State University",
+    title: "Poster shown at DeepMath 2026, The Ohio State University",
     body: "The paper was shown at the DeepMath 2026 poster session in Columbus, one of 41 papers accepted to the Conference on the Mathematical Theory of Deep Neural Networks. The same poster session included papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano; invited speakers included Alfred Hero (Michigan), Yuting Wei (Wharton) and Randall Balestriero (Brown). Prof. Zhihui Zhu of The Ohio State University printed and displayed the poster.",
     href: links.poster,
   },
@@ -196,6 +196,8 @@ export type Talk = {
   slides?: string;
   /** Recording of the talk, shown as a third link when present. */
   recording?: string;
+  /** Article on this site that covers the talk's subject, shown as a link when present. */
+  article?: string;
 };
 export const talks: Talk[] = [
   {
@@ -210,7 +212,7 @@ export const talks: Talk[] = [
     id: "cohere-labs-2026", start: "2026-11-02", end: "2026-11-02", day: "2", month: "Nov 2026",
     kind: "Invited talk", host: "Cohere Labs", logo: "/assets/images/logos/cohere.svg",
     title: "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training",
-    where: "Cohere Labs, Toronto, Canada",
+    where: "Cohere Labs (online)",
     note: "Every convergence proof for gradient descent assumes each update is a gradient. Self-repairing training breaks that assumption and still converges. The talk covered why, and where the proof stops.",
     href: "https://luma.com/p28sna3q", hrefLabel: "Event page",
     slides: links.cohereSlides,
@@ -224,6 +226,7 @@ export const talks: Talk[] = [
     note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. The talk went from a self-repairing network, to a theorem, to dead channels in published models.",
     href: links.dlct, hrefLabel: "Event page",
     slides: links.dlctSlides,
+    article: "/dead-channels",
   },
 ];
 
@@ -274,7 +277,7 @@ export const publications = [
   {
     authors: "R. A. D. Raadh",
     title: "OXIMO/AX09: Autonomous LLM-Dependent Commerce. A Twelve-Month Controlled Ablation Study",
-    venue: "Technical report, 2026. Twelve-month controlled field study on a live UK company (Black Bloxie LTD): removing OXIMO cut output by 91%.",
+    venue: "Prior work: technical report, 2026. Twelve-month controlled field study on a live UK company (Black Bloxie LTD): removing OXIMO cut output by 91%.",
     year: "2026", thumb: "oximo" as const,
     links: [{ label: "PDF", href: links.techPaper }, { label: "Whitepaper", href: links.whitepaper }],
   },
@@ -356,9 +359,9 @@ export const pages = {
   "/lunar-fire-safety": {
     title: "Fire Safety in NASA's Moon Habitats — Rokib Al Dhin Raadh",
     description:
-      "A side project: NASA's lunar habitats will run at 34% oxygen, above most of its fire data. The exact rule for when a fire test still holds there.",
+      "A side project: NASA's lunar habitats are planned to run at 34% oxygen, above most of its fire data. The exact rule for when a fire test holds there.",
     image: "/og/lunar-fire-safety-v8.jpg",
-    imageAlt: "Solving a fire-safety problem in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
+    imageAlt: "An exact rule for a fire-safety question in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
   },
 } as const;
 
@@ -369,4 +372,37 @@ export type PagePath = keyof typeof pages;
 export type Article = { path: PagePath; date: string; dateLabel: string; minutes: number };
 export const articles: Article[] = [
   { path: "/dead-channels", date: "2026-11-05", dateLabel: "November 2026", minutes: 6 },
+];
+
+/** Frequently asked questions, rendered as visible text on /about. Plain-text
+ *  answers; every fact is stated elsewhere on the site. */
+export const faq: { q: string; a: string }[] = [
+  {
+    q: "Who is Rokib Al Dhin Raadh?",
+    a: "Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh. He is the founder and CEO of OXIEDO, the inventor of ORMAS, and a Technical Grant Advisor at Foresight Institute.",
+  },
+  {
+    q: "What is OXIEDO?",
+    a: "OXIEDO is working to open the black box of neural network training, so AI needs less compute. ORMAS is the first step. OXIEDO was first conceived in 2023 and founded in August 2026.",
+  },
+  {
+    q: "What is ORMAS?",
+    a: "ORMAS is the self-repairing neural network Rokib Al Dhin Raadh invented. It shows which parts of a network are learning, failing or dead while it trains, repairs them as it goes and records every change with its cause.",
+  },
+  {
+    q: "What has he published?",
+    a: "Four sole-authored papers: the ORMAS preprint (1 August), the DeepMath 2026 paper, a resets preprint (20 November, under review) and, as a side project, a lunar fire-safety preprint (22 November); and a technical report on OXIMO (prior work).",
+  },
+  {
+    q: "Is the ORMAS paper peer-reviewed?",
+    a: "The ORMAS preprint (August 2026) is not peer-reviewed. The DeepMath 2026 paper, on the stability of ORMAS training, was accepted after double-blind review.",
+  },
+  {
+    q: "Is he a university student?",
+    a: "No. He is hybrid homeschooled, a high school senior and a prospective undergraduate.",
+  },
+  {
+    q: "Where is the code?",
+    a: `ormas-monitor, an open training monitor for PyTorch, is on PyPI: ${links.monitor}. The ORMAS reference implementation, with code that reproduces all 383 experiments, is at ${links.code}.`,
+  },
 ];

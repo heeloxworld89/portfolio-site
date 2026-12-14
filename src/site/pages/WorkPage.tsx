@@ -47,9 +47,9 @@ export default function WorkPage() {
         <section className="rx-page-head">
           <div className="rx-field is-hero" aria-hidden="true" />
           <div className="rx-wrap" style={{ position: "relative" }}>
-            <h2 className="rx-label">Work</h2>
+            <p className="rx-label">Work</p>
             <h1>OXIEDO: working to open the black box of neural network training, so AI needs less compute.</h1>
-            <p>OXIEDO is the company Rokib Al Dhin Raadh founded to build ORMAS, the self-repairing neural network he invented. ORMAS makes training transparent, so compute goes only where the network is learning.</p>
+            <p>OXIEDO is the company Rokib Al Dhin Raadh founded to build ORMAS, the self-repairing neural network he invented. ORMAS is the first step toward transparent training, so compute can go where the network is learning.</p>
           </div>
         </section>
 

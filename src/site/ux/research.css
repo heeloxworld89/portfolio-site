@@ -116,10 +116,11 @@
   font-family: var(--rx-sans); font-weight: 700; font-size: 18px; line-height: 1.35;
   color: var(--rx-ink); letter-spacing: -0.005em; margin: 48px 0 10px; max-width: 46em;
 }
-.rx .ux-research h3.uxr-kicker {
+.rx .ux-research h3.uxr-kicker, .rx .ux-research p.uxr-kicker {
   font-family: var(--rx-mono); font-weight: 400; font-size: 12px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--rx-teal); margin: 0 0 16px;
 }
+.rx .ux-research p.uxr-kicker { line-height: 1.14; }
 .ux-research .uxr-p {
   font-size: 17px; line-height: 1.72; color: var(--rx-ink-2);
   max-width: var(--uxr-measure); margin: 0 0 18px;
