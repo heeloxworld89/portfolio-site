@@ -107,7 +107,7 @@ export default function AboutPage() {
               },
               {
                 k: "Education",
-                v: "Homeschooled high school senior and prospective undergraduate; seven MIT Open Learning (MITx) programs; DeepLearning.AI Deep Learning Specialization.",
+                v: "Hybrid homeschooled high school senior and prospective undergraduate; seven MIT Open Learning (MITx) programs; DeepLearning.AI Deep Learning Specialization.",
               },
               {
                 k: "Contact",
