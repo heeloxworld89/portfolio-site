@@ -1,5 +1,4 @@
-import "../public/assets/scss/main.scss";
-import "odometer/themes/odometer-theme-default.css";
+import "./styles/theme/scss/main.scss";
 import "react-toastify/dist/ReactToastify.css";
 // In the entry bundle (not a lazy chunk) so the prerendered HTML is styled on first paint.
 import "./site/site.css";

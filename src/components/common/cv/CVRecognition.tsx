@@ -610,7 +610,7 @@ export default function CVRecognition() {
               <span className="rec-week-mark is-type">DeepMath 2026</span>
               <span className="rec-week-mark is-type">The Ohio State University</span>
               <span className="rec-week-mark is-wide is-bright">
-                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" />
+                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" width="118" height="20" loading="lazy" decoding="async" />
               </span>
               <span className="rec-week-mark is-type">NeurIPS 2026</span>
             </div>
@@ -777,7 +777,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/neurips.svg" alt="NeurIPS" />
+                <img src="/assets/images/logos/neurips.svg" alt="NeurIPS" width="60" height="27" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">2026</span>
             </div>
@@ -869,7 +869,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/cosmos-institute.svg" alt="Cosmos Institute" />
+                <img src="/assets/images/logos/cosmos-institute.svg" alt="Cosmos Institute" width="174" height="43" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Jul 2026</span>
             </div>
@@ -928,7 +928,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/freshmango.png" alt="Freshmango" />
+                <img src="/assets/images/logos/freshmango.png" alt="Freshmango" width="1198" height="189" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Sep 2026</span>
             </div>
@@ -1000,7 +1000,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-ink">
-                <img src="/assets/images/logos/iarco.png" alt="IARCO — International Academic Research Competition" />
+                <img src="/assets/images/logos/iarco-424.webp" alt="IARCO — International Academic Research Competition" width="424" height="123" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Sep 2026</span>
             </div>
@@ -1034,7 +1034,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" />
+                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" width="118" height="20" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Nov 2026</span>
             </div>
@@ -1068,7 +1068,7 @@ export default function CVRecognition() {
         <div className="rec-card rec-secondary">
           <div className="rec-logo-row">
             <div className="rec-logo-chip on-dark">
-              <img src="/assets/images/logos/entrepreneur-first.svg" alt="Entrepreneur First" />
+              <img src="/assets/images/logos/entrepreneur-first.svg" alt="Entrepreneur First" width="300" height="21" loading="lazy" decoding="async" />
             </div>
             <span className="rec-date">Aug 2026</span>
           </div>
@@ -1119,7 +1119,7 @@ export default function CVRecognition() {
         <div className="rec-status">
           <div className="rec-status-head">
             <span className="rec-status-logo">
-              <img src="/assets/images/logos/the-bridge.png" alt="The Bridge" />
+              <img src="/assets/images/logos/the-bridge.png" alt="The Bridge" width="358" height="79" loading="lazy" decoding="async" />
             </span>
             <span className="rec-status-meta">
               <span className="rec-status-k">Entrepreneur First</span>

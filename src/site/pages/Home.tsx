@@ -25,7 +25,7 @@ const marks: Mark[] = [
   { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical Grant Advisor", note: "Raadh joined Foresight Institute in December 2026 to review proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Joined Dec 2026"] } },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
-  { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
+  { name: "IARCO 2026", logo: L + "iarco-dark-424.webp", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
 ];
 
@@ -75,21 +75,24 @@ export default function Home() {
           </div>
 
           <figure className="rx-h3-visual">
-            <svg viewBox="0 0 700 760" role="img" aria-label="Portrait of Rokib Al Dhin Raadh">
-              <defs>
-                <clipPath id="rx-disc-clip">
-                  <circle cx="350" cy="390" r="320" />
-                </clipPath>
-              </defs>
-              <circle className="rx-h3-ring" cx="350" cy="390" r="346" />
-              <g clipPath="url(#rx-disc-clip)">
-                <image
-                  href="/assets/images/portrait.webp"
-                  x="20" y="60" width="660" height="660"
-                  preserveAspectRatio="xMidYMid slice"
+            {/* The photo is a real <img> (found by the preload scanner, fetched
+                at high priority as the LCP image), clipped to the disc in CSS.
+                The SVG only draws the ring; both share the 700x760 frame. */}
+            <div className="rx-h3-art">
+              <svg viewBox="0 0 700 760" aria-hidden="true" focusable="false">
+                <circle className="rx-h3-ring" cx="350" cy="390" r="346" />
+              </svg>
+              <div className="rx-h3-disc">
+                <img
+                  src="/assets/images/portrait.webp"
+                  width={700}
+                  height={700}
+                  alt="Rokib Al Dhin Raadh"
+                  fetchPriority="high"
+                  decoding="async"
                 />
-              </g>
-            </svg>
+              </div>
+            </div>
             <figcaption>
               <span>Rokib Al Dhin Raadh</span>
               <span>Dhaka · 2026</span>

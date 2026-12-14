@@ -1,12 +1,13 @@
 import { useEffect } from "react";
-import gsap from "gsap";
 import { useLocation } from "react-router-dom";
-import { SplitText } from "gsap/SplitText";
+import type { SplitText } from "gsap/SplitText";
 // import WOW from "@/utlis/wow";
 export default function GlobaleffectProvider() {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    // Bootstrap's JS only acts on data-bs-* attributes; skip the download
+    // when the page has none.
+    if (typeof window !== "undefined" && document.querySelector("[data-bs-toggle],[data-bs-dismiss],[data-bs-ride],[data-bs-spy]")) {
       // Import the script only on the client side
       import("bootstrap/dist/js/bootstrap.esm").then(() => {
         // Module is imported, you can access any exported functionality if
@@ -297,7 +298,13 @@ export default function GlobaleffectProvider() {
     const elements = document.querySelectorAll<HTMLElement>(".tmp-title-split");
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
+    // GSAP is loaded only when a page has split-title elements, so it stays
+    // out of the entry bundle every page downloads.
+    let observer: IntersectionObserver | undefined;
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/SplitText")]).then(([{ default: gsap }, { SplitText }]) => {
+    if (cancelled) return;
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
@@ -334,16 +341,19 @@ export default function GlobaleffectProvider() {
             stagger: 0.02,
           });
 
-          observer.unobserve(el); // avoid re-trigger
+          io.unobserve(el); // avoid re-trigger
         });
       },
       { threshold: 0.1 }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    observer = io;
+    elements.forEach((el) => io.observe(el));
+    });
 
     return () => {
-      observer.disconnect();
+      cancelled = true;
+      observer?.disconnect();
       elements.forEach((el) => {
         const e = el as HTMLElement & {
           split?: SplitText;
@@ -359,6 +369,8 @@ export default function GlobaleffectProvider() {
   useEffect(() => {
     // wow.js touches window when imported, so load it only in the browser
     // (the page is also rendered to static HTML at build time).
+    // (Skipped when the page has no .wow elements, the only ones it animates.)
+    if (!document.querySelector(".wow")) return;
     import("wow.js").then(({ default: WOW }) => {
       new WOW({ mobile: false, live: false }).init();
     });

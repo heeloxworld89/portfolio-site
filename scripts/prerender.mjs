@@ -36,6 +36,53 @@ const unlisted = Object.keys(pages).filter((p) => !routes.some((r) => r.path ===
 if (unlisted.length) throw new Error(`prerender: add ${unlisted.join(", ")} to routes in scripts/prerender.mjs`);
 
 const shell = fs.readFileSync(indexPath, "utf8");
+
+// ── Per-page CSS and JS ────────────────────────────────────────────────────
+// Each page is a lazy chunk (src/App.tsx), so without this its stylesheet
+// would only load after the entry script ran and imported the chunk: the
+// prerendered HTML would paint unstyled and then shift. Link the page's CSS
+// (and that of the chunks it imports) and modulepreload its JS in its HTML.
+// The order matches Vite's runtime preload (imports first, depth first), and
+// the hrefs match what Vite would insert, so it sees them and adds nothing.
+const manifestPath = path.join(dist, ".vite/manifest.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const entryKey = Object.keys(manifest).find((k) => manifest[k].isEntry);
+const pageModules = {
+  "/": "Home", "/research": "ResearchPage", "/work": "WorkPage", "/about": "AboutPage",
+  "/evidence": "EvidencePage", "/deepmath": "DeepMathPage", "/dead-channels": "DeadChannelsPage",
+  "/lunar-fire-safety": "LunarFirePage", "/articles": "ArticlesPage", 404: "NotFoundPage",
+};
+const pageAssets = (route) => {
+  const key = `src/site/pages/${pageModules[route]}.tsx`;
+  if (!manifest[key]) throw new Error(`prerender: no chunk for ${route} (${key}) in the Vite manifest`);
+  const inEntry = new Set();
+  const markEntry = (k) => { if (inEntry.has(k)) return; inEntry.add(k); (manifest[k].imports ?? []).forEach(markEntry); };
+  markEntry(entryKey);
+  const js = [], css = [], seen = new Set();
+  const visit = (k) => {
+    if (seen.has(k) || inEntry.has(k)) return;
+    seen.add(k);
+    js.push(manifest[k].file);
+    (manifest[k].imports ?? []).forEach(visit);
+    for (const f of manifest[k].css ?? []) if (!css.includes(f)) css.push(f);
+  };
+  visit(key);
+  // The home page's LCP image: React also emits this preload, but in <body>.
+  const lcp = route === "/" ? ['    <link rel="preload" as="image" href="/assets/images/portrait.webp" fetchpriority="high">'] : [];
+  return [
+    ...lcp,
+    ...css.map((f) => `    <link rel="stylesheet" crossorigin href="/${f}">`),
+    ...js.map((f) => `    <link rel="modulepreload" crossorigin href="/${f}">`),
+  ].join("\n");
+};
+const withPageAssets = (html, route) => {
+  const tags = pageAssets(route);
+  // After the entry stylesheet, so the cascade order is the same as when
+  // Vite appends these links at run time.
+  const entryCss = /<link rel="stylesheet"[^>]*href="\/assets\/index-[^"]+\.css">/;
+  if (!entryCss.test(html)) throw new Error("prerender: entry stylesheet link not found in dist/index.html");
+  return html.replace(entryCss, (m) => `${m}\n${tags}`);
+};
 const marker = '<div id="root"></div>';
 if (!shell.includes(marker)) throw new Error("dist/index.html has no empty #root to fill");
 const ldRe = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
@@ -111,7 +158,7 @@ for (const r of routes) {
     console.warn(`prerender: warning: ${r.path} description is ${meta.description.length} characters (aim for 120-155)`);
   }
   const url = SITE + (r.path === "/" ? "/" : r.path);
-  let html = shell.replace(marker, `<div id="root">${appHtml}</div>`);
+  let html = withPageAssets(shell.replace(marker, `<div id="root">${appHtml}</div>`), r.path);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setMeta(html, "name", "description", meta.description);
   html = setMeta(html, "property", "og:type", r.ogType ?? "website");
@@ -161,7 +208,7 @@ for (const r of routes) {
   const appHtml = await render("/this-page-does-not-exist");
   if (!appHtml.includes('id="not-found"')) throw new Error("Prerender of the 404 page is incomplete");
   const title = "Page not found — Rokib Al Dhin Raadh";
-  let html = shell.replace(marker, `<div id="root">${appHtml}</div>`);
+  let html = withPageAssets(shell.replace(marker, `<div id="root">${appHtml}</div>`), 404);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   html = setMeta(html, "name", "description", "There is no page at this address on raadh.me.");
   html = html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2");
@@ -446,3 +493,6 @@ document.querySelectorAll("#sm-url, #sm-all").forEach(function (el) { el.addEven
 `;
 fs.writeFileSync(path.join(dist, "sitemap.html"), sitemapPage);
 console.log("prerender: /sitemap -> sitemap.html");
+
+// The manifest was only needed here; do not deploy it.
+fs.rmSync(path.join(dist, ".vite"), { recursive: true, force: true });

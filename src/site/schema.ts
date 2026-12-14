@@ -37,7 +37,7 @@ const person = {
   url: `${SITE}/`,
   image: {
     "@type": "ImageObject",
-    url: `${SITE}/assets/images/banner/header-left-user.jpg`,
+    url: `${SITE}/assets/images/portrait.webp`,
     caption: "Rokib Al Dhin Raadh",
   },
   description: DEFINITION,
