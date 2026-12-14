@@ -302,7 +302,7 @@ export default function CVResearch() {
             <VideoFacade
               src="https://www.loom.com/embed/59caaa73445443cb8d345b4d594a8347"
               title="Explaining ORMAS: Transparent Neural Networks That Self-Heal"
-              label="Video · 12 min"
+              label="Video · 7 min 40 sec"
             />
           </div>
         </div>
