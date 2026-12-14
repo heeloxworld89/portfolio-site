@@ -7,15 +7,18 @@
 .rx .ux-home section[id] { scroll-margin-top: 24px; }
 
 /* ── hero: keep both CTAs above the fold at 1440×900 ─────────────────── */
-.rx .ux-home .rx-hero2 h1 { font-size: clamp(48px, 5.7vw, 88px) !important; margin-bottom: 26px; }
+/* The mission sentence is long, so the headline runs smaller than the old
+   one-line claim; the name and the "at eighteen" line scale with it. */
+.rx .ux-home .rx-hero2 h1 { font-size: clamp(38px, 4.1vw, 62px) !important; line-height: 1.04 !important; margin-bottom: 26px; }
 .rx .ux-home .rx-h2-eb { margin-bottom: 26px; }
 .rx .ux-home .rx-h2-sub { font-size: 19px; line-height: 1.6; max-width: 58ch; }
 .rx .ux-home .rx-hero2 .rx-btns { margin-top: 32px; }
 
 /* The h1 names him first, then the headline; the paragraph under it is the
    one-sentence answer to "who is Rokib Al Dhin Raadh?". */
-.rx .ux-home .ux-h1-name { display: block; font-size: .44em; line-height: 1.1; letter-spacing: -0.012em; color: var(--rx-ink); margin-bottom: .34em; }
+.rx .ux-home .ux-h1-name { display: block; font-size: .6em; line-height: 1.1; letter-spacing: -0.012em; color: var(--rx-ink); margin-bottom: .34em; }
 .rx .ux-home .rx-h2-sub.ux-answer { font-size: 20px; line-height: 1.55; color: var(--rx-ink); max-width: 36em; }
+.rx .ux-home .rx-h2-age { font-size: .66em; margin-top: 12px; }
 .rx .ux-home .ux-answer strong { font-weight: 700; color: var(--rx-teal); }
 
 /* At a glance (KeyFacts) straight after the hero, then the jump row */
@@ -224,7 +227,7 @@
   .rx .ux-home #contact .rx-grid { gap: 12px; }
 }
 @media (max-width: 560px) {
-  .rx .ux-home .rx-hero2 h1 { font-size: 44px !important; }
+  .rx .ux-home .rx-hero2 h1 { font-size: 34px !important; }
   .rx .ux-home .rx-h2-sub, .rx .ux-home .rx-h2-sub.ux-answer { font-size: 17.5px; }
   .rx .ux-home .rx-h2-eb i { width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink-3); }
   .rx .ux-home .rx-h2-eb { gap: 6px 12px; }
