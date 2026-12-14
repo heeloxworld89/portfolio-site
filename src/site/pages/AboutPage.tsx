@@ -83,6 +83,7 @@ export default function AboutPage() {
         <div className="rx-wrap ab-glance">
           <KeyFacts
             items={[
+              { k: "Name", v: "Rokib Al Dhin Raadh. Also written Rokib Raadh or Raadh; R. A. D. Raadh in citations; handle Raad." },
               { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
               { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute; inventor of ORMAS, a self-repairing neural network." },
               {

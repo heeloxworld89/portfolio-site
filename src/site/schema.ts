@@ -33,7 +33,7 @@ const person = {
   name: "Rokib Al Dhin Raadh",
   givenName: "Rokib Al Dhin",
   familyName: "Raadh",
-  alternateName: ["Raadh", "Rokib Raadh", "R. A. D. Raadh"],
+  alternateName: ["Rokib Raadh", "Raadh", "R. A. D. Raadh", "Rokib Al-Dhin Raadh", "Rokib Aldhin Raadh", "Raad"],
   url: `${SITE}/`,
   image: {
     "@type": "ImageObject",
@@ -186,7 +186,7 @@ const person = {
   identifier: [
     { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0003-1178-5296", url: links.orcid },
   ],
-  sameAs: [links.orcid, links.github, links.x, links.substack, links.youtube],
+  sameAs: [links.orcid, links.openreviewProfile, links.github, links.x, links.substack, links.youtube],
 };
 
 const oxiedo = {
@@ -200,7 +200,7 @@ const oxiedo = {
   employee: ref("person"),
   // First conceived in 2023; founded in August 2026.
   foundingDate: "2026-08",
-  // logo: add an ImageObject (url, width, height) here once OXIEDO publishes one.
+  logo: { "@type": "ImageObject", url: `${SITE}/assets/images/logos/oxiedo-logo.png`, width: 304, height: 304 },
   description:
     "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is working to open the black box of neural network training so AI needs less compute. ORMAS, his self-repairing neural network, is the first step: it shows ML teams which parts of a network are learning, failing or dead while it trains.",
   disambiguatingDescription:
@@ -441,7 +441,7 @@ const lunarProject = {
   "@type": "ResearchProject",
   "@id": id("lunar-project"),
   name: "Lunar fire safety",
-  alternateName: "Solving a fire-safety problem in NASA's plans for the Moon",
+  alternateName: "An exact rule for a fire-safety question in NASA's plans for the Moon",
   url: `${SITE}/lunar-fire-safety`,
   founder: ref("person"),
   member: ref("person"),

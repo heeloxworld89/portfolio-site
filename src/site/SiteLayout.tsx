@@ -26,6 +26,7 @@ const nav: NavItem[] = [
 
 const elsewhere: { href: string; label: string }[] = [
   { href: links.orcid, label: "ORCID" },
+  { href: links.openreviewProfile, label: "OpenReview" },
   { href: links.github, label: "GitHub" },
   { href: links.x, label: "X" },
   { href: links.substack, label: "Substack" },

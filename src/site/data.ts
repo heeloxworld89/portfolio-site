@@ -31,6 +31,7 @@ export const links = {
   techPaper: "/assets/pdf/oxiedo_academic_research_paper.pdf",
   whitepaper: "/assets/pdf/oxiedo_investor_whitepaper.pdf",
   orcid: "https://orcid.org/0009-0003-1178-5296",
+  openreviewProfile: "https://openreview.net/profile?id=~Rokib_Al_Dhin_Raadh1",
   github: "https://github.com/raad-x",
   x: "https://x.com/Raad_X_",
   substack: "https://rokibraadh.substack.com/",
@@ -380,6 +381,10 @@ export const faq: { q: string; a: string }[] = [
   {
     q: "Who is Rokib Al Dhin Raadh?",
     a: "Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh. He is the founder and CEO of OXIEDO, the inventor of ORMAS, and a Technical Grant Advisor at Foresight Institute.",
+  },
+  {
+    q: "Is Rokib Raadh the same person as Rokib Al Dhin Raadh?",
+    a: "Yes. Rokib Al Dhin Raadh is his full name. He is also written Rokib Raadh or Raadh, and R. A. D. Raadh in citations. His X and GitHub handles use the spelling Raad (@Raad_X_, raad-x).",
   },
   {
     q: "What is OXIEDO?",
