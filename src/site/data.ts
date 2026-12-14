@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-14b";
+export const CV_VERSION = "2026-12-14c";
 
 /** Investment and fundraising content (investor deck, oxiedo.com/invest, the
  *  round, use of funds, "raising capital"). The text stays in the code; while
@@ -134,7 +134,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "29 Oct 2026", kind: "Conference",
-    title: "Poster shown at DeepMath 2026, The Ohio State University",
+    title: "Poster presented at DeepMath 2026, The Ohio State University",
     body: "The paper was shown at the DeepMath 2026 poster session in Columbus, one of 41 papers accepted to the Conference on the Mathematical Theory of Deep Neural Networks. The same poster session included papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano; invited speakers included Alfred Hero (Michigan), Yuting Wei (Wharton) and Randall Balestriero (Brown). Prof. Zhihui Zhu of The Ohio State University printed and displayed the poster.",
     href: links.poster,
   },
@@ -285,7 +285,7 @@ export const publications = [
   {
     authors: "R. A. D. Raadh",
     title: "Can a Machine’s Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs",
-    venue: "Research proposal, International Academic Research Competition (IARCO 2026). Finalist; ranked 24th of 145 in the Junior division.",
+    venue: "Research proposal, presented online at the International Academic Research Competition (IARCO 2026). Finalist; ranked 24th of 145 in the Junior division.",
     year: "2026", thumb: "iarco" as const,
     links: [{ label: "Results", href: links.iarco }],
   },

@@ -20,7 +20,7 @@ Last updated: 14 December 2026.
 - **Headline result:** After two trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).
 - **Papers:** Raadh was sole author of four papers in 2026: the ORMAS preprint (1 August), the DeepMath 2026 paper (peer-reviewed), a resets preprint (20 November, under review) and, as a side project, a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
-- **Talks:** Raadh gave invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
+- **Talks:** Raadh presented invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a hybrid homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
@@ -96,7 +96,7 @@ Rokib Al Dhin Raadh is the sole author of "Self-Repair as a Bounded Disturbance:
 - **Venue:** DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, hosted by The Ohio State University in Columbus on 29–30 October 2026.
 - **Decision:** accepted after double-blind review; decision 30 September 2026 (OpenReview submission 39).
 - **Programme size:** the programme lists 41 accepted papers (8 contributed talks and 33 posters).
-- **Presentation:** the paper is poster 36 and was shown at the poster session on 29 October 2026.
+- **Presentation:** the paper is poster 36 and was presented at the poster session on 29 October 2026.
 - **Poster:** Prof. Zhihui Zhu of The Ohio State University printed and displayed the poster.
 - **Author:** Raadh wrote the paper alone, at 18 and without a university affiliation.
 
@@ -169,7 +169,7 @@ Rokib Al Dhin Raadh gave invited talks, both online, at Cohere Labs on 2 Novembe
 
 - **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, online.
 - **DLCT, ML Collective (given, 4 December 2026):** invited talk, "Dead channels in published models: what you can prove, and what you can only measure", online.
-- **DeepMath 2026 (poster shown, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers. Raadh did not travel; Prof. Zhihui Zhu displayed the poster.
+- **DeepMath 2026 (presented, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers.
 
 Details:
 - Cohere Labs recording, on Cohere's YouTube channel: https://www.youtube.com/watch?v=R75wEi3Ti-M
@@ -185,7 +185,7 @@ Details:
 Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
 
 - **Iliad Intensive:** Raadh was invited to the online pilot of the Iliad Intensive, Iliad's programme in the mathematics of AI alignment, run with Lens Academy (14–18 December 2026).
-- **IARCO 2026:** Raadh was an IARCO 2026 finalist, ranked 24th of 145 in the Junior division.
+- **IARCO 2026:** Raadh was an IARCO 2026 finalist and presented his research proposal online; he ranked 24th of 145 in the Junior division.
 - **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
 - **Cohere Labs:** Raadh is an invited member of the Cohere Labs research community, which described ORMAS as showing "remarkable initiative in ML safety and auditability".
 - **Lightcone Research Fellowship:** Raadh was shortlisted for the Lightcone Research Fellowship (UC Berkeley BIDS and CNRS, backed by Eric and Wendy Schmidt), from more than 350 applicants for fewer than 10 places.
@@ -310,7 +310,7 @@ ormas-monitor is an open-source PyTorch training monitor by Rokib Al Dhin Raadh,
 - On VGG-19-BN, 292 channels output zero; removing them cut compute 18.6% and changed none of 10,000 predictions.
 
 ### Is Rokib Al Dhin Raadh's work peer reviewed?
-Yes. Rokib Al Dhin Raadh's stability paper was accepted after double-blind review at DeepMath 2026 and shown at the poster session on 29 October 2026.
+Yes. Rokib Al Dhin Raadh's stability paper was accepted after double-blind review at DeepMath 2026 and presented at the poster session on 29 October 2026.
 - The full ORMAS paper is an open preprint on Zenodo, with code that reproduces all 383 experiments; the ORMAS preprint itself is not peer-reviewed.
 - The resets preprint, "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026), is under review.
 

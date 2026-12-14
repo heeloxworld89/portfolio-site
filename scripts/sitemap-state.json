@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-14",
-    "hash": "7dedba3674450a6f"
+    "hash": "4d5d6d589299cad0"
   },
   "/research": {
     "lastmod": "2026-12-14",
@@ -13,11 +13,11 @@
   },
   "/about": {
     "lastmod": "2026-12-14",
-    "hash": "e7386823671aeee5"
+    "hash": "619c3c7906eda728"
   },
   "/evidence": {
     "lastmod": "2026-12-14",
-    "hash": "94159bb6d587950f"
+    "hash": "eb87fafdec93557f"
   },
   "/deepmath": {
     "lastmod": "2026-12-14",
@@ -37,7 +37,7 @@
   },
   "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf": {
     "lastmod": "2026-12-14",
-    "hash": "962f48e36c39c0e4"
+    "hash": "1541c0a55d754ee3"
   },
   "/assets/pdf/oxiedo_academic_research_paper.pdf": {
     "lastmod": "2026-09-26",
@@ -45,6 +45,6 @@
   },
   "/llms.txt": {
     "lastmod": "2026-12-14",
-    "hash": "b23e55fb146b91fd"
+    "hash": "d73b626db9782b5e"
   }
 }

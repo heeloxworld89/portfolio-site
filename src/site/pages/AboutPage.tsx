@@ -116,7 +116,7 @@ export default function AboutPage() {
               },
               {
                 k: "Recognition",
-                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist, 24th of 145 (Junior division); final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
+                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist (presented online), 24th of 145 (Junior division); final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Education",

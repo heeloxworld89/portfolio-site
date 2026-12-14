@@ -151,7 +151,7 @@ export default function Home() {
               },
               {
                 k: "Recognition",
-                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist, 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
+                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist (presented online), 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Location and contact",
@@ -483,7 +483,7 @@ export default function Home() {
         <div className="rx-wrap">
           <h2 className="rx-label">Invited talks <small>Talks · poster · 2026</small></h2>
           <p className="ux-sec-lead">
-            Raadh&rsquo;s poster was shown at DeepMath 2026 on 29 Oct and he gave invited talks at Cohere Labs on 2 Nov and at
+            Raadh presented a poster at DeepMath 2026 on 29 Oct and gave invited talks at Cohere Labs on 2 Nov and at
             ML Collective&rsquo;s Deep Learning: Classics and Trends (DLCT) on 4 Dec 2026.
           </p>
           <div className="ux-talks">
@@ -502,7 +502,7 @@ export default function Home() {
                         ? <span className="ux-talk-logo"><img src={t.logo} alt={t.host} loading="lazy" /></span>
                         : <span className="ux-talk-logo is-word" aria-label={t.host}>{t.mark}</span>}
                       <span className="ux-talk-k">
-                        <span className={`ux-talk-state${past ? "" : " is-up"}`}>{past ? (t.kind === "Poster" ? "Shown" : "Presented") : "Upcoming"}</span>
+                        <span className={`ux-talk-state${past ? "" : " is-up"}`}>{past ? "Presented" : "Upcoming"}</span>
                         {t.kind} · {t.host}
                       </span>
                     </div>

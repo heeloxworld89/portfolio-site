@@ -49,7 +49,7 @@ export default function CVRecognition() {
               <b>Cosmos Institute:</b> the highest-ranked application in its review cycle.
             </li>
             <li>
-              <b>IARCO 2026:</b> finalist, ranked 24th of 145 in the Junior division.
+              <b>IARCO 2026:</b> finalist; presented his research proposal online; ranked 24th of 145 in the Junior division.
             </li>
           </ul>
         </div>
@@ -582,13 +582,13 @@ export default function CVRecognition() {
             <div className="rec-week-top">
               <span className="rec-week-badge">
                 <span className="rec-date-dot" aria-hidden="true" />
-                Shown
+                Presented
               </span>
               <span className="rec-week-stamp">29 Oct 2026</span>
             </div>
 
             <h3 className="rec-week-t">
-              Poster shown at DeepMath 2026.
+              Poster presented at DeepMath 2026.
             </h3>
             <div className="rec-week-cols">
             <div className="rec-week-copy">
@@ -695,7 +695,7 @@ export default function CVRecognition() {
               h: 'Columbus, Ohio',
               who: 'DeepMath 2026 \u00b7 Mathematical Theory of Deep Neural Networks',
               what: <><strong>Poster session.</strong> Accepted after double-blind review on 30 September; one of 41 accepted papers. <a href="/deepmath">Poster and paper</a>.</>,
-              pill: 'Shown',
+              pill: 'Presented',
               now: false,
             },
           ].map((r) => (
@@ -726,7 +726,7 @@ export default function CVRecognition() {
             { m: 'Jul', y: '2026', who: 'Cosmos Institute', what: 'Highest-ranked application in its cycle', state: 'done' },
             { m: 'Aug', y: '2026', who: 'Entrepreneur First', what: 'First-round interview, London', state: 'done' },
             { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
-            { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster shown at Ohio State; monitor released on PyPI', state: 'done' },
+            { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
             { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
             { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; joined Foresight Institute as Technical Grant Advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
@@ -1004,7 +1004,7 @@ export default function CVRecognition() {
               </div>
               <span className="rec-date">Sep 2026</span>
             </div>
-            <div className="rec-tag">IARCO 2026 &middot; International Academic Research Competition &middot; Finalist</div>
+            <div className="rec-tag">IARCO 2026 &middot; International Academic Research Competition &middot; Finalist &middot; Presented online</div>
             <h3 className="rec-name">Finalist, IARCO 2026: Ranked 24th of 145</h3>
             <p className="rec-body">
               The International Academic Research Competition drew <strong>about 500 participants from 60

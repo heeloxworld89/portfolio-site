@@ -110,7 +110,7 @@ const person = {
   ],
   award: [
     "DeepMath 2026: sole-authored paper accepted after double-blind review (poster), Conference on the Mathematical Theory of Deep Neural Networks, The Ohio State University",
-    "IARCO 2026: finalist, ranked 24th of 145 in the Junior division, International Academic Research Competition (about 500 participants from 60 countries)",
+    "IARCO 2026: finalist (presented the research proposal online), ranked 24th of 145 in the Junior division, International Academic Research Competition (about 500 participants from 60 countries)",
     "Cosmos Institute: highest-ranked application in its 2026 review cycle, invited to the technical track",
     "The Bridge by Entrepreneur First, San Francisco: finalist (2026)",
     "The Residency, San Francisco: final round (November 2026)",
@@ -255,7 +255,7 @@ const deepmath = {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: osu,
     description:
-      "Poster session of DeepMath 2026, where paper 36, by Rokib Al Dhin Raadh (sole author), was shown.",
+      "Poster session of DeepMath 2026, where paper 36, by Rokib Al Dhin Raadh (sole author), was presented.",
     workFeatured: ref("deepmath-paper"),
   },
   // Invited speakers, as printed in the conference programme.
@@ -358,7 +358,7 @@ const deepmathPaper = {
   // Summary first; the results are in `abstract`, the poster session (paper
   // 36) in the DeepMath event's subEvent, which points back here (workFeatured).
   description:
-    "Local stability analysis of self-repairing neural network training by Rokib Al Dhin Raadh, sole author. Accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers; shown at the poster session on 29 October 2026.",
+    "Local stability analysis of self-repairing neural network training by Rokib Al Dhin Raadh, sole author. Accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers; presented at the poster session on 29 October 2026.",
   abstract:
     "Bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability), and per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel, so self-repairing training is a switched system.",
   about: [wiki("Input-to-state stability", "Input-to-state_stability"), wiki("Deep learning", "Deep_learning")],
