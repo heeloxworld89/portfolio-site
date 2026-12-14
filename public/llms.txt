@@ -22,7 +22,7 @@ Last updated: 13 December 2026.
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
 - **Talks:** Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
-- **Education:** Raadh is a homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
+- **Education:** Raadh is a hybrid homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
 ## Roles and research interests
 
@@ -244,11 +244,11 @@ Details:
 - Registered output: f1_band.out, SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2.
 - Summary and prediction ledger: https://www.raadh.me/lunar-fire-safety
 
-## Education: homeschooled, seven MITx programs
+## Education: hybrid homeschooled, seven MITx programs
 
-Rokib Al Dhin Raadh is a homeschooled high school senior and prospective undergraduate who has completed seven MIT Open Learning (MITx Online) programs and the DeepLearning.AI Deep Learning Specialization.
+Rokib Al Dhin Raadh is a hybrid homeschooled high school senior and prospective undergraduate who has completed seven MIT Open Learning (MITx Online) programs and the DeepLearning.AI Deep Learning Specialization.
 
-- **School:** high school senior (homeschooled, with senior-year high school coursework).
+- **School:** high school senior (hybrid homeschooled, with senior-year high school coursework).
 - **University:** prospective undergraduate; no institutional affiliation.
 - **MIT Open Learning:** seven MITx Online programs completed, in foundation models, AI in medicine, energy, transportation and entrepreneurship.
 - **DeepLearning.AI:** Deep Learning Specialization, verified by Coursera.
@@ -369,7 +369,7 @@ OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). 
 - Website: https://oxiedo.com
 
 ### What is Rokib Al Dhin Raadh's education?
-Rokib Al Dhin Raadh is a high school senior (homeschooled, with senior-year high school coursework) and a prospective undergraduate.
+Rokib Al Dhin Raadh is a high school senior (hybrid homeschooled, with senior-year high school coursework) and a prospective undergraduate.
 - Raadh has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
 
 ### How do I contact Rokib Al Dhin Raadh?

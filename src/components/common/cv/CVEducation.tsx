@@ -144,7 +144,7 @@ export default function CVEducation() {
         
         <div className="content">
           <p className="edu-intro">
-            Homeschooled, with senior-year high school coursework, and a prospective undergraduate. Independent study in machine learning, control theory and the mathematics of learning dynamics. Each subject was learned because the work demanded it, including four well beyond software:
+            Hybrid homeschooled, with senior-year high school coursework, and a prospective undergraduate. Independent study in machine learning, control theory and the mathematics of learning dynamics. Each subject was learned because the work demanded it, including four well beyond software:
           </p>
           
           <div className="edu-grid">
