@@ -1,4 +1,5 @@
 import ExpandableSection from '../ExpandableSection';
+import { SHOW_INVESTMENT } from '@/site/data';
 import CVSection from './CVSection';
 
 const skillGroups = [
@@ -359,7 +360,7 @@ export default function CVOriginStatement() {
           </p>
           <p className="os-p">
             What the company does next is set out at{' '}
-            <a href="https://oxiedo.com/invest" target="_blank" rel="noreferrer">
+            <a href={SHOW_INVESTMENT ? "https://oxiedo.com/invest" : "https://oxiedo.com"} target="_blank" rel="noreferrer">
               oxiedo.com
             </a>. The table below lists the three external resources that plan depends on.
           </p>
@@ -390,6 +391,7 @@ export default function CVOriginStatement() {
           </table>
         </div>
 
+        {SHOW_INVESTMENT && (
         <div className="os-close">
           <p>
             Transformer-scale validation, Project Cherry and control-theory review of the ISS result all
@@ -397,6 +399,7 @@ export default function CVOriginStatement() {
             capital: to build a team, so the work no longer depends on one person to check it.
           </p>
         </div>
+        )}
 
         <div className="os-sign">Rokib Al Dhin Raadh — 2026</div>
       </div>

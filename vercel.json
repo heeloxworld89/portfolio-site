@@ -118,6 +118,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/assets/pdf/oxiedo_pitch_deck.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/pdf/oxiedo_investor_whitepaper.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [

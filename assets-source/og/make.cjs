@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const VERSION = "v8";
+const VERSION = "v9";
 const dir = __dirname;
 const b64 = (f) => fs.readFileSync(path.join(dir, f)).toString("base64");
 const portrait = "data:image/webp;base64," + fs.readFileSync("public/assets/images/portrait.webp").toString("base64");
@@ -24,7 +24,7 @@ const cards = {
   home: {
     k: "Founder & CEO, OXIEDO · Dhaka",
     name: true,
-    t: "Founder of OXIEDO: opening the black box of neural network training, so AI needs less compute.",
+    t: "Founder of OXIEDO: working to open the black box of neural network training, so AI needs less compute.",
     chips: [["Foresight Institute", "Technical Grant Advisor"], ["DeepMath 2026", "Accepted"], ["IEEE TNNLS", "Reviewer at 18"]],
     right: "portrait",
   },
@@ -37,7 +37,7 @@ const cards = {
   },
   work: {
     k: "Company · OXIEDO",
-    h: "Opening the black box of <em>neural network training.</em>",
+    h: "Working to open the black box of <em>neural network training.</em>",
     t: "So AI needs less compute. ORMAS shows ML teams which parts of a network are learning, failing or dead while it trains.",
     chips: [["Less compute", "the mission"], ["ORMAS", "transparent training"], ["ormas-monitor", "1,700+ downloads"]],
     right: "company",

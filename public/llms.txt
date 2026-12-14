@@ -1,6 +1,6 @@
 # Rokib Al Dhin Raadh
 
-> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network. Raadh is a Technical Grant Advisor at Foresight Institute, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
+> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network. Raadh is a Technical Grant Advisor at Foresight Institute, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
 
 Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@oxiedo.com · CV: https://www.raadh.me/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf
 
@@ -11,7 +11,7 @@ Last updated: 13 December 2026.
 ## At a glance
 
 - **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
-- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. Its method is ORMAS.
+- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. Its method is ORMAS.
 - **Foresight Institute:** Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026, reviewing proposals for its AI for Science & Safety grants. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.
 - **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
 - **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
@@ -32,7 +32,7 @@ Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO (earlier,
 - **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good; reviewer for the 2nd MATH4AI Workshop at AAAI-27.
 - **Research interests:** stability of neural network training under non-gradient updates; self-repairing and auditable training; input-to-state stability and switched systems.
 
-## OXIEDO: opening the black box of neural network training, so AI needs less compute
+## OXIEDO: working to open the black box of neural network training, so AI needs less compute
 
 OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). Its mission is less compute, and its method is to open the black box of neural network training.
 
@@ -286,7 +286,7 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 ## Frequently asked
 
 ### Who is Rokib Al Dhin Raadh?
-Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network.
+Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network.
 - Raadh is the sole author of a peer-reviewed paper on the stability of ORMAS (DeepMath 2026).
 - At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
@@ -362,7 +362,7 @@ The lunar fire-safety project is a side project (prior work) by Rokib Al Dhin Ra
 No. Rokib Al Dhin Raadh's lunar fire-safety project is independent research on public NASA documents and data, with no NASA affiliation, endorsement or collaboration.
 
 ### What is OXIEDO?
-OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). It is opening the black box of neural network training so AI needs less compute.
+OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). It is working to open the black box of neural network training so AI needs less compute.
 - Mission: less compute.
 - Method: ORMAS, his self-repairing neural network, shows ML teams which parts of a network are learning, failing or dead while it trains, and repairs them.
 - The same transparency also opens regulated data to training.

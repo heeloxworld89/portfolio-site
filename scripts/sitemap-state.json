@@ -1,23 +1,23 @@
 {
   "/": {
-    "lastmod": "2026-12-13",
-    "hash": "98573b14431f1d04"
+    "lastmod": "2026-12-14",
+    "hash": "352cbecf0b9133bc"
   },
   "/research": {
-    "lastmod": "2026-12-13",
-    "hash": "db20c9bf64bd1eb1"
+    "lastmod": "2026-12-14",
+    "hash": "af57d3f48c148421"
   },
   "/evidence": {
-    "lastmod": "2026-12-13",
-    "hash": "cb6797517a4ba2ac"
+    "lastmod": "2026-12-14",
+    "hash": "6e139329bfafc5ac"
   },
   "/work": {
-    "lastmod": "2026-12-13",
-    "hash": "b5ee6ede1e744480"
+    "lastmod": "2026-12-14",
+    "hash": "cc3b2b9dedaee6f8"
   },
   "/about": {
-    "lastmod": "2026-12-13",
-    "hash": "f7468a75d91225b2"
+    "lastmod": "2026-12-14",
+    "hash": "d45f37ee6e18b76b"
   },
   "/deepmath": {
     "lastmod": "2026-12-06",
@@ -43,20 +43,12 @@
     "lastmod": "2026-09-26",
     "hash": "cbf3f594ba5fa77d"
   },
-  "/assets/pdf/oxiedo_investor_whitepaper.pdf": {
-    "lastmod": "2026-09-26",
-    "hash": "eab2c087ea8470db"
-  },
-  "/assets/pdf/oxiedo_pitch_deck.pdf": {
-    "lastmod": "2026-12-01",
-    "hash": "271e794af3dc30d0"
-  },
   "/llms.txt": {
-    "lastmod": "2026-12-13",
-    "hash": "052fc7426644f647"
+    "lastmod": "2026-12-14",
+    "hash": "4a75452d646b5231"
   },
   "/llms-full.txt": {
-    "lastmod": "2026-12-13",
-    "hash": "2d8738a526d06ef0"
+    "lastmod": "2026-12-14",
+    "hash": "06563d8cf4b723f4"
   }
 }

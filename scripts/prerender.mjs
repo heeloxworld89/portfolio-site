@@ -29,7 +29,7 @@ const routes = [
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
 ];
-const { pages, schemaFor } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
+const { pages, schemaFor, SHOW_INVESTMENT } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
 
 const shell = fs.readFileSync(indexPath, "utf8");
 const marker = '<div id="root"></div>';
@@ -177,9 +177,9 @@ const pageBody = (html) => html
   .replace(/<script[\s\S]*?<\/script>/g, "");
 const SITEMAP = [
   { loc: "/", freq: "weekly", prio: "1.0", name: "Home", note: "Profile, publications, news and talks" },
-  { loc: "/research", freq: "monthly", prio: "0.9", name: "Research: ORMAS", note: "Opening the black box of neural network training: method, 383 experiments, stability analysis" },
+  { loc: "/research", freq: "monthly", prio: "0.9", name: "Research: ORMAS", note: "Working to open the black box of neural network training: method, 383 experiments, stability analysis" },
   { loc: "/evidence", freq: "monthly", prio: "0.9", name: "Evidence", note: "Every claim on the site, with its source" },
-  { loc: "/work", freq: "monthly", prio: "0.8", name: "Work: OXIEDO", note: "Opening the black box of neural network training, so AI needs less compute; then prior work: OXIMO, Black Bloxie, ventures" },
+  { loc: "/work", freq: "monthly", prio: "0.8", name: "Work: OXIEDO", note: "Working to open the black box of neural network training, so AI needs less compute; then prior work: OXIMO, Black Bloxie, ventures" },
   { loc: "/about", freq: "monthly", prio: "0.8", name: "About", note: "Recognition, background, education and contact" },
   { loc: "/deepmath", freq: "weekly", prio: "0.7", name: "DeepMath 2026 paper and poster", note: "Peer-reviewed stability paper, poster, figures and questions" },
   { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project)", note: "Prior work: a fire-safety problem in NASA's plans for the Moon, with registered predictions" },
@@ -187,11 +187,11 @@ const SITEMAP = [
   { loc: "/articles", freq: "weekly", prio: "0.6", name: "Articles", note: "Writing on neural network training" },
   { loc: "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", file: "dist/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", freq: "monthly", prio: "0.8", name: "Curriculum vitae" },
   { loc: "/assets/pdf/oxiedo_academic_research_paper.pdf", file: "dist/assets/pdf/oxiedo_academic_research_paper.pdf", freq: "yearly", prio: "0.6", name: "OXIMO technical report" },
-  { loc: "/assets/pdf/oxiedo_investor_whitepaper.pdf", file: "dist/assets/pdf/oxiedo_investor_whitepaper.pdf", freq: "yearly", prio: "0.6", name: "OXIEDO whitepaper" },
-  { loc: "/assets/pdf/oxiedo_pitch_deck.pdf", file: "dist/assets/pdf/oxiedo_pitch_deck.pdf", freq: "monthly", prio: "0.6", name: "OXIEDO pitch deck" },
+  { loc: "/assets/pdf/oxiedo_investor_whitepaper.pdf", file: "dist/assets/pdf/oxiedo_investor_whitepaper.pdf", freq: "yearly", prio: "0.6", name: "OXIEDO whitepaper", investment: true },
+  { loc: "/assets/pdf/oxiedo_pitch_deck.pdf", file: "dist/assets/pdf/oxiedo_pitch_deck.pdf", freq: "monthly", prio: "0.6", name: "OXIEDO pitch deck", investment: true },
   { loc: "/llms.txt", file: "dist/llms.txt", freq: "weekly", prio: "0.5", name: "llms.txt: profile for AI assistants" },
   { loc: "/llms-full.txt", file: "dist/llms-full.txt", freq: "weekly", prio: "0.5", name: "llms-full.txt: full site text" },
-];
+].filter((e) => SHOW_INVESTMENT || !e.investment); // investment PDFs stay on disk, unlisted while hidden
 const missing = routes.filter((r) => !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
 if (missing.length) throw new Error(`sitemap: add ${missing.join(", ")} to SITEMAP in scripts/prerender.mjs`);
 const xmlEsc = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");

@@ -4,7 +4,7 @@ import VideoFacade from "@/components/common/VideoFacade";
 import DeepMathRoom from "../DeepMathRoom";
 import PubThumb from "../PubThumb";
 import KeyFacts from "../KeyFacts";
-import { links, news, publications, talks, youtubeId } from "../data";
+import { SHOW_INVESTMENT, links, news, publications, talks, youtubeId } from "../data";
 import "../ux/home.css";
 
 type Mark = { name: string; logo?: string; word?: string; sup?: string; tag: string; note: string; feature?: { to: string; label: string; facts: string[] } };
@@ -58,12 +58,12 @@ export default function Home() {
             </p>
             <h1>
               <span className="ux-h1-name">Rokib Al Dhin Raadh</span>{" "}
-              is opening the black box of neural network training, so AI needs less compute.{" "}
+              is working to open the black box of neural network training, so AI needs less compute.{" "}
               <span className="rx-h2-age">Researcher, founder, reviewer and grant advisor, <em>at eighteen.</em></span>
             </h1>
             <p className="rx-h2-sub ux-answer">
               <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder
-              and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute.
+              and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute.
               He invented ORMAS, the self-repairing neural network behind it, and is a Technical Grant Advisor at{" "}
               <strong>Foresight Institute</strong>.
             </p>
@@ -112,7 +112,7 @@ export default function Home() {
             items={[
               {
                 k: "OXIEDO",
-                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is opening the black box of neural network training so AI needs less compute. Its method is ORMAS, which shows ML teams which parts of a network are learning, failing or dead while it trains.</>,
+                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is working to open the black box of neural network training so AI needs less compute. Its method is ORMAS, which shows ML teams which parts of a network are learning, failing or dead while it trains.</>,
               },
               {
                 k: "Foresight Institute",
@@ -231,7 +231,7 @@ export default function Home() {
                   <p className="a">{p.authors}</p>
                   <p className="v">{p.venue}</p>
                   <div className="l">
-                    {p.links.map((l) => (
+                    {p.links.filter((l) => SHOW_INVESTMENT || l.href !== links.whitepaper).map((l) => (
                       <a key={l.label} href={l.href} {...ext(l.href)}>{l.label}</a>
                     ))}
                   </div>
@@ -253,7 +253,7 @@ export default function Home() {
             <div className="ux-bio-sum">
               <p className="ux-bio-lead">
                 <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher and the founder and CEO of{" "}
-                <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a>, which is opening the black box of
+                <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a>, which is working to open the black box of
                 neural network training so AI needs less compute. He invented <Link to="/research">ORMAS</Link>, a
                 self-repairing neural network that identifies, repairs and records its own failures while it trains.
               </p>
@@ -282,7 +282,7 @@ export default function Home() {
             <div className="ux-bio-story">
               <p>
                 A neural network is a black box while it trains, so compute is spent on parts nobody can see.{" "}
-                <b>OXIEDO</b> is opening that black box so AI needs less compute. Its engine, ORMAS, finds its own broken
+                <b>OXIEDO</b> is working to open that black box so AI needs less compute. Its engine, ORMAS, finds its own broken
                 parts, repairs them mid-training and records every change with its cause. Raadh built it at 18, on one
                 graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
                 Transactions on Neural Networks and Learning Systems recruited him as a reviewer. In December 2026 he
@@ -524,7 +524,7 @@ export default function Home() {
         <div className="rx-wrap">
           <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute</small></h2>
           <p className="ux-sec-lead">
-            Raadh is the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI
+            Raadh is the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI
             needs less compute, and a Technical Grant Advisor at Foresight Institute.
           </p>
 
@@ -533,13 +533,13 @@ export default function Home() {
               <div className="k">AI company · Founder &amp; CEO</div>
               <h3>OXIEDO</h3>
               <p>
-                OXIEDO is opening the black box of neural network training, so AI needs less compute. ORMAS, the
+                OXIEDO is working to open the black box of neural network training, so AI needs less compute. ORMAS, the
                 self-repairing neural network Raadh invented, shows ML teams which parts of a network are learning,
                 failing or dead while it trains, and repairs them as it goes.
               </p>
               <div className="rx-btns">
                 <a className="rx-btn is-light" href={links.oxiedo} target="_blank" rel="noreferrer">oxiedo.com <Arrow /></a>
-                <a className="rx-btn is-outline-light" href={links.deck} target="_blank" rel="noreferrer">Investor deck <Arrow /></a>
+                {SHOW_INVESTMENT && <a className="rx-btn is-outline-light" href={links.deck} target="_blank" rel="noreferrer">Investor deck <Arrow /></a>}
               </div>
             </div>
             <div className="rx-work-hero-stats">
@@ -614,7 +614,7 @@ export default function Home() {
       {/* ── contact ──────────────────────────────────────────────────── */}
       <section className="rx-sec" id="contact">
         <div className="rx-wrap">
-          <h2 className="rx-label">Contact <small>Research · press · investors</small></h2>
+          <h2 className="rx-label">Contact <small>{SHOW_INVESTMENT ? "Research · press · investors" : "Research · press"}</small></h2>
           <div className="rx-grid">
             <div className="rx-cell">
               <h4>Email</h4>
@@ -624,7 +624,7 @@ export default function Home() {
             <div className="rx-cell">
               <h4>Call</h4>
               <p><a href={links.calendly} target="_blank" rel="noreferrer">Book a 30-minute call</a></p>
-              <p><a href={links.invest} target="_blank" rel="noreferrer">oxiedo.com/invest</a> · <a href={links.deck} target="_blank" rel="noreferrer">Investor deck (PDF)</a></p>
+              {SHOW_INVESTMENT && <p><a href={links.invest} target="_blank" rel="noreferrer">oxiedo.com/invest</a> · <a href={links.deck} target="_blank" rel="noreferrer">Investor deck (PDF)</a></p>}
             </div>
             <div className="rx-cell">
               <h4>Profiles</h4>

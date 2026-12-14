@@ -10,7 +10,7 @@ const nav: NavItem[] = [
   {
     to: "/research", label: "Research",
     children: [
-      { to: "/research", label: "ORMAS", note: "Opening the black box of neural network training" },
+      { to: "/research", label: "ORMAS", note: "Working to open the black box of neural network training" },
       { to: "/deepmath", label: "DeepMath 2026", note: "Peer-reviewed stability paper and poster" },
     ],
   },

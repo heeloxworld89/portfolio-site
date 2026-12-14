@@ -1,3 +1,4 @@
+import { SHOW_INVESTMENT } from '@/site/data';
 import Icon from '@/components/common/Icon';
 import CVSection from './CVSection';
 export default function CVClosingAsk() {
@@ -11,7 +12,7 @@ export default function CVClosingAsk() {
         <>
           Rokib Al Dhin Raadh, founder and CEO of OXIEDO, takes direct enquiries at{' '}
           <a href="mailto:raadh@oxiedo.com">raadh@oxiedo.com</a>. Researchers reviewing the ORMAS stability result,
-          investors and partners, and engineers reproducing the 383 experiments each
+          {SHOW_INVESTMENT ? 'investors and partners, ' : ''}and engineers reproducing the 383 experiments each
           have a starting point below.
         </>
       }
@@ -116,7 +117,7 @@ export default function CVClosingAsk() {
 
       <div>
 
-        <div className="ask-grid">
+        <div className="ask-grid" style={SHOW_INVESTMENT ? undefined : { gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
           <div className="ask-card">
             <div className="ask-for">Researchers</div>
             <div className="ask-audience">Stress-test the DeepMath 2026 stability result</div>
@@ -129,6 +130,7 @@ export default function CVClosingAsk() {
             </a>
           </div>
 
+          {SHOW_INVESTMENT && (
           <div className="ask-card">
             <div className="ask-for">Investors and partners</div>
             <div className="ask-audience">Fund the next phase: Transformer-scale validation</div>
@@ -141,6 +143,7 @@ export default function CVClosingAsk() {
             </a>
           </div>
 
+          )}
           <div className="ask-card">
             <div className="ask-for">Engineers</div>
             <div className="ask-audience">Reproduce the core claims in under an hour</div>

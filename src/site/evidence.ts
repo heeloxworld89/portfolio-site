@@ -1,4 +1,4 @@
-import { links } from "./data";
+import { SHOW_INVESTMENT, links } from "./data";
 
 /* Every claim on raadh.me, with where it can be checked. "Public" rows link to
    a record anyone can open; "On request" rows are backed by correspondence the
@@ -134,7 +134,7 @@ export const groups: Group[] = [
     rows: [
       {
         claim: "Founder and CEO of OXIEDO",
-        detail: "OXIEDO is opening the black box of neural network training so AI needs less compute, using ORMAS.",
+        detail: "OXIEDO is working to open the black box of neural network training so AI needs less compute, using ORMAS.",
         source: [{ label: "oxiedo.com", href: links.oxiedo }],
         status: "Public record",
       },
@@ -162,10 +162,10 @@ export const groups: Group[] = [
       },
       {
         claim: "Prior work: OXIMO / Black Bloxie twelve-month field study",
-        detail: "Technical report and commercial whitepaper with the full method and figures.",
+        detail: SHOW_INVESTMENT ? "Technical report and commercial whitepaper with the full method and figures." : "Technical report with the full method and figures.",
         source: [
           { label: "Technical report (PDF)", href: links.techPaper },
-          { label: "Whitepaper (PDF)", href: links.whitepaper },
+          ...(SHOW_INVESTMENT ? [{ label: "Whitepaper (PDF)", href: links.whitepaper }] : []),
         ],
         status: "Public record",
       },
