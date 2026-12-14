@@ -3,7 +3,7 @@
 // recognition, each pointing at an independent source (DOI, ORCID, conference
 // site, code archive, course record) so search engines and AI systems can
 // corroborate every claim instead of taking the site's word for it.
-import { SHOW_INVESTMENT, articles, links, pages } from "./data";
+import { SHOW_INVESTMENT, articles, faq, links, pages } from "./data";
 
 const SITE = "https://www.raadh.me";
 // Most entities live under the home page's IRI (https://www.raadh.me/#key);
@@ -660,6 +660,16 @@ export function schemaFor(path: string, lastmod: Record<string, string> = {}): s
     return entities[k];
   })];
   if (keys.has("cohere-labs-talk-2026") && VIDEO_ROUTES.has(key)) graph.push(cohereVideo);
+  // The visible "Frequently asked" section on /about, as Question/Answer pairs.
+  if (key === "/about") graph.push({
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url: `${url}#faq`,
+    name: "Frequently asked questions about Rokib Al Dhin Raadh",
+    isPartOf: { "@id": `${url}#webpage` },
+    inLanguage: "en",
+    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  });
   // Website first, as before.
   graph.unshift(graph.splice(graph.indexOf(website), 1)[0]);
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
