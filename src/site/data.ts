@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-09b";
+export const CV_VERSION = "2026-12-14";
 
 /** Investment and fundraising content (investor deck, oxiedo.com/invest, the
  *  round, use of funds, "raising capital"). The text stays in the code; while
