@@ -40,7 +40,7 @@ const TOC: TocItem[] = [
       { id: "cherry-differs", label: "How it differs" },
     ],
   },
-  { id: "beyond-ml", label: "Beyond ML: fire safety" },
+  { id: "beyond-ml", label: "Side project: fire safety" },
 ];
 
 export default function ResearchPage() {
@@ -54,14 +54,15 @@ export default function ResearchPage() {
           <h1>ORMAS: the self-repairing neural network.</h1>
           <p className="uxr-head-lead">
             ORMAS, invented by Rokib Al Dhin Raadh, is a self-repairing neural network: it monitors each layer during
-            training, repairs failing parts and logs every correction with its cause.
+            training, repairs failing parts and logs every correction with its cause. It is the method behind OXIEDO:
+            opening the black box of neural network training, so AI needs less compute.
           </p>
           <p>
             ORMAS recovers to 80.3% accuracy after trained convolutional layers are zeroed mid-training, while standard
             training stays at chance (10.0%). Raadh developed it independently, on one RTX 3090. His stability analysis of
             self-repairing training was accepted after double-blind review at{" "}
             <Link to="/deepmath">DeepMath 2026</Link> (poster). This page covers the method, all 383 reproducible
-            experiments, the input-to-state stability analysis and ablations, then Project Cherry, the next architecture.
+            experiments, the input-to-state stability analysis and ablations, then Project Cherry, the next architecture, and a side project on fire safety.
           </p>
         </div>
       </section>
@@ -115,7 +116,7 @@ export default function ResearchPage() {
             <CVResearch />
             <CVCherry />
             <section className="uxr-sec" id="beyond-ml" aria-labelledby="beyond-ml-h">
-              <h2 className="uxr-h" id="beyond-ml-h">Beyond machine learning: a fire-safety problem in NASA&apos;s plans for the Moon</h2>
+              <h2 className="uxr-h" id="beyond-ml-h">Prior work, a side project: a fire-safety problem in NASA&apos;s plans for the Moon</h2>
               <p className="uxr-p">
                 The question behind ORMAS is when an update that is not a gradient keeps training safe. The same question
                 sits under NASA&apos;s lunar habitats, planned at 34% oxygen, above most of NASA&apos;s fire data: when does a
@@ -124,7 +125,7 @@ export default function ResearchPage() {
                 for FM2, the first fire experiment planned on the Moon, before it flies.
               </p>
               <p className="uxr-p">
-                <Link to="/lunar-fire-safety">The paper and its registered predictions →</Link>
+                <Link to="/lunar-fire-safety">The side project, its paper and registered predictions →</Link>
               </p>
             </section>
           </div>

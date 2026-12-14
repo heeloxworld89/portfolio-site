@@ -99,7 +99,7 @@ export const news: NewsItem[] = [
   {
     date: "22 Nov 2026", kind: "Preprint",
     title: "Solving a fire-safety problem in NASA's plans for the Moon",
-    body: "NASA's lunar habitats are planned to run at 34% oxygen, and NASA's own engineering review says it has limited fire data above 30%. Raadh's new research project, built on the same theory as ORMAS, gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, checks it against NASA's White Sands data for 22 materials (NASA's rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 moves), and registers predictions for FM2, which its team calls the first combustion experiments on another world, before it flies.",
+    body: "NASA's lunar habitats are planned to run at 34% oxygen, and NASA's own engineering review says it has limited fire data above 30%. Raadh's side project, built on the same theory as ORMAS, gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, checks it against NASA's White Sands data for 22 materials (NASA's rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 moves), and registers predictions for FM2, which its team calls the first combustion experiments on another world, before it flies.",
     href: "/lunar-fire-safety",
   },
   {
@@ -256,7 +256,7 @@ export const publications = [
   {
     authors: "R. A. D. Raadh",
     title: "Carrying flammability limits across cabin pressure: the oxygen partial-pressure rule, and how to read the FM2 lunar burn-down tests",
-    venue: "Paper from the lunar fire-safety project, Zenodo, 22 Nov 2026. Gives the exact rule for carrying fire-test results into NASA's 34%-oxygen lunar habitat atmosphere, and registers predictions for FM2, the first fire experiment planned on the Moon, before it flies. 39 pages with code and data. DOI 10.5281/zenodo.24435363.",
+    venue: "Prior work (side project): paper from the lunar fire-safety project, Zenodo, 22 Nov 2026. Gives the exact rule for carrying fire-test results into NASA's 34%-oxygen lunar habitat atmosphere, and registers predictions for FM2, the first fire experiment planned on the Moon, before it flies. 39 pages with code and data. DOI 10.5281/zenodo.24435363.",
     year: "2026", thumb: "fm2" as const,
     links: [
       { label: "Paper", href: links.fire },
@@ -291,9 +291,9 @@ export const pages = {
   "/": {
     title: "Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
     description:
-      "Rokib Al Dhin Raadh, 18, is an AI researcher from Dhaka, founder of OXIEDO, inventor of ORMAS and a Technical Grant Advisor at Foresight Institute.",
-    image: "/og/home-v7.jpg",
-    imageAlt: "Rokib Al Dhin Raadh, 18-year-old founder and CEO of OXIEDO and inventor of ORMAS",
+      "Rokib Al Dhin Raadh, 18, founder of OXIEDO and inventor of ORMAS, is opening the black box of neural network training so AI needs less compute.",
+    image: "/og/home-v8.jpg",
+    imageAlt: "Rokib Al Dhin Raadh, founder of OXIEDO, opening the black box of neural network training so AI needs less compute",
   },
   "/research": {
     title: "ORMAS: Self-Repairing Neural Network — Rokib Al Dhin Raadh",
@@ -303,11 +303,11 @@ export const pages = {
     imageAlt: "ORMAS, the self-repairing neural network, recovers to 80.3% after trained layers are zeroed; standard training stays at 10.0%",
   },
   "/work": {
-    title: "OXIEDO: Auditable AI Training — Rokib Al Dhin Raadh",
+    title: "OXIEDO: Less Compute for AI Training — Rokib Al Dhin Raadh",
     description:
-      "OXIEDO, founded by Rokib Al Dhin Raadh, is building ORMAS for on-premise use in regulated industries, with a tamper-evident log of every weight change.",
-    image: "/og/work-v5.jpg",
-    imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, and the Model Change Record: a tamper-evident log of every weight change in training",
+      "OXIEDO, founded by Rokib Al Dhin Raadh, is opening the black box of neural network training so AI needs less compute. Built on ORMAS.",
+    image: "/og/work-v8.jpg",
+    imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, is opening the black box of neural network training so AI needs less compute",
   },
   "/about": {
     title: "About Rokib Al Dhin Raadh — Background and Recognition",
@@ -349,9 +349,9 @@ export const pages = {
   "/lunar-fire-safety": {
     title: "Fire Safety in NASA's Moon Habitats — Rokib Al Dhin Raadh",
     description:
-      "NASA's lunar habitats will run at 34% oxygen, above most of NASA's fire data. This project gives the exact rule for when a fire test still holds there.",
-    image: "/og/lunar-fire-safety-v4.jpg",
-    imageAlt: "Solving a fire-safety problem in NASA's plans for the Moon: a research project by Rokib Al Dhin Raadh",
+      "A side project: NASA's lunar habitats will run at 34% oxygen, above most of its fire data. The exact rule for when a fire test still holds there.",
+    image: "/og/lunar-fire-safety-v8.jpg",
+    imageAlt: "Solving a fire-safety problem in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
   },
 } as const;
 

@@ -1,31 +1,31 @@
 {
   "/": {
-    "lastmod": "2026-12-09",
-    "hash": "16ff5f4a50e5816c"
+    "lastmod": "2026-12-13",
+    "hash": "98573b14431f1d04"
   },
   "/research": {
-    "lastmod": "2026-12-01",
-    "hash": "42215475f300fcd4"
+    "lastmod": "2026-12-13",
+    "hash": "db20c9bf64bd1eb1"
   },
   "/evidence": {
-    "lastmod": "2026-12-09",
-    "hash": "3f9267b0e7ba0184"
+    "lastmod": "2026-12-13",
+    "hash": "cb6797517a4ba2ac"
   },
   "/work": {
-    "lastmod": "2026-12-09",
-    "hash": "87ad4f146042c185"
+    "lastmod": "2026-12-13",
+    "hash": "b5ee6ede1e744480"
   },
   "/about": {
-    "lastmod": "2026-12-09",
-    "hash": "2d2dfefe73e63fc4"
+    "lastmod": "2026-12-13",
+    "hash": "f7468a75d91225b2"
   },
   "/deepmath": {
     "lastmod": "2026-12-06",
     "hash": "71a7b91fc1f6685e"
   },
   "/lunar-fire-safety": {
-    "lastmod": "2026-12-01",
-    "hash": "808a55c1f19c61f9"
+    "lastmod": "2026-12-13",
+    "hash": "74dedbb418cd5d81"
   },
   "/dead-channels": {
     "lastmod": "2026-12-01",
@@ -52,11 +52,11 @@
     "hash": "271e794af3dc30d0"
   },
   "/llms.txt": {
-    "lastmod": "2026-12-09",
-    "hash": "da40db4abe610a46"
+    "lastmod": "2026-12-13",
+    "hash": "052fc7426644f647"
   },
   "/llms-full.txt": {
-    "lastmod": "2026-12-09",
-    "hash": "fad1939642121b49"
+    "lastmod": "2026-12-13",
+    "hash": "2d8738a526d06ef0"
   }
 }

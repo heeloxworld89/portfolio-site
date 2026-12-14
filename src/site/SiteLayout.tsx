@@ -10,12 +10,13 @@ const nav: NavItem[] = [
   {
     to: "/research", label: "Research",
     children: [
-      { to: "/research", label: "ORMAS", note: "Self-repairing neural networks" },
+      { to: "/research", label: "ORMAS", note: "Opening the black box of neural network training" },
       { to: "/deepmath", label: "DeepMath 2026", note: "Peer-reviewed stability paper and poster" },
-      { to: "/lunar-fire-safety", label: "Lunar fire safety", note: "A fire-safety problem in NASA's plans for the Moon" },
     ],
   },
   { to: "/articles", label: "Articles", footerOnly: true },
+  // Prior work (a side project): kept out of the Research menu, linked here.
+  { to: "/lunar-fire-safety", label: "Lunar fire safety (side project)", footerOnly: true },
   { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/evidence", label: "Evidence" },

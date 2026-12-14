@@ -334,3 +334,7 @@
   .rx .ux-home .rx-work-role { grid-template-columns: 1fr; gap: 8px; }
   .rx .ux-home .rx-work-role .rx-work-num { text-align: left; margin-top: 8px; }
 }
+
+/* Prior work: three cards in a row (OXIMO, Black Bloxie, the side project). */
+.rx .ux-home .ux-prior-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .rx .ux-home .ux-prior-grid { grid-template-columns: 1fr; } }

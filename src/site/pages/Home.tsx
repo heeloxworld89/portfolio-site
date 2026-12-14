@@ -58,13 +58,14 @@ export default function Home() {
             </p>
             <h1>
               <span className="ux-h1-name">Rokib Al Dhin Raadh</span>{" "}
-              is building neural networks that can account for what they learned.{" "}
+              is opening the black box of neural network training, so AI needs less compute.{" "}
               <span className="rx-h2-age">Researcher, founder, reviewer and grant advisor, <em>at eighteen.</em></span>
             </h1>
             <p className="rx-h2-sub ux-answer">
-              <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, the founder
-              and CEO of OXIEDO, and the inventor of ORMAS, a self-repairing neural network. He is a Technical Grant
-              Advisor at <strong>Foresight Institute</strong>.
+              <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder
+              and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute.
+              He invented ORMAS, the self-repairing neural network behind it, and is a Technical Grant Advisor at{" "}
+              <strong>Foresight Institute</strong>.
             </p>
             <div className="rx-btns">
               <Link className="rx-btn is-cta" to="/research">Read the research <Arrow /></Link>
@@ -111,7 +112,7 @@ export default function Home() {
             items={[
               {
                 k: "OXIEDO",
-                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is building ORMAS for on-premise use in regulated industries (banks, hospitals), with a tamper-evident log of every weight change in training.</>,
+                v: <>Founder and CEO of <a href={links.oxiedo} {...ext(links.oxiedo)}>OXIEDO</a>, which is opening the black box of neural network training so AI needs less compute. Its method is ORMAS, which shows ML teams which parts of a network are learning, failing or dead while it trains.</>,
               },
               {
                 k: "Foresight Institute",
@@ -143,7 +144,7 @@ export default function Home() {
               },
               {
                 k: "Papers",
-                v: <>Three sole-authored papers in 2026: the DeepMath paper, a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review) and a <Link to="/lunar-fire-safety">lunar fire-safety preprint</Link> (22 Nov).</>,
+                v: <>Sole-authored papers on ORMAS in 2026: the DeepMath paper and a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review).</>,
               },
               {
                 k: "Recognition",
@@ -165,6 +166,7 @@ export default function Home() {
             <a href="#research">Research</a>
             <a href="#talks">Talks</a>
             <a href="#work">Work</a>
+            <a href="#prior-work">Prior work</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -176,8 +178,8 @@ export default function Home() {
           <div className="rx-sel-head">
             <div>
               <h2 id="rx-sel-h">
-                <span className="rx-sel-eb">Selected recognition · 2026</span>{" "}
-                Vetted by the rooms <em>that are hardest to enter.</em>
+                <span className="rx-sel-eb">2026</span>{" "}
+                Selected honors
               </h2>
             </div>
             <p>
@@ -250,10 +252,10 @@ export default function Home() {
           <div className="rx-bio-inner">
             <div className="ux-bio-sum">
               <p className="ux-bio-lead">
-                <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher, the founder and CEO of{" "}
-                <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a> and the inventor of{" "}
-                <Link to="/research">ORMAS</Link>, a self-repairing neural network that identifies, repairs and records
-                its own failures while it trains.
+                <strong>Rokib Al Dhin Raadh</strong> is an 18-year-old AI researcher and the founder and CEO of{" "}
+                <a href={links.oxiedo} target="_blank" rel="noreferrer">OXIEDO</a>, which is opening the black box of
+                neural network training so AI needs less compute. He invented <Link to="/research">ORMAS</Link>, a
+                self-repairing neural network that identifies, repairs and records its own failures while it trains.
               </p>
               <ul className="ux-list ux-bio-list">
                 <li>
@@ -275,19 +277,13 @@ export default function Home() {
                   and the <a href={links.math4ai} target="_blank" rel="noreferrer">2nd MATH4AI Workshop at AAAI-27</a>.
                 </li>
                 <li>Gave invited talks at Cohere Labs and at ML Collective&rsquo;s Deep Learning: Classics and Trends.</li>
-                <li>
-                  Applies the same theory, in a side project, to{" "}
-                  <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>: the exact
-                  rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions for the first
-                  fire experiment on the lunar surface registered before it flies.
-                </li>
               </ul>
             </div>
             <div className="ux-bio-story">
               <p>
-                Most AI models cannot account for what they learned. <b>OXIEDO</b> is changing that. Its engine, ORMAS,
-                finds its own broken parts, repairs them mid-training and writes a tamper-evident record of every change,
-                so banks and hospitals can train AI on the data they have been locked out of. Raadh built it at 18, on one
+                A neural network is a black box while it trains, so compute is spent on parts nobody can see.{" "}
+                <b>OXIEDO</b> is opening that black box so AI needs less compute. Its engine, ORMAS, finds its own broken
+                parts, repairs them mid-training and records every change with its cause. Raadh built it at 18, on one
                 graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
                 Transactions on Neural Networks and Learning Systems recruited him as a reviewer. In December 2026 he
                 joined Foresight Institute, founded in 1986, as a Technical Grant Advisor for its AI safety and science
@@ -300,9 +296,8 @@ export default function Home() {
                 the DeepMath result, downloaded more than 1,700 times.
               </p>
               <p>
-                Through OXIEDO he is building ORMAS for regulated industries that need an auditable record of what their
-                models learned. Before ORMAS he built OXIMO, a 40,933-line multi-agent system, and founded five ventures
-                between the ages of 12 and 17, selling the EWM trading algorithm for about $10,000 at 15.
+                Through OXIEDO he is building ORMAS so that neural network training spends its compute only where the
+                network is learning.
               </p>
             </div>
             <div className="rx-links">
@@ -451,8 +446,7 @@ export default function Home() {
               <p>
                 A follow-up paper (November 2026, under review) proves which resets can bring a dead unit back: for a
                 BatchNorm&ndash;ReLU unit the reset must rewrite the BatchNorm scale and shift, not only the filter, and
-                repeated resets stay stable if they are spaced far enough apart. The same theory now drives a side
-                project on <Link to="/lunar-fire-safety">a fire-safety problem in NASA&apos;s plans for the Moon</Link>.
+                repeated resets stay stable if they are spaced far enough apart.
               </p>
               <div className="rx-btns">
                 <Link className="rx-btn" to="/research">Read the research <Arrow /></Link>
@@ -528,10 +522,10 @@ export default function Home() {
       {/* ── company + earlier work ───────────────────────────────────── */}
       <section className="rx-sec" id="work">
         <div className="rx-wrap">
-          <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute · OXIMO · Black Bloxie</small></h2>
+          <h2 className="rx-label">Work <small>OXIEDO · Foresight Institute</small></h2>
           <p className="ux-sec-lead">
-            Raadh is the founder and CEO of OXIEDO, which is building ORMAS for regulated industries, and a Technical
-            Grant Advisor at Foresight Institute. Before ORMAS he built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK e-commerce business.
+            Raadh is the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI
+            needs less compute, and a Technical Grant Advisor at Foresight Institute.
           </p>
 
           <article className="rx-work-hero">
@@ -539,9 +533,9 @@ export default function Home() {
               <div className="k">AI company · Founder &amp; CEO</div>
               <h3>OXIEDO</h3>
               <p>
-                OXIEDO is building ORMAS, the self-repairing neural network Raadh invented, for on-premise use in regulated
-                industries. Each training run produces a tamper-evident record of model changes, for model-risk teams and
-                the EU AI Act&rsquo;s high-risk obligations.
+                OXIEDO is opening the black box of neural network training, so AI needs less compute. ORMAS, the
+                self-repairing neural network Raadh invented, shows ML teams which parts of a network are learning,
+                failing or dead while it trains, and repairs them as it goes.
               </p>
               <div className="rx-btns">
                 <a className="rx-btn is-light" href={links.oxiedo} target="_blank" rel="noreferrer">oxiedo.com <Arrow /></a>
@@ -549,8 +543,8 @@ export default function Home() {
               </div>
             </div>
             <div className="rx-work-hero-stats">
-              <div><b>ORMAS</b><span>On-premise licence</span></div>
-              <div><b>Dec 2027</b><span>EU AI Act high-risk obligations</span></div>
+              <div><b>Less compute</b><span>The mission</span></div>
+              <div><b>18.6%</b><span>VGG-19-BN compute on channels that output zero</span></div>
               <div><b>1,700+</b><span>ormas-monitor downloads</span></div>
             </div>
           </article>
@@ -569,7 +563,19 @@ export default function Home() {
             <div className="rx-work-num">1986<small>Foresight Institute founded</small></div>
           </article>
 
-          <div className="rx-work-pair">
+        </div>
+      </section>
+
+      {/* ── prior work and the side project, kept below the current work ─ */}
+      <section className="rx-sec" id="prior-work">
+        <div className="rx-wrap">
+          <h2 className="rx-label">Prior work <small>Before OXIEDO · side project</small></h2>
+          <p className="ux-sec-lead">
+            Before OXIEDO, Raadh built OXIMO, a multi-agent system tested for twelve months on Black Bloxie LTD, a live UK
+            e-commerce business, after five ventures from age 12. Separately, a side project applies the same theory as
+            ORMAS to fire safety on the Moon.
+          </p>
+          <div className="rx-work-pair ux-prior-grid">
             <article className="rx-work-card">
               <div className="k">System · 2023–2026</div>
               <div className="rx-work-num">40,933<small>lines</small></div>
@@ -578,7 +584,7 @@ export default function Home() {
                 A multi-agent system of 40,933 lines of Python with 2,069 tests. Agents create new specialist roles as
                 tasks require.
               </p>
-              <Link className="more" to="/work">How OXIMO works →</Link>
+              <Link className="more" to="/work#oximo">How OXIMO works →</Link>
             </article>
             <article className="rx-work-card">
               <div className="k">Field study · 2025–2026</div>
@@ -588,7 +594,18 @@ export default function Home() {
                 A twelve-month controlled study of OXIMO on a live UK e-commerce business. Output fell 91% when the system
                 was removed and exceeded its original level after it was restored.
               </p>
-              <Link className="more" to="/work">Read the field study →</Link>
+              <Link className="more" to="/work#black-bloxie">Read the field study →</Link>
+            </article>
+            <article className="rx-work-card">
+              <div className="k">Side project · Nov 2026</div>
+              <div className="rx-work-num">34%<small>oxygen in NASA&apos;s lunar habitats</small></div>
+              <h3>Lunar fire safety</h3>
+              <p>
+                The exact rule for when a fire test passed in one cabin atmosphere still holds in another, checked on
+                NASA&apos;s data for 22 materials, with predictions registered before FM2, the first fire experiment
+                planned on the Moon, flies.
+              </p>
+              <Link className="more" to="/lunar-fire-safety">The side project →</Link>
             </article>
           </div>
         </div>

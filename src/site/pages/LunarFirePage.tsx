@@ -6,7 +6,7 @@ import { links } from "../data";
 import "../ux/research.css";
 import "../ux/article.css";
 
-/* /lunar-fire-safety: the lunar fire-safety research project, told as
+/* /lunar-fire-safety: the lunar fire-safety side project (prior work), told as
    problem → approach → what is solved → what is next. Its paper (22 Nov 2026)
    is one output. When FM2 data are released, score each prediction in LEDGER. */
 
@@ -76,7 +76,7 @@ export default function LunarFirePage() {
       <section className="rx-page-head ux-art-head">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
-          <h2 className="rx-label">Research project · Spacecraft fire safety</h2>
+          <h2 className="rx-label">Side project · Prior work · Spacecraft fire safety</h2>
           <h1>Solving a fire-safety problem in NASA&apos;s plans for the Moon.</h1>
           <p className="uxr-head-lead">
             Rokib Al Dhin Raadh&apos;s lunar fire-safety paper proves exactly when NASA&apos;s rule for carrying fire-test
@@ -84,11 +84,11 @@ export default function LunarFirePage() {
             predictions for FM2, the first fire experiment planned on the Moon.
           </p>
           <p>
-            NASA&apos;s lunar habitats will run at 34% oxygen, above most of NASA&apos;s fire data. This project finds the
+            NASA&apos;s lunar habitats will run at 34% oxygen, above most of NASA&apos;s fire data. This side project finds the
             exact rule for when a fire test still holds in that atmosphere, checks it against NASA&apos;s own data, and
             reads the first fire experiment on the Moon before it flies.
           </p>
-          <p className="lf-byline">A research project by Rokib Al Dhin Raadh · built on the same theory as ORMAS</p>
+          <p className="lf-byline">A side project by Rokib Al Dhin Raadh · built on the same theory as ORMAS</p>
         </div>
       </section>
 

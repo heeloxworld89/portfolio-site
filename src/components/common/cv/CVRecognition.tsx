@@ -30,7 +30,7 @@ export default function CVRecognition() {
               <a href="/deepmath">DeepMath 2026</a> and shown at its poster session at The Ohio State University.
             </li>
             <li>
-              <b>Two more sole-authored papers in November:</b> a follow-up on resets, and a research project on a{' '}
+              <b>Two more sole-authored papers in November:</b> a follow-up on resets and, as a side project, a paper on a{' '}
               <a href="/lunar-fire-safety">fire-safety problem in NASA&apos;s plans for the Moon</a>.
             </li>
             <li>
@@ -659,9 +659,9 @@ export default function CVRecognition() {
             },
             {
               d: '22 Nov',
-              h: 'Research project',
+              h: 'Side project',
               who: 'Lunar fire safety',
-              what: <><strong>A fire-safety problem in NASA&apos;s plans for the Moon</strong>: the exact rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions registered before the first fire experiment on the Moon. <a href="/lunar-fire-safety">The project</a>.</>,
+              what: <><strong>A fire-safety problem in NASA&apos;s plans for the Moon</strong>: the exact rule for carrying fire tests into the 34%-oxygen lunar habitat atmosphere, with predictions registered before the first fire experiment on the Moon. <a href="/lunar-fire-safety">The side project</a>.</>,
               pill: 'Published',
               now: false,
             },
