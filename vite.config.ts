@@ -77,7 +77,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       manifest: {
         name: "Rokib Al Dhin Raadh",
         short_name: "Raadh",
-        description: "Rokib Al Dhin Raadh: founder and CEO of OXIEDO, opening the black box of neural network training so AI needs less compute.",
+        description: "Rokib Al Dhin Raadh: founder and CEO of OXIEDO, working to open the black box of neural network training so AI needs less compute.",
         theme_color: "#e7e7e2",
         background_color: "#e7e7e2",
         display: "standalone",

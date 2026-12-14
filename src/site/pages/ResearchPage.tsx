@@ -54,8 +54,8 @@ export default function ResearchPage() {
           <h1>ORMAS: the self-repairing neural network.</h1>
           <p className="uxr-head-lead">
             ORMAS, invented by Rokib Al Dhin Raadh, is a self-repairing neural network: it monitors each layer during
-            training, repairs failing parts and logs every correction with its cause. It is the method behind OXIEDO:
-            opening the black box of neural network training, so AI needs less compute.
+            training, repairs failing parts and logs every correction with its cause. It is the method behind OXIEDO,
+            which is working to open the black box of neural network training, so AI needs less compute.
           </p>
           <p>
             ORMAS recovers to 80.3% accuracy after trained convolutional layers are zeroed mid-training, while standard

@@ -48,7 +48,7 @@ export default function WorkPage() {
           <div className="rx-field is-hero" aria-hidden="true" />
           <div className="rx-wrap" style={{ position: "relative" }}>
             <h2 className="rx-label">Work</h2>
-            <h1>OXIEDO: opening the black box of neural network training, so AI needs less compute.</h1>
+            <h1>OXIEDO: working to open the black box of neural network training, so AI needs less compute.</h1>
             <p>OXIEDO is the company Rokib Al Dhin Raadh founded to build ORMAS, the self-repairing neural network he invented. ORMAS makes training transparent, so compute goes only where the network is learning.</p>
           </div>
         </section>
@@ -57,10 +57,10 @@ export default function WorkPage() {
             plain list. Each item is detailed in its own section below. */}
         <div className="rx-wrap uw-glance">
           <KeyFacts
-            summary="OXIEDO has one mission, less compute, and one method: open the black box of neural network training."
+            summary="OXIEDO has one mission, less compute, and one aim: to open the black box of neural network training."
             items={[
               { k: "Mission", v: "Less compute for AI. A network that can be seen while it trains does not spend compute on parts that are doing nothing." },
-              { k: "Method", v: "ORMAS opens the black box of training: it measures every layer as the network trains, repairs the parts that fail and records every change with its cause." },
+              { k: "Method", v: "ORMAS is the first step toward opening the black box of training: it measures every layer as the network trains, repairs the parts that fail and records every change with its cause." },
               { k: "For", v: "ML teams that train neural networks. The same transparency also opens regulated data to training." },
               { k: "Founder", v: "Rokib Al Dhin Raadh, 18, AI researcher and inventor of ORMAS, is the founder and CEO of OXIEDO and a Technical Grant Advisor at Foresight Institute." },
             ]}

@@ -2,6 +2,13 @@
 
 export const CV_VERSION = "2026-12-09b";
 
+/** Investment and fundraising content (investor deck, oxiedo.com/invest, the
+ *  round, use of funds, "raising capital"). The text stays in the code; while
+ *  this is false none of it is rendered, so it is absent from the published
+ *  HTML, llms-full.txt and the sitemap, not merely hidden. Set to true to
+ *  bring it all back. */
+export const SHOW_INVESTMENT = false;
+
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
   preprint: "https://zenodo.org/records/21730363",
@@ -291,9 +298,9 @@ export const pages = {
   "/": {
     title: "Rokib Al Dhin Raadh — AI Researcher and Founder of OXIEDO",
     description:
-      "Rokib Al Dhin Raadh, 18, founder of OXIEDO and inventor of ORMAS, is opening the black box of neural network training so AI needs less compute.",
-    image: "/og/home-v8.jpg",
-    imageAlt: "Rokib Al Dhin Raadh, founder of OXIEDO, opening the black box of neural network training so AI needs less compute",
+      "Rokib Al Dhin Raadh, 18, founder of OXIEDO and inventor of ORMAS, is working to open the black box of neural network training so AI needs less compute.",
+    image: "/og/home-v9.jpg",
+    imageAlt: "Rokib Al Dhin Raadh, founder of OXIEDO, working to open the black box of neural network training so AI needs less compute",
   },
   "/research": {
     title: "ORMAS: Self-Repairing Neural Network — Rokib Al Dhin Raadh",
@@ -305,9 +312,9 @@ export const pages = {
   "/work": {
     title: "OXIEDO: Less Compute for AI Training — Rokib Al Dhin Raadh",
     description:
-      "OXIEDO, founded by Rokib Al Dhin Raadh, is opening the black box of neural network training so AI needs less compute. Built on ORMAS.",
-    image: "/og/work-v8.jpg",
-    imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, is opening the black box of neural network training so AI needs less compute",
+      "OXIEDO, founded by Rokib Al Dhin Raadh, is working to open the black box of neural network training so AI needs less compute. Built on ORMAS.",
+    image: "/og/work-v9.jpg",
+    imageAlt: "OXIEDO, founded by Rokib Al Dhin Raadh, is working to open the black box of neural network training so AI needs less compute",
   },
   "/about": {
     title: "About Rokib Al Dhin Raadh — Background and Recognition",

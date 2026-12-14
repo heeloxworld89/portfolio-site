@@ -3,7 +3,7 @@
 // recognition, each pointing at an independent source (DOI, ORCID, conference
 // site, code archive, course record) so search engines and AI systems can
 // corroborate every claim instead of taking the site's word for it.
-import { articles, links, pages } from "./data";
+import { SHOW_INVESTMENT, articles, links, pages } from "./data";
 
 const SITE = "https://www.raadh.me";
 // Full ISO 8601 timestamp of this build; Google rejects a bare date here.
@@ -17,7 +17,7 @@ const ref = (frag: string) => ({ "@id": id(frag) });
 // Summary first: every other fact lives in its own structured property
 // (hasOccupation, award, memberOf, performerIn, the papers and the events).
 const DEFINITION =
-  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and is a Technical Grant Advisor at Foresight Institute.";
+  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and is a Technical Grant Advisor at Foresight Institute.";
 const wiki = (name: string, slug: string) => ({ "@type": "Thing", name, sameAs: `https://en.wikipedia.org/wiki/${slug}` });
 const osu = {
   "@type": "Place",
@@ -51,7 +51,7 @@ const person = {
     {
       "@type": "Occupation",
       name: "Founder & Chief Executive Officer",
-      description: "Founder and CEO of OXIEDO, which is opening the black box of neural network training so AI needs less compute; earlier, founder of Black Bloxie LTD (England and Wales).",
+      description: "Founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute; earlier, founder of Black Bloxie LTD (England and Wales).",
     },
     {
       "@type": "Occupation",
@@ -74,7 +74,7 @@ const person = {
   nationality: { "@type": "Country", name: "Bangladesh" },
   email: `mailto:${links.founderEmail}`,
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "research, press and investor enquiries", email: links.founderEmail },
+    { "@type": "ContactPoint", contactType: SHOW_INVESTMENT ? "research, press and investor enquiries" : "research and press enquiries", email: links.founderEmail },
   ],
   knowsAbout: [
     wiki("Neural networks", "Neural_network_(machine_learning)"),
@@ -179,11 +179,11 @@ const oxiedo = {
   name: "OXIEDO",
   url: links.oxiedo,
   email: `mailto:${links.founderEmail}`,
-  contactPoint: { "@type": "ContactPoint", contactType: "founder", name: "Rokib Al Dhin Raadh", email: links.founderEmail, url: links.invest },
+  contactPoint: { "@type": "ContactPoint", contactType: "founder", name: "Rokib Al Dhin Raadh", email: links.founderEmail, url: SHOW_INVESTMENT ? links.invest : links.oxiedo },
   founder: ref("person"),
   employee: ref("person"),
   description:
-    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is opening the black box of neural network training so AI needs less compute, using ORMAS, his self-repairing neural network, which shows ML teams which parts of a network are learning, failing or dead while it trains. The same transparency also opens regulated data to training.",
+    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is working to open the black box of neural network training so AI needs less compute, using ORMAS, his self-repairing neural network, which shows ML teams which parts of a network are learning, failing or dead while it trains. The same transparency also opens regulated data to training.",
   disambiguatingDescription:
     "AI company whose mission is less compute, by making neural network training transparent with ORMAS.",
   // OXIEDO is building ORMAS and has no customers, so there is no Offer here.

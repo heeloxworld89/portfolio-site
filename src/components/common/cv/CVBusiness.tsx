@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Icon from '@/components/common/Icon';
 import VerticalModal from '@/components/common/VerticalModal';
 import CVSection from './CVSection';
+import { SHOW_INVESTMENT } from '@/site/data';
 
 /* Bump on every deck recompile so browsers refetch rather than serving cache. */
 const DECK_VERSION = '2026-12-01b';
@@ -14,9 +15,9 @@ const DECK_VERSION = '2026-12-01b';
 
 const position = [
   { k: 'Mission',  v: 'Less compute. A network that can be seen while it trains does not have to pay for the parts that are doing nothing.' },
-  { k: 'Method',   v: 'Open the black box of training: ORMAS watches every layer as the network trains, finds the parts that are failing or dead, repairs them and logs each change with its cause.' },
+  { k: 'Method',   v: 'Work toward opening the black box of training: ORMAS watches every layer as the network trains, finds the parts that are failing or dead, repairs them and logs each change with its cause.' },
   { k: 'Evidence', v: '383 ORMAS experiments, every one reproducible from seed; a stability paper accepted after double-blind review at DeepMath 2026; ormas-monitor, which found 18.6% of VGG-19-BN\u2019s compute going to channels that output zero.' },
-  { k: 'Team',     v: 'Founder-led: Raadh invented ORMAS and wrote its 16,316-line PyTorch codebase. The first use of funds is a research engineer.' },
+  { k: 'Team',     v: 'Founder-led: Raadh invented ORMAS and wrote its 16,316-line PyTorch codebase.' + (SHOW_INVESTMENT ? ' The first use of funds is a research engineer.' : '') },
   { k: 'Entity',   v: 'Delaware C-corporation in formation; the ORMAS IP is held by the founder and will be assigned to it.' },
 ];
 
@@ -28,7 +29,7 @@ export default function CVBusiness() {
       id="oxiedo"
       phase="now"
       eyebrow="OXIEDO · Founder & CEO"
-      title="OXIEDO is opening the black box of neural network training, so AI needs less compute."
+      title="OXIEDO is working to open the black box of neural network training, so AI needs less compute."
       lead={
         <>
           ML teams train networks they cannot see inside. ORMAS shows them, while the model trains, which parts are
@@ -120,7 +121,7 @@ export default function CVBusiness() {
             working, so compute is spent on parts that do nothing, and failed runs are rerun blind.
           </li>
           <li>
-            <b>The method:</b> ORMAS opens that black box. It measures every layer during training, repairs the
+            <b>The method:</b> ORMAS is the first step. It measures every layer during training, repairs the
             parts that fail and records every change with its cause.
           </li>
           <li>
@@ -152,7 +153,8 @@ export default function CVBusiness() {
         ))}
       </div>
 
-      <div className="bz-next">
+      <div className="bz-next" style={SHOW_INVESTMENT ? undefined : { gridTemplateColumns: '1fr' }}>
+        {SHOW_INVESTMENT && (
         <div className="bz-deck">
           <span className="bz-deck-t">
             <strong>Investors:</strong> the round, the six milestones and the full risk register are at
@@ -163,6 +165,7 @@ export default function CVBusiness() {
             Read the deck
           </button>
         </div>
+        )}
 
         <a className="bz-cta" href="https://oxiedo.com" target="_blank" rel="noreferrer">
           <span className="bz-cta-l">
@@ -178,6 +181,7 @@ export default function CVBusiness() {
         </a>
       </div>
 
+      {SHOW_INVESTMENT && (
       <VerticalModal
         open={deckOpen}
         onClose={() => setDeckOpen(false)}
@@ -196,6 +200,7 @@ export default function CVBusiness() {
           </a>.
         </p>
       </VerticalModal>
+      )}
     </CVSection>
   );
 }
