@@ -1,7 +1,9 @@
 // Post-build step: render the app to static HTML and write it into
-// dist/index.html, so the first response contains the full page for search
-// engines, AI crawlers and link previews. Also writes /llms-full.txt, a plain
-// text copy of the whole page generated from the same render.
+// dist/<route>.html, so the first response contains the full page for search
+// engines, AI crawlers and link previews. Also writes dist/404.html,
+// /llms-full.txt (a plain text copy of every page, generated from the same
+// render), /evidence.json, /sitemap.xml and the /sitemap page.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -10,7 +12,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const indexPath = path.join(dist, "index.html");
 
-const { render } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
+const { render, pages, schemaFor, deepmathCitation, SHOW_INVESTMENT, evidence, evidenceChecked } =
+  await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
 
 // Each route gets its own HTML file with its own title, description and
 // canonical URL. vercel.json sets cleanUrls, so /research serves research.html.
@@ -29,7 +32,8 @@ const routes = [
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
 ];
-const { pages, schemaFor, SHOW_INVESTMENT } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
+const unlisted = Object.keys(pages).filter((p) => !routes.some((r) => r.path === p));
+if (unlisted.length) throw new Error(`prerender: add ${unlisted.join(", ")} to routes in scripts/prerender.mjs`);
 
 const shell = fs.readFileSync(indexPath, "utf8");
 const marker = '<div id="root"></div>';
@@ -53,6 +57,7 @@ if (!shell.includes(`<title>${esc(pages["/"].title)}</title>`) ||
   console.warn('prerender: warning: index.html\'s static title, description or JSON-LD differs from pages["/"] / schemaFor("/"); update the copy in index.html');
 }
 
+// ── Render every route ─────────────────────────────────────────────────────
 const rendered = {};
 for (const r of routes) {
   const appHtml = await render(r.path);
@@ -60,6 +65,45 @@ for (const r of routes) {
     throw new Error(`Prerender of ${r.path} is incomplete (${appHtml.length} bytes)`);
   }
   rendered[r.path] = appHtml;
+}
+
+// ── Content dates ──────────────────────────────────────────────────────────
+// Each URL's lastmod (sitemap.xml) and dateModified (JSON-LD) is the date its
+// content last changed. A short hash of the rendered page (header, footer and
+// scripts removed) or of the file is kept in scripts/sitemap-state.json; when
+// the hash changes, the date becomes the build date. Commit the state file
+// after a local build so deploys keep the dates. Cache-busting query strings
+// (?v=...) are left out of the hash, so bumping the CV version does not
+// re-date every page that links to it.
+const statePath = path.join(root, "scripts/sitemap-state.json");
+const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
+const today = new Date().toISOString().slice(0, 10);
+const digest = (v) => crypto.createHash("sha256").update(v).digest("hex").slice(0, 16);
+const pageBody = (html) => html
+  .replace(/<header class="rx-head"[\s\S]*?<\/header>/g, "")
+  .replace(/<footer class="rx-foot"[\s\S]*?<\/footer>/g, "")
+  .replace(/<script[\s\S]*?<\/script>/g, "");
+const noVersion = (v) => v.replace(/\?v=[^"'&\s<>)]*/g, "");
+const nextState = {};
+/** Date for `loc`; `legacy` is the content as hashed before ?v= was ignored,
+ *  so switching the hash does not re-date every URL once. */
+const dateFor = (loc, content, legacy = content) => {
+  const h = digest(content);
+  const prev = state[loc];
+  const same = prev && (prev.hash === h || prev.hash === digest(legacy) || prev.hash === null);
+  const lastmod = same ? prev.lastmod : today;
+  nextState[loc] = { lastmod, hash: h };
+  return lastmod;
+};
+const lastmod = {};
+for (const r of routes) {
+  const legacy = pageBody(rendered[r.path]) + JSON.stringify(pages[r.path]);
+  lastmod[r.path] = dateFor(r.path, noVersion(legacy), legacy);
+}
+
+// ── Write each page ────────────────────────────────────────────────────────
+for (const r of routes) {
+  const appHtml = rendered[r.path];
   const meta = pages[r.path];
   // Summary-first limits (see the comment on `pages` in src/site/data.ts).
   if (meta.title.length > 60) console.warn(`prerender: warning: ${r.path} title is ${meta.title.length} characters (max 60)`);
@@ -84,7 +128,12 @@ for (const r of routes) {
   html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   // Per-page structured data (src/site/schema.ts) replaces the shell's default graph.
-  html = html.replace(ldRe, () => `<script type="application/ld+json">${schemaFor(r.path)}</script>`);
+  html = html.replace(ldRe, () => `<script type="application/ld+json">${schemaFor(r.path, lastmod)}</script>`);
+  // Highwire Press citation tags (Google Scholar) for the DeepMath paper.
+  const citation = r.path === "/deepmath"
+    ? deepmathCitation.map(([name, content]) => `    <meta name="${name}" content="${esc(content)}" />`).join("\n")
+    : "";
+  if (citation) html = html.replace("</head>", `\n${citation}\n  </head>`);
   // Fail rather than ship a page that silently kept the home page's values
   // (e.g. if a tag in index.html were renamed and stopped matching).
   for (const expected of [
@@ -98,56 +147,129 @@ for (const r of routes) {
     `<meta name="twitter:description" content="${esc(meta.description)}"`,
     `<meta name="twitter:image" content="${image}"`,
     `<link rel="canonical" href="${url}"`,
+    ...(citation ? ['<meta name="citation_title"'] : []),
   ]) {
     if (!html.includes(expected)) throw new Error(`Prerender of ${r.path}: missing ${expected}`);
   }
   fs.writeFileSync(path.join(dist, r.file), html);
   console.log(`prerender: ${r.path} -> ${r.file} (${(appHtml.length / 1024).toFixed(0)} KB)`);
 }
-const appHtml = routes.map((r) => rendered[r.path]).join("\n");
 
-// ── llms-full.txt: the rendered page as readable text ──────────────────────
+// ── 404.html: served by Vercel for any path with no file ───────────────────
+// Not indexed, no canonical, no structured data, no share-card tags.
+{
+  const appHtml = await render("/this-page-does-not-exist");
+  if (!appHtml.includes('id="not-found"')) throw new Error("Prerender of the 404 page is incomplete");
+  const title = "Page not found — Rokib Al Dhin Raadh";
+  let html = shell.replace(marker, `<div id="root">${appHtml}</div>`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  html = setMeta(html, "name", "description", "There is no page at this address on raadh.me.");
+  html = html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2");
+  html = html
+    .replace(/\s*<link rel="canonical"[^>]*>/, "")
+    .replace(/\s*<meta (?:property="og:|name="twitter:)[^>]*>/g, "")
+    .replace(/\s*<!-- Structured data:[\s\S]*?-->/, "")
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
+  if (!html.includes('<meta name="robots" content="noindex"')) html = html.replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
+  for (const bad of ['rel="canonical"', "application/ld+json", 'property="og:']) {
+    if (html.includes(bad)) throw new Error(`Prerender of 404.html: still has ${bad}`);
+  }
+  fs.writeFileSync(path.join(dist, "404.html"), html);
+  console.log(`prerender: 404 -> 404.html (${(appHtml.length / 1024).toFixed(0)} KB)`);
+}
+
+// ── llms-full.txt: every page as readable text ─────────────────────────────
 const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–",
   rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", middot: "·", hellip: "…", times: "×", sigma: "σ" };
 const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&([a-z]+);/gi, (m, n) => entities[n] ?? m);
+const stripTags = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "");
+/** Absolute URL for a link on `page`; null for in-page anchors. */
+const absUrl = (href, page) => {
+  if (!href || href.startsWith("#")) return null;
+  if (/^(https?:|mailto:|tel:)/i.test(href)) return href;
+  return new URL(href, SITE + page).href;
+};
+const BLOCK = /<(div|p|h[1-6]|li|ul|ol|section|article|table|figure|blockquote)\b/i;
 
-// Main content only: skip the sidebar navigation, start at the hero.
-// Main content only: drop each page's header navigation and footer.
-const main = appHtml.replace(/<header class="rx-head"[\s\S]*?<\/header>/g, "").replace(/<footer class="rx-foot"[\s\S]*?<\/footer>/g, "");
-let text = main
-  .replace(/<(style|script|svg|noscript|iframe|button)\b[\s\S]*?<\/\1>/gi, " ")
-  .replace(/<span class="katex-mathml">[\s\S]*?<\/span>/gi, " ")
-  .replace(/<h([1-6])[^>]*>/gi, (_, n) => `\n\n${"#".repeat(Math.min(Number(n) + 1, 6))} `)
-  .replace(/<\/h[1-6]>/gi, "\n")
-  .replace(/<li[^>]*>/gi, "\n- ")
-  .replace(/<(br|hr)[^>]*>/gi, "\n")
-  .replace(/<\/(p|div|tr|table|ul|ol|section|header|footer|li)>/gi, "\n")
-  .replace(/<\/t[dh]>/gi, " | ")
-  .replace(/<\/?(span|a|b|strong|em|i|code)\b[^>]*>/gi, " ")
-  .replace(/<[^>]+>/g, "")
-  .replace(/<!--[\s\S]*?-->/g, "");
-text = decode(text)
-  .split("\n")
-  .map((l) => l.replace(/[ \t]+/g, " ").replace(/ ([,.;:!?)’”%])/g, "$1").replace(/([(“‘]) /g, "$1").trim())
-  .filter((l) => l !== "-" && l !== "|")
-  .join("\n")
-  .replace(/\n{3,}/g, "\n\n")
-  .trim();
+function pageText(html, page) {
+  const code = [];
+  // A code block becomes a fenced block, so a "# comment" in it cannot read as a heading.
+  const fence = (inner) => {
+    const body = decode(stripTags(inner)).replace(/^\n+|\s+$/g, "");
+    code.push("```\n" + body + "\n```");
+    return `\n\n\u0000${code.length - 1}\u0000\n\n`;
+  };
+  let t = html
+    // Page chrome: header navigation, footer, skip link, "On this page"
+    // menus, "Back to top" and buttons.
+    .replace(/<header class="rx-head"[\s\S]*?<\/header>/g, "")
+    .replace(/<footer class="rx-foot"[\s\S]*?<\/footer>/g, "")
+    .replace(/<a class="rx-skip"[\s\S]*?<\/a>/g, "")
+    .replace(/<a class="ux-top"[\s\S]*?<\/a>/g, "")
+    .replace(/<nav\b[^>]*aria-label="[^"]*on this page"[\s\S]*?<\/nav>/gi, "")
+    .replace(/<(style|script|svg|noscript|iframe|button)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<span class="katex-mathml">[\s\S]*?<\/span>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (_, inner) => fence(inner))
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) =>
+      inner.includes("\n") ? fence(inner) : "`" + stripTags(inner).trim() + "`")
+    // Links keep their target as Markdown, made absolute.
+    .replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (_, attrs, inner) => {
+      const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+      const url = href && absUrl(decode(href), page);
+      if (BLOCK.test(inner)) return url ? `${inner}\n→ [${url.replace(/^https?:\/\//, "")}](${url})\n` : inner;
+      const label = stripTags(inner).replace(/\s+/g, " ").trim().replace(/([[\]])/g, "\\$1");
+      if (!label) return " ";
+      return url ? ` [${label}](${url}) ` : ` ${label} `;
+    })
+    .replace(/<h([1-6])[^>]*>/gi, (_, n) => `\n\n${"#".repeat(Math.min(Number(n) + 1, 6))} `)
+    .replace(/<\/h[1-6]>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n- ")
+    .replace(/<(br|hr)[^>]*>/gi, "\n")
+    .replace(/<\/(p|div|tr|table|ul|ol|section|header|footer|li)>/gi, "\n")
+    .replace(/<\/t[dh]>/gi, " | ")
+    .replace(/<\/?(span|b|strong|em|i)\b[^>]*>/gi, " ")
+    .replace(/<[^>]+>/g, "");
+  t = decode(t)
+    .split("\n")
+    .map((l) => l.replace(/[ \t]+/g, " ").replace(/ ([,.;:!?)’”%])/g, "$1").replace(/([(“‘]) /g, "$1").trim())
+    // Leftover control labels ("Open" on link cards) and empty list markers.
+    .filter((l) => l !== "-" && l !== "|" && l !== "Open")
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => code[Number(i)]);
+}
 
 const header = `# Rokib Al Dhin Raadh — full site text
 
-> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/").map((r) => r.path).join(", ")}), generated at build time from the same render the site serves.
+> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/").map((r) => r.path).join(", ")}), generated at build time from the same render the site serves. Each page starts with a "Source:" line giving its URL.
 > Curated summary: https://www.raadh.me/llms.txt
-
 `;
-fs.writeFileSync(path.join(dist, "llms-full.txt"), header + text + "\n");
+const text = routes.map((r) => `\n---\nSource: ${SITE}${r.path === "/" ? "/" : r.path}\n\n${pageText(rendered[r.path], r.path)}\n`).join("");
+fs.writeFileSync(path.join(dist, "llms-full.txt"), header + text);
+console.log(`prerender: llms-full.txt ${(text.length / 1024).toFixed(0)} KB`);
 
 // ── evidence.json: the /evidence page as structured data ───────────────────
-const { evidence, evidenceChecked } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
-const claims = evidence.flatMap((g) => g.rows.map((r) => ({ section: g.title, claim: r.claim, detail: r.detail, status: r.status, sources: r.source ?? [] })));
+const slug = (v) => v.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+const seen = new Set();
+const claims = evidence.flatMap((g) => g.rows.map((r) => {
+  let id = slug(`${g.id} ${r.claim}`);
+  for (let n = 2; seen.has(id); n++) id = `${slug(`${g.id} ${r.claim}`)}-${n}`;
+  seen.add(id);
+  return {
+    id,
+    section: g.title,
+    claim: r.claim,
+    detail: r.detail,
+    status: r.status,
+    sources: (r.source ?? []).map((s) => ({ ...s, href: absUrl(s.href, "/evidence") ?? `${SITE}/evidence${s.href}` })),
+  };
+}));
 fs.writeFileSync(path.join(dist, "evidence.json"), JSON.stringify({
   subject: "Rokib Al Dhin Raadh",
   page: SITE + "/evidence",
@@ -158,23 +280,11 @@ fs.writeFileSync(path.join(dist, "evidence.json"), JSON.stringify({
 }, null, 2) + "\n");
 console.log(`prerender: evidence.json (${claims.length} claims)`);
 
-console.log(`prerender: llms-full.txt ${(text.length / 1024).toFixed(0)} KB`);
-
 // ── sitemap.xml: generated on every build ──────────────────────────────────
-// Each URL's <lastmod> is the date its content last changed. A short hash of
-// the rendered page (header, footer and scripts removed) or of the file is
-// kept in scripts/sitemap-state.json; when the hash changes, lastmod becomes
-// the build date. Commit the state file after a local build so deploys keep
-// the dates. Add new pages and documents to SITEMAP below.
-import crypto from "node:crypto";
-const statePath = path.join(root, "scripts/sitemap-state.json");
-const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
-const today = new Date().toISOString().slice(0, 10);
-const digest = (v) => crypto.createHash("sha256").update(v).digest("hex").slice(0, 16);
-const pageBody = (html) => html
-  .replace(/<header class="rx-head"[\s\S]*?<\/header>/g, "")
-  .replace(/<footer class="rx-foot"[\s\S]*?<\/footer>/g, "")
-  .replace(/<script[\s\S]*?<\/script>/g, "");
+// Pages and documents meant to be found in search. Add new pages and
+// documents here. /llms-full.txt and /evidence.json are left out: they are
+// machine-readable copies of pages already listed (llms-full.txt is also
+// noindex, see vercel.json), and are linked from /llms.txt and /evidence.
 const SITEMAP = [
   { loc: "/", freq: "weekly", prio: "1.0", name: "Home", note: "Profile, publications, news and talks" },
   { loc: "/research", freq: "monthly", prio: "0.9", name: "Research: ORMAS", note: "Working to open the black box of neural network training: method, 383 experiments, stability analysis" },
@@ -182,7 +292,7 @@ const SITEMAP = [
   { loc: "/work", freq: "monthly", prio: "0.8", name: "Work: OXIEDO", note: "Working to open the black box of neural network training, so AI needs less compute; then prior work: OXIMO, Black Bloxie, ventures" },
   { loc: "/about", freq: "monthly", prio: "0.8", name: "About", note: "Recognition, background, education and contact" },
   { loc: "/deepmath", freq: "weekly", prio: "0.7", name: "DeepMath 2026 paper and poster", note: "Peer-reviewed stability paper, poster, figures and questions" },
-  { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project)", note: "Prior work: a fire-safety problem in NASA's plans for the Moon, with registered predictions" },
+  { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project)", note: "A fire-safety problem in NASA's plans for the Moon, with registered predictions" },
   { loc: "/dead-channels", freq: "monthly", prio: "0.7", name: "VGG-19-BN spends 18.6% of its compute on dead channels", note: "Article, November 2026" },
   { loc: "/articles", freq: "weekly", prio: "0.6", name: "Articles", note: "Writing on neural network training" },
   { loc: "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", file: "dist/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", freq: "monthly", prio: "0.8", name: "Curriculum vitae" },
@@ -190,25 +300,21 @@ const SITEMAP = [
   { loc: "/assets/pdf/oxiedo_investor_whitepaper.pdf", file: "dist/assets/pdf/oxiedo_investor_whitepaper.pdf", freq: "yearly", prio: "0.6", name: "OXIEDO whitepaper", investment: true },
   { loc: "/assets/pdf/oxiedo_pitch_deck.pdf", file: "dist/assets/pdf/oxiedo_pitch_deck.pdf", freq: "monthly", prio: "0.6", name: "OXIEDO pitch deck", investment: true },
   { loc: "/llms.txt", file: "dist/llms.txt", freq: "weekly", prio: "0.5", name: "llms.txt: profile for AI assistants" },
-  { loc: "/llms-full.txt", file: "dist/llms-full.txt", freq: "weekly", prio: "0.5", name: "llms-full.txt: full site text" },
 ].filter((e) => SHOW_INVESTMENT || !e.investment); // investment PDFs stay on disk, unlisted while hidden
 const missing = routes.filter((r) => !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
 if (missing.length) throw new Error(`sitemap: add ${missing.join(", ")} to SITEMAP in scripts/prerender.mjs`);
 const xmlEsc = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const nextState = {};
 const urls = SITEMAP.map((e) => {
-  const content = e.file
-    ? fs.readFileSync(path.join(root, e.file))
-    : pageBody(rendered[e.loc]) + JSON.stringify(pages[e.loc]);
-  const h = digest(content);
-  const prev = state[e.loc];
-  const lastmod = prev && (prev.hash === h || prev.hash === null) ? prev.lastmod : today;
-  nextState[e.loc] = { lastmod, hash: h };
+  if (e.file) {
+    const raw = fs.readFileSync(path.join(root, e.file));
+    e.lastmod = e.file.endsWith(".txt") ? dateFor(e.loc, noVersion(raw.toString("utf8")), raw) : dateFor(e.loc, raw);
+  } else {
+    e.lastmod = lastmod[e.loc];
+  }
   const image = !e.file && pages[e.loc]?.image
     ? `\n    <image:image>\n      <image:loc>${SITE}${xmlEsc(pages[e.loc].image)}</image:loc>\n    </image:image>`
     : "";
-  e.lastmod = lastmod;
-  return `  <url>\n    <loc>${SITE}${xmlEsc(e.loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${e.freq}</changefreq>\n    <priority>${e.prio}</priority>${image}\n  </url>`;
+  return `  <url>\n    <loc>${SITE}${xmlEsc(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.freq}</changefreq>\n    <priority>${e.prio}</priority>${image}\n  </url>`;
 });
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="/sitemap.css"?>
@@ -218,7 +324,7 @@ ${urls.join("\n")}
 </urlset>
 `);
 fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + "\n");
-const changed = SITEMAP.filter((e) => nextState[e.loc].lastmod === today).length;
+const changed = SITEMAP.filter((e) => e.lastmod === today).length;
 console.log(`prerender: sitemap.xml (${urls.length} URLs, ${changed} dated ${today})`);
 
 // ── /sitemap: the same list as a page for people, with copy buttons ─────────
