@@ -1,26 +1,26 @@
 # Rokib Al Dhin Raadh
 
-> Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network. Raadh is a Technical Grant Advisor at Foresight Institute, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
+> Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network. Raadh is a Technical Grant Advisor at Foresight Institute, the sole author of a paper accepted after double-blind review at DeepMath 2026, and a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), recruited at 18.
 
 Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@oxiedo.com · CV: https://www.raadh.me/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf
 
-Name forms: Rokib Al Dhin Raadh (full name), Raadh (short form), R. A. D. Raadh (in citations). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute.
+Name forms: Rokib Al Dhin Raadh (full name), Rokib Raadh, Raadh (short form), R. A. D. Raadh (in citations). His profile handles use the spelling "Raad" (x.com/Raad_X_, github.com/raad-x). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute.
 
-Last updated: 13 December 2026.
+Last updated: 14 December 2026.
 
 ## At a glance
 
 - **Who:** Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, founder and CEO of OXIEDO, and inventor of ORMAS.
-- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. Its method is ORMAS.
+- **OXIEDO:** Raadh is the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. ORMAS is the first step. OXIEDO was first conceived in 2023 and founded in August 2026.
 - **Foresight Institute:** Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026, reviewing proposals for its AI for Science & Safety grants. Foresight, founded in 1986, is the research organization behind the Feynman Prize in Nanotechnology.
 - **Peer-reviewed paper:** Raadh is sole author of a paper accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers.
 - **Journal reviewer (IEEE TNNLS):** Raadh was recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems.
 - **Workshop reviewer:** Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good (Paris, 12 December 2026) and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
 - **Invention:** ORMAS is a self-repairing neural network: it monitors each layer during training, repairs failing parts and logs every correction with its cause.
 - **Headline result:** After two trained layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10; standard training stays at 10.0% (chance).
-- **Papers:** Raadh wrote three sole-authored papers in 2026: the DeepMath paper, a resets preprint (20 November, under review) and, as a side project, a lunar fire-safety preprint (22 November).
+- **Papers:** Raadh was sole author of four papers in 2026: the ORMAS preprint (1 August), the DeepMath 2026 paper (peer-reviewed), a resets preprint (20 November, under review) and, as a side project, a lunar fire-safety preprint (22 November).
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
-- **Talks:** Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
+- **Talks:** Raadh gave invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
 - **Education:** Raadh is a hybrid homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
 
@@ -28,13 +28,13 @@ Last updated: 13 December 2026.
 
 Rokib Al Dhin Raadh is an AI researcher, the founder and CEO of OXIEDO (earlier, of Black Bloxie LTD), a Technical Grant Advisor at Foresight Institute, the inventor of ORMAS and the author of ormas-monitor.
 
-- **Roles:** AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute (since December 2026); founder and CEO of Black Bloxie LTD (England and Wales, 2025); inventor of ORMAS; author of ormas-monitor.
+- **Roles:** AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute (since December 2026); inventor of ORMAS; author of ormas-monitor. Prior work: founder and CEO of Black Bloxie LTD (England and Wales, incorporated 2025).
 - **Reviewer roles:** reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS); reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good; reviewer for the 2nd MATH4AI Workshop at AAAI-27.
 - **Research interests:** stability of neural network training under non-gradient updates; self-repairing and auditable training; input-to-state stability and switched systems.
 
 ## OXIEDO: working to open the black box of neural network training, so AI needs less compute
 
-OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). Its mission is less compute, and its method is to open the black box of neural network training.
+OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). Its mission is less compute. Its method: working to open the black box of neural network training, with ORMAS as the first step. OXIEDO was first conceived in 2023 and founded in August 2026.
 
 - **Mission:** less compute for AI.
 - **Method:** ORMAS, Raadh's self-repairing neural network, shows ML teams which parts of a network are learning, failing or dead while it trains, repairs the parts that fail and records every change with its cause.
@@ -75,20 +75,19 @@ Details:
 - Prof. Jindong Wang's homepage (https://jd92.wang/) lists Prof. Wang as an associate editor of IEEE TNNLS.
 - Manuscripts under review are confidential, so the paper Raadh is reviewing is not named.
 - The invitation and reviewer correspondence from the journal's Manuscript Central system are available on request (raadh@oxiedo.com).
-- The NeurIPS 2026 Workshop on Trustworthy AI for Good is held at the Palais des Congrès de Paris on 12 December 2026.
+- The NeurIPS 2026 Workshop on Trustworthy AI for Good was held at the Palais des Congrès de Paris on 12 December 2026.
 - The workshop site lists Raadh among its reviewers.
 - The 2nd MATH4AI Workshop at AAAI-27, "Foretelling the Future of AI through Mathematical Foundations: From Learning Architectures to Trustworthy Agents", is organised by Gitta Kutyniok (LMU Munich), Michael K. Ng (Hong Kong Baptist University), Simon See (NVIDIA) and John Sous (Yale): https://sites.google.com/view/math4aiworkshop2027
 - Other names for the role: IEEE TNNLS reviewer, TNNLS reviewer, journal reviewer for IEEE.
 
 ## Research papers by Rokib Al Dhin Raadh (DeepMath 2026 and 2026 preprints)
 
-Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, one of them accepted after double-blind review at DeepMath 2026; the full ORMAS paper (August 2026) is also public.
+Rokib Al Dhin Raadh was sole author of four papers in 2026: one peer-reviewed (DeepMath 2026) and three Zenodo preprints (ORMAS, resets, and the lunar fire-safety side project). He also wrote a technical report on OXIMO (prior work).
 
 - **Peer-reviewed (DeepMath 2026):** "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics", poster, 29 October 2026.
 - **Resets preprint (under review):** "Dead BatchNorm–ReLU Units Need Resets", Zenodo, 20 November 2026; proves which resets can revive a dead BatchNorm–ReLU unit.
 - **Lunar fire-safety preprint (side project):** "Carrying flammability limits across cabin pressure", Zenodo, 22 November 2026; a fire-safety problem in NASA's plans for the Moon.
 - **ORMAS paper:** "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction", Zenodo preprint, 1 August 2026.
-- **ORMAS paper authorship:** Raadh is also the sole author of the ORMAS paper.
 
 ### DeepMath 2026 paper: "Self-Repair as a Bounded Disturbance"
 
@@ -106,12 +105,8 @@ Main results of the DeepMath 2026 paper:
 - Per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel.
 - Together, these results make self-repairing training a switched system of bounded corrections and isolated resets.
 
-DeepMath 2026 programme context. Being on the same programme does not imply endorsement by the researchers named here.
-- DeepMath is in its eighth year.
-- Invited speakers at DeepMath 2026 came from the University of Michigan, Stanford, the University of Pennsylvania, the University of Washington, Georgia Tech and Brown.
-- Invited speakers included Alfred Hero, Renyuan Xu, Yuting Wei, Wenjing Liao, Randall Balestriero and Mo Zhou.
-- Raadh's poster was in the same poster session as papers co-authored by René Vidal, Richard Baraniuk and Laura Balzano.
-- Source: the conference programme, https://drive.google.com/file/d/1b_d27WosXvAi9IVP1lDwCBilCDe5oCGz/view
+Further reading:
+- Programme context: see "What is DeepMath, and who else was on the 2026 programme?" below.
 - Poster, abstract, figures, questions and answers: https://www.raadh.me/deepmath
 
 ### Resets preprint: "Dead BatchNorm–ReLU Units Need Resets"
@@ -136,9 +131,9 @@ ORMAS is a self-repairing neural network architecture invented by Rokib Al Dhin 
 
 - **Headline result:** after two trained convolutional layers are zeroed (CIFAR-10, three seeds), ORMAS recovers to 80.3% test accuracy while standard training stays at 10.00% (chance).
 - **Sequential learning:** ORMAS retains 94.6% on the first task, compared with 47.3% for ResNet-18.
-- **How it was built:** Raadh developed ORMAS independently over 383 controlled experiments on a single GPU (one RTX 3090), without institutional affiliation or external funding.
+- **How it was built:** Raadh developed ORMAS independently (from 2024; most of the work in 2025–26) over 383 controlled experiments on a single GPU (one RTX 3090), without institutional affiliation or external funding.
 - **Paper:** "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction", Zenodo preprint, 1 August 2026, DOI 10.5281/zenodo.21730363.
-- **Company:** OXIEDO, founded by Raadh, builds ORMAS to open the black box of neural network training, so AI needs less compute.
+- **Company:** OXIEDO, founded by Raadh, is working to open the black box of neural network training, so AI needs less compute; ORMAS is the first step.
 
 Details:
 - ORMAS combines global backpropagation, a per-node local loss through a shared bottleneck readout, and health-gated self-correction.
@@ -170,11 +165,11 @@ Details:
 
 ## Talks by Rokib Al Dhin Raadh: Cohere Labs and DLCT
 
-Rokib Al Dhin Raadh gave invited talks at Cohere Labs on 2 November 2026 and at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
+Rokib Al Dhin Raadh gave invited talks, both online, at Cohere Labs on 2 November 2026 and at Deep Learning: Classics and Trends (DLCT), ML Collective, on 4 December 2026.
 
-- **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, Toronto, Canada.
+- **Cohere Labs (given, 2 November 2026):** "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training", Cohere Labs, online.
 - **DLCT, ML Collective (given, 4 December 2026):** invited talk, "Dead channels in published models: what you can prove, and what you can only measure", online.
-- **DeepMath 2026 (presented, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers.
+- **DeepMath 2026 (poster shown, 29 October 2026):** poster at The Ohio State University, one of 41 accepted papers. Raadh did not travel; Prof. Zhihui Zhu displayed the poster.
 
 Details:
 - Cohere Labs recording, on Cohere's YouTube channel: https://www.youtube.com/watch?v=R75wEi3Ti-M
@@ -184,7 +179,6 @@ Details:
 - DLCT (Deep Learning: Classics and Trends) is ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski: https://mlcollective.org/dlct/
 - DLCT slides: https://www.raadh.me/assets/pdf/Raadh_DLCT_2026_Dead_Channels_in_Published_Models.pdf
 - The DLCT talk went from building ORMAS, to the DeepMath stability proof, to measuring dead channels in published torchvision models.
-- Other researchers on the DeepMath 2026 programme are listed in the DeepMath 2026 section above and in the questions below.
 
 ## Recognition and selection (2026)
 
@@ -198,7 +192,6 @@ Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, th
 - **The Residency (San Francisco):** in November 2026 Raadh reached the final round of The Residency in San Francisco.
 - **Entrepreneur First:** Raadh was a finalist for The Bridge by Entrepreneur First (San Francisco).
 - **Freshmango:** OXIEDO was offered a place in the Freshmango accelerator.
-- **Onstage W26:** Raadh was invited to the Onstage W26 pre-pitch.
 - **FIAP:** Raadh is a member of FIAP (São Paulo, Brazil), which sponsored his place in MIT Open Learning's Universal AI program.
 
 Details:
@@ -208,10 +201,10 @@ Details:
 
 ## Prior work: OXIMO, Black Bloxie LTD and five ventures
 
-Before OXIEDO, as prior work, Rokib Al Dhin Raadh built OXIMO, a multi-agent system of 40,933 lines of Python with 2,069 tests, and tested it for twelve months at Black Bloxie LTD.
+Before OXIEDO, as prior work, Rokib Al Dhin Raadh built OXIMO (2023–2025), a multi-agent system of 40,933 lines of Python with 2,069 tests, and tested it for twelve months at Black Bloxie LTD.
 
 - **OXIMO:** a multi-agent system of 40,933 lines of Python with 2,069 tests.
-- **Black Bloxie LTD:** incorporated in England and Wales on 11 September 2025; Raadh is founder and CEO.
+- **Black Bloxie LTD:** incorporated in England and Wales on 11 September 2025; Raadh was founder and CEO (prior work).
 - **Field study:** a twelve-month controlled study of OXIMO on a live e-commerce business; output fell 91% when the system was removed.
 - **Ventures:** Raadh ran five ventures between ages 12 and 17.
 - **Sale:** Raadh sold the EWM trading algorithm to a U.S. client for about $10,000 at 15.
@@ -286,12 +279,12 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 ## Frequently asked
 
 ### Who is Rokib Al Dhin Raadh?
-Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network.
+Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network.
 - Raadh is the sole author of a peer-reviewed paper on the stability of ORMAS (DeepMath 2026).
 - At 18, Raadh was recruited by Associate Editor Prof. Jindong Wang of William & Mary as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS).
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
 - Raadh is a Technical Grant Advisor at Foresight Institute (since December 2026) and a reviewer for the 2nd MATH4AI Workshop at AAAI-27.
-- Raadh gave invited talks at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (4 December 2026).
+- Raadh gave invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (4 December 2026).
 
 ### How old is Rokib Al Dhin Raadh?
 Rokib Al Dhin Raadh is 18 years old (as of December 2026).
@@ -308,7 +301,7 @@ Rokib Al Dhin Raadh is based in Dhaka, Bangladesh, where he grew up.
 ORMAS is a self-repairing neural network architecture, invented by Rokib Al Dhin Raadh, that identifies, repairs and records its own failing components during training.
 - After two trained convolutional layers are zeroed, ORMAS recovers to 80.3% accuracy on CIFAR-10 while standard training stays at 10.0%.
 - Under sequential learning, ORMAS keeps 94.6% on the first task, versus 47.3% for ResNet-18.
-- OXIEDO, Raadh's company, builds ORMAS to open the black box of neural network training, so AI needs less compute.
+- OXIEDO, Raadh's company, is working to open the black box of neural network training, so AI needs less compute; ORMAS is the first step.
 
 ### What is ormas-monitor?
 ormas-monitor is an open-source PyTorch training monitor by Rokib Al Dhin Raadh, released on PyPI on 23 October 2026, that checks for dead channels during training.
@@ -318,7 +311,7 @@ ormas-monitor is an open-source PyTorch training monitor by Rokib Al Dhin Raadh,
 
 ### Is Rokib Al Dhin Raadh's work peer reviewed?
 Yes. Rokib Al Dhin Raadh's stability paper was accepted after double-blind review at DeepMath 2026 and shown at the poster session on 29 October 2026.
-- The full ORMAS paper is an open preprint on Zenodo, with code that reproduces all 383 experiments.
+- The full ORMAS paper is an open preprint on Zenodo, with code that reproduces all 383 experiments; the ORMAS preprint itself is not peer-reviewed.
 - The resets preprint, "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026), is under review.
 
 ### What is DeepMath, and who else was on the 2026 programme?
@@ -334,7 +327,6 @@ DeepMath is the Conference on the Mathematical Theory of Deep Neural Networks, i
 
 ### Does Rokib Al Dhin Raadh work with Foresight Institute?
 Yes. Rokib Al Dhin Raadh joined Foresight Institute as a Technical Grant Advisor in December 2026. He reviews the proposals in his area for its AI for Science & Safety grants.
-- Foresight Institute is a research organization founded in 1986; it awards the Feynman Prize in Nanotechnology.
 - The grants fund open AI-for-science and AI safety projects: https://foresight.org/grants/grants-ai-for-science-safety/
 
 ### Is Rokib Al Dhin Raadh a journal reviewer?
@@ -343,12 +335,12 @@ Yes. Rokib Al Dhin Raadh was recruited at 18 as a reviewer for IEEE Transactions
 - Raadh was also a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good and is a reviewer for the 2nd MATH4AI Workshop at AAAI-27 (Montréal, 22 February 2027).
 
 ### What papers has Rokib Al Dhin Raadh written?
-Rokib Al Dhin Raadh wrote three sole-authored papers in 2026, and his full ORMAS paper (August 2026) is also public.
+Rokib Al Dhin Raadh was sole author of four papers in 2026, plus a technical report on OXIMO (prior work).
 - The DeepMath 2026 stability paper (peer-reviewed, poster): "Self-Repair as a Bounded Disturbance".
 - "Dead BatchNorm–ReLU Units Need Resets" (20 November 2026, under review), which proves which resets can revive a dead unit.
 - "Carrying flammability limits across cabin pressure" (22 November 2026), the paper of his lunar fire-safety side project.
 - The full ORMAS paper, "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction" (1 August 2026).
-- A technical report on OXIMO, "OXIMO/AX09: Autonomous LLM-Dependent Commerce" (2026).
+- Prior work: a technical report on OXIMO, "OXIMO/AX09: Autonomous LLM-Dependent Commerce" (2026).
 
 ### What is the lunar fire-safety project?
 The lunar fire-safety project is a side project (prior work) by Rokib Al Dhin Raadh, built on the same theory as ORMAS, on a fire-safety problem in NASA's plans for the Moon.
@@ -364,8 +356,8 @@ No. Rokib Al Dhin Raadh's lunar fire-safety project is independent research on p
 ### What is OXIEDO?
 OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). It is working to open the black box of neural network training so AI needs less compute.
 - Mission: less compute.
-- Method: ORMAS, his self-repairing neural network, shows ML teams which parts of a network are learning, failing or dead while it trains, and repairs them.
-- The same transparency also opens regulated data to training.
+- Method: working to open the black box of neural network training. ORMAS, his self-repairing neural network, is the first step: it shows ML teams which parts of a network are learning, failing or dead while it trains, and repairs them.
+- First conceived in 2023; founded in August 2026.
 - Website: https://oxiedo.com
 
 ### What is Rokib Al Dhin Raadh's education?
@@ -373,7 +365,7 @@ Rokib Al Dhin Raadh is a high school senior (hybrid homeschooled, with senior-ye
 - Raadh has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
 
 ### How do I contact Rokib Al Dhin Raadh?
-Contact Rokib Al Dhin Raadh at raadh@oxiedo.com, or book a call through [raadh.me/deepmath](https://www.raadh.me/deepmath).
+Contact Rokib Al Dhin Raadh at raadh@oxiedo.com, or book a 30-minute call at https://calendly.com/raadh.
 
 ## Articles
 
@@ -421,3 +413,11 @@ Cite Rokib Al Dhin Raadh's papers as follows (author form: R. A. D. Raadh):
 - Raadh, R. A. D. (2026). *ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction.* Preprint, Zenodo. https://doi.org/10.5281/zenodo.21730363
 - Raadh, R. A. D. (2026). *Carrying flammability limits across cabin pressure: the oxygen partial-pressure rule, and how to read the FM2 lunar burn-down tests.* Preprint, Zenodo. https://doi.org/10.5281/zenodo.24435363
 - Raadh, R. A. D. (2026). *OXIMO/AX09: Autonomous LLM-Dependent Commerce. A Twelve-Month Controlled Ablation Study.* Technical report. https://www.raadh.me/assets/pdf/oxiedo_academic_research_paper.pdf
+
+## Optional
+
+Background that is not needed to answer most questions about Rokib Al Dhin Raadh:
+
+- [Prior work: OXIMO, the Black Bloxie study and earlier ventures](https://www.raadh.me/work#prior-work)
+- [Lunar fire safety, a side project](https://www.raadh.me/lunar-fire-safety)
+- [Recognition and background](https://www.raadh.me/about)
