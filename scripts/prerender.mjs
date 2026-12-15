@@ -31,10 +31,18 @@ const routes = [
   { path: "/lunar-fire-safety", file: "lunar-fire-safety.html", mustContain: 'id="lf-fm2"' },
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
-  // A short introduction to the OXIEDO manifesto (the original is on oxiedo.com).
-  // While SHOW_MANIFESTO is false it is built but noindex, unlinked, and left out
-  // of the sitemap and llms-full.txt, so nothing points at a page that is not live.
-  { path: "/manifesto", file: "manifesto.html", mustContain: 'class="umf-parts"', minBytes: 2_000, hidden: !SHOW_MANIFESTO },
+  // The OXIEDO manifesto, republished in full from its original at
+  // oxiedo.com/manifesto (docs/manifesto-syndication.md in the oxiedo repo). Its
+  // canonical and og:url name the original, so search engines index that and fold
+  // this copy into it; it is never in the sitemap, and never noindex as well.
+  // While SHOW_MANIFESTO is false (the original is not live) it is built but
+  // noindex, with no cross-site canonical, unlinked and out of llms-full.txt.
+  {
+    path: "/manifesto", file: "manifesto.html", mustContain: 'id="moonshot"', hidden: !SHOW_MANIFESTO, noSitemap: true,
+    canonical: "https://oxiedo.com/manifesto", ogType: "article",
+    ogTitle: "The Oxiedo Manifesto: working to open the black box of neural networks",
+    ogImage: "https://oxiedo.com/og/home-v4.png",
+  },
 ];
 const unlisted = Object.keys(pages).filter((p) => !routes.some((r) => r.path === p));
 if (unlisted.length) throw new Error(`prerender: add ${unlisted.join(", ")} to routes in scripts/prerender.mjs`);
@@ -161,19 +169,21 @@ for (const r of routes) {
   if (meta.description.length < 120 || meta.description.length > 155) {
     console.warn(`prerender: warning: ${r.path} description is ${meta.description.length} characters (aim for 120-155)`);
   }
-  const url = SITE + (r.path === "/" ? "/" : r.path);
+  // A republished page names its original as canonical, once it is live (never with noindex).
+  const url = r.canonical && !r.hidden ? r.canonical : SITE + (r.path === "/" ? "/" : r.path);
+  const ogTitle = r.ogTitle ?? meta.title;
   let html = withPageAssets(shell.replace(marker, `<div id="root">${appHtml}</div>`), r.path);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setMeta(html, "name", "description", meta.description);
   html = setMeta(html, "property", "og:type", r.ogType ?? "website");
-  html = setMeta(html, "property", "og:title", meta.title);
+  html = setMeta(html, "property", "og:title", ogTitle);
   html = setMeta(html, "property", "og:description", meta.description);
   html = setMeta(html, "property", "og:url", url);
-  html = setMeta(html, "name", "twitter:title", meta.title);
+  html = setMeta(html, "name", "twitter:title", ogTitle);
   html = setMeta(html, "name", "twitter:description", meta.description);
-  const image = SITE + meta.image;
+  const image = r.ogImage ?? SITE + meta.image;
   html = setMeta(html, "property", "og:image", image);
-  html = setMeta(html, "property", "og:image:type", meta.image.endsWith(".png") ? "image/png" : "image/jpeg");
+  html = setMeta(html, "property", "og:image:type", image.endsWith(".png") ? "image/png" : "image/jpeg");
   html = setMeta(html, "property", "og:image:alt", meta.imageAlt);
   html = setMeta(html, "name", "twitter:image", image);
   html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
@@ -191,11 +201,11 @@ for (const r of routes) {
   for (const expected of [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}"`,
-    `<meta property="og:title" content="${esc(meta.title)}"`,
+    `<meta property="og:title" content="${esc(ogTitle)}"`,
     `<meta property="og:description" content="${esc(meta.description)}"`,
     `<meta property="og:url" content="${url}"`,
     `<meta property="og:image" content="${image}"`,
-    `<meta name="twitter:title" content="${esc(meta.title)}"`,
+    `<meta name="twitter:title" content="${esc(ogTitle)}"`,
     `<meta name="twitter:description" content="${esc(meta.description)}"`,
     `<meta name="twitter:image" content="${image}"`,
     `<link rel="canonical" href="${url}"`,
@@ -298,10 +308,10 @@ function pageText(html, page) {
 
 const header = `# Rokib Al Dhin Raadh — full site text
 
-> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/" && !r.hidden).map((r) => r.path).join(", ")}), generated at build time from the same render the site serves. Each page starts with a "Source:" line giving its URL.
+> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/" && !r.hidden && !r.canonical).map((r) => r.path).join(", ")}), generated at build time from the same render the site serves. Each page starts with a "Source:" line giving its URL.
 > Curated summary: https://www.raadh.me/llms.txt
 `;
-const text = routes.filter((r) => !r.hidden).map((r) => `\n---\nSource: ${SITE}${r.path === "/" ? "/" : r.path}\n\n${pageText(rendered[r.path], r.path)}\n`).join("");
+const text = routes.filter((r) => !r.hidden && !r.canonical).map((r) => `\n---\nSource: ${SITE}${r.path === "/" ? "/" : r.path}\n\n${pageText(rendered[r.path], r.path)}\n`).join("");
 fs.writeFileSync(path.join(dist, "llms-full.txt"), header + text);
 console.log(`prerender: llms-full.txt ${(text.length / 1024).toFixed(0)} KB`);
 
@@ -341,7 +351,7 @@ console.log(`prerender: evidence.json (${claims.length} claims)`);
 if (SHOW_MANIFESTO) {
   const llmsPath = path.join(dist, "llms.txt");
   const llms = fs.readFileSync(llmsPath, "utf8");
-  const line = "- [The OXIEDO manifesto](https://oxiedo.com/manifesto): beliefs and aims, not results; introduction at https://www.raadh.me/manifesto. For what OXIEDO does and has shown, see the sections above.";
+  const line = "- [The OXIEDO manifesto](https://oxiedo.com/manifesto): beliefs and aims, not results; republished in full at https://www.raadh.me/manifesto. For what OXIEDO does and has shown, see the sections above.";
   if (!llms.includes("## Optional")) throw new Error("llms.txt: expected an Optional section for the manifesto line");
   if (!llms.includes(line)) fs.writeFileSync(llmsPath, llms.replace(/(## Optional\n\n[^\n]*\n\n)/, `$1${line}\n`));
 }
@@ -361,9 +371,9 @@ const SITEMAP = [
   { loc: "/assets/pdf/oxiedo_investor_whitepaper.pdf", file: "dist/assets/pdf/oxiedo_investor_whitepaper.pdf", freq: "yearly", prio: "0.6", name: "OXIEDO whitepaper", investment: true },
   { loc: "/assets/pdf/oxiedo_pitch_deck.pdf", file: "dist/assets/pdf/oxiedo_pitch_deck.pdf", freq: "monthly", prio: "0.6", name: "OXIEDO pitch deck", investment: true },
   { loc: "/llms.txt", file: "dist/llms.txt", freq: "weekly", prio: "0.5", name: "llms.txt: profile for AI assistants" },
-  { loc: "/manifesto", freq: "monthly", prio: "0.5", name: "The OXIEDO manifesto", note: "Introduction to the OXIEDO manifesto; the full text is on oxiedo.com", manifesto: true },
-].filter((e) => (SHOW_INVESTMENT || !e.investment) && (SHOW_MANIFESTO || !e.manifesto)); // hidden entries stay on disk, unlisted
-const missing = routes.filter((r) => !r.hidden && !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
+].filter((e) => (SHOW_INVESTMENT || !e.investment)); // hidden entries stay on disk, unlisted
+// /manifesto is never listed: its canonical is the original on oxiedo.com.
+const missing = routes.filter((r) => !r.hidden && !r.noSitemap && !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
 if (missing.length) throw new Error(`sitemap: add ${missing.join(", ")} to SITEMAP in scripts/prerender.mjs`);
 const xmlEsc = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const urls = SITEMAP.map((e) => {

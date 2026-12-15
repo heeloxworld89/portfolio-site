@@ -8,8 +8,13 @@ import { SHOW_INVESTMENT, articles, faq, links, pages } from "./data";
 const SITE = "https://www.raadh.me";
 // Most entities live under the home page's IRI (https://www.raadh.me/#key);
 // an entity that is the main content of its own page gets that page's IRI.
-// The manifesto's original is on oxiedo.com, so it keeps that IRI here and there.
-const OWN_IRI: Record<string, string> = { "dead-channels": `${SITE}/dead-channels#article`, manifesto: "https://oxiedo.com/manifesto#manifesto" };
+// OXIEDO and the manifesto are described at home on oxiedo.com, so they keep
+// oxiedo.com's IRIs here too: both sites then describe one company and one work.
+const OWN_IRI: Record<string, string> = {
+  "dead-channels": `${SITE}/dead-channels#article`,
+  oxiedo: "https://oxiedo.com/#organization",
+  manifesto: "https://oxiedo.com/manifesto#manifesto",
+};
 const id = (frag: string) => OWN_IRI[frag] ?? `${SITE}/#${frag}`;
 const ref = (frag: string) => ({ "@id": id(frag) });
 // The entity definition: a complete answer to "Who is Rokib Al Dhin Raadh?"
@@ -68,22 +73,13 @@ const person = {
   ],
   // Invited talks: Cohere Labs (2 Nov 2026) and DLCT (4 Dec 2026), both given.
   performerIn: [ref("cohere-labs-talk-2026"), ref("dlct-talk-2026")],
-  // schema.org Role pattern: each OrganizationRole stands in for the
-  // organization and carries the role's name and dates.
+  // The employers themselves, so a reader that does not follow the Role
+  // pattern still finds them; the roles and dates are in jobTitle and
+  // hasOccupation. OXIEDO is oxiedo.com's own node (https://oxiedo.com/#organization),
+  // whose founder (https://oxiedo.com/#founder) names this site in sameAs.
   worksFor: [
-    {
-      "@type": "OrganizationRole",
-      roleName: "Founder & Chief Executive Officer",
-      startDate: "2026-08",
-      worksFor: ref("oxiedo"),
-    },
-    {
-      "@type": "OrganizationRole",
-      roleName: "Technical Grant Advisor",
-      startDate: "2026-12",
-      description: "Technical Grant Advisor for Foresight Institute's AI for Science & Safety grants.",
-      worksFor: { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
-    },
+    ref("oxiedo"),
+    { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
   ],
   homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" } },
   nationality: { "@type": "Country", name: "Bangladesh" },
@@ -585,18 +581,29 @@ const VIDEO_ROUTES = new Set<string>(["/", "/deepmath"]);
 
 // The OXIEDO manifesto: beliefs and aims, not results. Described only on
 // /manifesto, so none of its aims enter the person's or OXIEDO's descriptions.
+// The same Article as on its original, oxiedo.com/manifesto (same @id, url,
+// author and publisher), so both copies resolve to one work whose home is there
+// (docs/manifesto-syndication.md in the oxiedo repo).
 const manifesto = {
-  "@type": "CreativeWork",
+  "@type": "Article",
   "@id": id("manifesto"),
-  name: "The OXIEDO manifesto",
-  headline: "We are working to open the black box of neural networks.",
   genre: "Manifesto",
+  headline: "The Oxiedo Manifesto: working to open the black box of neural networks",
+  alternativeHeadline: "We are working to open the black box of neural networks.",
   description:
-    "OXIEDO's statement of beliefs and aims: why it is working to open the black box of neural networks, why training compute comes first, how far the work has come, what it holds itself to and where it could lead. It states aims, not results.",
+    "A statement of direction by Oxiedo and its founder: why the company is working to open the black box of neural networks, why training compute comes first, how far the work has come, and the longer-term ambitions beyond it. It describes direction and ambition, not current products or measured results; those are on oxiedo.com/technology and oxiedo.com/compute.",
   url: links.manifesto,
   mainEntityOfPage: links.manifesto,
+  datePublished: "2026-12-14",
   inLanguage: "en",
-  author: ref("person"),
+  // The founder as oxiedo.com names him; sameAs ties that node to this site's person.
+  author: {
+    "@type": "Person",
+    "@id": "https://oxiedo.com/#founder",
+    name: "Rokib Al Dhin Raadh",
+    url: "https://oxiedo.com/about#founder",
+    sameAs: [`${SITE}/`, links.orcid, links.x],
+  },
   publisher: ref("oxiedo"),
 };
 
