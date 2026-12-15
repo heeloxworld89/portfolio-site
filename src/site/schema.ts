@@ -187,7 +187,7 @@ const person = {
   identifier: [
     { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0003-1178-5296", url: links.orcid },
   ],
-  sameAs: [links.orcid, links.openreviewProfile, links.github, links.x, links.substack, links.youtube],
+  sameAs: [links.orcid, links.openreviewProfile, links.github, links.x, links.substack, links.youtube, "https://oxiedo.com/about#founder"],
 };
 
 const oxiedo = {
