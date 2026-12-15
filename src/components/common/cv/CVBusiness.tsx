@@ -18,7 +18,8 @@ const position = [
   { k: 'Method',   v: 'Work toward opening the black box of training: ORMAS watches every layer as the network trains, finds the parts that are failing or dead, repairs them and logs each change with its cause.' },
   { k: 'Evidence', v: '383 ORMAS experiments, every one reproducible from seed; a stability paper accepted after double-blind review at DeepMath 2026; ormas-monitor, which found 18.6% of VGG-19-BN\u2019s compute going to channels that output zero.' },
   { k: 'Team',     v: 'Founder-led: Raadh invented ORMAS and wrote its 16,316-line PyTorch codebase.' + (SHOW_INVESTMENT ? ' The first use of funds is a research engineer.' : '') },
-  { k: 'Entity',   v: 'Delaware C-corporation in formation; the ORMAS IP is held by the founder and will be assigned to it.' },
+  // Investment content: shown only when SHOW_INVESTMENT is true (src/site/data.ts).
+  ...(SHOW_INVESTMENT ? [{ k: 'Entity',   v: 'Delaware C-corporation in formation; the ORMAS IP is held by the founder and will be assigned to it.' }] : []),
 ];
 
 export default function CVBusiness() {
@@ -33,8 +34,7 @@ export default function CVBusiness() {
       lead={
         <>
           ML teams train networks they cannot see inside. ORMAS shows them, while the model trains, which parts are
-          learning, which are failing and which are dead weight, and repairs them as it goes. Training that can see
-          itself wastes less compute. The same transparency also opens regulated data to training.
+          learning, which are failing and which are dead weight, and repairs them as it goes.
         </>
       }
       meta={[
@@ -125,10 +125,7 @@ export default function CVBusiness() {
             parts that fail and records every change with its cause.
           </li>
           <li>
-            <b>The mission:</b> less compute than ever before, by training only what is working.
-          </li>
-          <li>
-            <b>Also:</b> a model that can account for what it learned can be trained on regulated data.
+            <b>The mission:</b> less compute.
           </li>
         </ul>
       </div>
@@ -138,7 +135,7 @@ export default function CVBusiness() {
         <p>
           A trained network can carry parts that output nothing at all. In torchvision&apos;s VGG-19-BN, 292
           channels output exactly zero on 10,000 test photos; removing them changed no answers and saved 18.6% of
-          the operations. <strong>You cannot remove what you cannot see. OXIEDO makes training visible, so the
+          the operations. <strong>You cannot remove what you cannot see. OXIEDO is working to make training visible, so the
           compute goes only where the network is actually learning.</strong>
         </p>
       </div>

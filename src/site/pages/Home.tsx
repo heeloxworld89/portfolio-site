@@ -21,11 +21,11 @@ const marks: Mark[] = [
   { name: "NeurIPS 2026", word: "NeurIPS", tag: "Workshop reviewer", note: "Reviewer for the Workshop on Trustworthy AI for Good, Paris" },
   { name: "IEEE TNNLS", word: "IEEE", sup: "TNNLS", tag: "Journal reviewer", note: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) to review for IEEE Transactions on Neural Networks and Learning Systems" },
   { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
-  { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs, Toronto, November 2026; member of its research community" },
+  { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs (online), November 2026; member of its research community" },
   { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical Grant Advisor", note: "Raadh joined Foresight Institute in December 2026 to review proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Joined Dec 2026"] } },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
-  { name: "IARCO 2026", logo: L + "iarco-dark.png", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
+  { name: "IARCO 2026", logo: L + "iarco-dark-424.webp", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
 ];
 
@@ -75,21 +75,24 @@ export default function Home() {
           </div>
 
           <figure className="rx-h3-visual">
-            <svg viewBox="0 0 700 760" role="img" aria-label="Portrait of Rokib Al Dhin Raadh">
-              <defs>
-                <clipPath id="rx-disc-clip">
-                  <circle cx="350" cy="390" r="320" />
-                </clipPath>
-              </defs>
-              <circle className="rx-h3-ring" cx="350" cy="390" r="346" />
-              <g clipPath="url(#rx-disc-clip)">
-                <image
-                  href="/assets/images/portrait.webp"
-                  x="20" y="60" width="660" height="660"
-                  preserveAspectRatio="xMidYMid slice"
+            {/* The photo is a real <img> (found by the preload scanner, fetched
+                at high priority as the LCP image), clipped to the disc in CSS.
+                The SVG only draws the ring; both share the 700x760 frame. */}
+            <div className="rx-h3-art">
+              <svg viewBox="0 0 700 760" aria-hidden="true" focusable="false">
+                <circle className="rx-h3-ring" cx="350" cy="390" r="346" />
+              </svg>
+              <div className="rx-h3-disc">
+                <img
+                  src="/assets/images/portrait.webp"
+                  width={700}
+                  height={700}
+                  alt="Rokib Al Dhin Raadh"
+                  fetchPriority="high"
+                  decoding="async"
                 />
-              </g>
-            </svg>
+              </div>
+            </div>
             <figcaption>
               <span>Rokib Al Dhin Raadh</span>
               <span>Dhaka · 2026</span>
@@ -105,7 +108,7 @@ export default function Home() {
             summary={
               <>
                 In 2026, Rokib Al Dhin Raadh, founder and CEO of OXIEDO, joined Foresight Institute as a Technical
-                Grant Advisor, wrote three sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
+                Grant Advisor, wrote four sole-authored papers, became a reviewer for IEEE TNNLS and for NeurIPS 2026 and AAAI-27 workshops,
                 and gave invited talks at Cohere Labs and ML Collective.
               </>
             }
@@ -144,11 +147,11 @@ export default function Home() {
               },
               {
                 k: "Papers",
-                v: <>Sole-authored papers on ORMAS in 2026: the DeepMath paper and a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review).</>,
+                v: <>Sole-authored papers on ORMAS in 2026: the ORMAS preprint, the DeepMath paper and a <a href={links.resets} {...ext(links.resets)}>resets preprint</a> (20 Nov, under review).</>,
               },
               {
                 k: "Recognition",
-                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist, 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
+                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist (presented online), 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Location and contact",
@@ -185,7 +188,7 @@ export default function Home() {
             <p>
               In 2026 Raadh joined Foresight Institute as a Technical Grant Advisor, was accepted at DeepMath after
               double-blind review, became a reviewer for IEEE TNNLS, NeurIPS 2026 and AAAI-27, gave invited talks at
-              Cohere Labs and at ML Collective&rsquo;s DLCT, and was ranked highest by the Cosmos Institute.
+              Cohere Labs and at ML Collective&rsquo;s DLCT, and had the highest-ranked application in its Cosmos Institute review cycle.
             </p>
           </div>
           <ul className="rx-logos">
@@ -283,7 +286,7 @@ export default function Home() {
               <p>
                 A neural network is a black box while it trains, so compute is spent on parts nobody can see.{" "}
                 <b>OXIEDO</b> is working to open that black box so AI needs less compute. Its engine, ORMAS, finds its own broken
-                parts, repairs them mid-training and records every change with its cause. Raadh built it at 18, on one
+                parts, repairs them mid-training and records every change with its cause. Raadh built it at 17 and 18, on one
                 graphics card he paid for himself. Its mathematics passed double-blind review at DeepMath 2026, and IEEE
                 Transactions on Neural Networks and Learning Systems recruited him as a reviewer. In December 2026 he
                 joined Foresight Institute, founded in 1986, as a Technical Grant Advisor for its AI safety and science
@@ -296,7 +299,7 @@ export default function Home() {
                 the DeepMath result, downloaded more than 1,700 times.
               </p>
               <p>
-                Through OXIEDO he is building ORMAS so that neural network training spends its compute only where the
+                Through OXIEDO he is building ORMAS so that neural network training aims to spend compute only where the
                 network is learning.
               </p>
             </div>
@@ -328,7 +331,7 @@ export default function Home() {
             </div>
             <div className="rx-fig" role="listitem">
               <div className="rx-fig-v">2026</div>
-              <div className="rx-fig-k">Foresight Institute grant advisor; three sole-authored papers, including DeepMath; reviewer for IEEE TNNLS, NeurIPS and AAAI</div>
+              <div className="rx-fig-k">Foresight Institute grant advisor; four sole-authored papers, including DeepMath; reviewer for IEEE TNNLS, NeurIPS and AAAI</div>
             </div>
           </div>
         </div>
@@ -341,7 +344,7 @@ export default function Home() {
 
           <article className={recording ? "rx-dm-card has-video" : "rx-dm-card"}>
             <div className="rx-dm-main">
-              <p className="rx-dm-k"><span className="dot" aria-hidden="true" /> Invited talk · Cohere Labs · Toronto</p>
+              <p className="rx-dm-k"><span className="dot" aria-hidden="true" /> Invited talk · Cohere Labs · Online</p>
               <h3>
                 When the update is not a gradient: an invited talk at <em>Cohere&nbsp;Labs.</em>
               </h3>
@@ -510,6 +513,7 @@ export default function Home() {
                       <a className="ux-talk-go" href={t.href} {...ext(t.href)}>{t.hrefLabel} <Arrow /></a>
                       {t.recording && <a className="ux-talk-go" href={t.recording} target="_blank" rel="noreferrer">Watch the talk <Arrow /></a>}
                       {t.slides && <a className="ux-talk-go" href={t.slides} target="_blank" rel="noreferrer">Slides (PDF) <Arrow /></a>}
+                      {t.article && <Link className="ux-talk-go" to={t.article}>Article <Arrow /></Link>}
                     </div>
                   </div>
                 </article>
@@ -577,7 +581,7 @@ export default function Home() {
           </p>
           <div className="rx-work-pair ux-prior-grid">
             <article className="rx-work-card">
-              <div className="k">System · 2023–2026</div>
+              <div className="k">System · 2023–2025</div>
               <div className="rx-work-num">40,933<small>lines</small></div>
               <h3>OXIMO</h3>
               <p>
@@ -617,17 +621,17 @@ export default function Home() {
           <h2 className="rx-label">Contact <small>{SHOW_INVESTMENT ? "Research · press · investors" : "Research · press"}</small></h2>
           <div className="rx-grid">
             <div className="rx-cell">
-              <h4>Email</h4>
+              <h3 className="rx-cell-h">Email</h3>
               <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
               <p>Replies usually within one working day. Questions and opportunities are always welcome.</p>
             </div>
             <div className="rx-cell">
-              <h4>Call</h4>
+              <h3 className="rx-cell-h">Call</h3>
               <p><a href={links.calendly} target="_blank" rel="noreferrer">Book a 30-minute call</a></p>
               {SHOW_INVESTMENT && <p><a href={links.invest} target="_blank" rel="noreferrer">oxiedo.com/invest</a> · <a href={links.deck} target="_blank" rel="noreferrer">Investor deck (PDF)</a></p>}
             </div>
             <div className="rx-cell">
-              <h4>Profiles</h4>
+              <h3 className="rx-cell-h">Profiles</h3>
               <p>
                 <a href={links.orcid} target="_blank" rel="noreferrer">ORCID</a> ·{" "}
                 <a href={links.github} target="_blank" rel="noreferrer">GitHub</a> ·{" "}

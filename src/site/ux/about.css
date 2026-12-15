@@ -605,3 +605,13 @@ body:has(.ux-about) { overflow-x: clip !important; overflow-y: visible !importan
 @media (min-width: 721px) {
   .ux-about .wi-tl-pts.is-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 }
+
+/* ── Frequently asked: visible questions and answers (h3 + p) ───────── */
+.ux-about .ab-faq-list { display: grid; gap: 0; max-width: 860px; border-top: 1px solid var(--rx-line-soft); }
+.ux-about .ab-faq-item { padding: 22px 0; border-bottom: 1px solid var(--rx-line-soft); }
+.rx .ux-about .ab-faq-item h3 {
+  font-family: var(--rx-sans); font-size: 18px; font-weight: 700; line-height: 1.35;
+  letter-spacing: -0.005em; color: var(--rx-ink); margin: 0 0 8px;
+}
+.ux-about .ab-faq-item p { font-size: 16.5px; line-height: 1.7; color: var(--rx-ink-2); max-width: var(--ab-measure); margin: 0; }
+.rx .ux-about .ab-faq-item a { color: var(--rx-teal-2); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }

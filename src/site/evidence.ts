@@ -184,13 +184,14 @@ export const groups: Group[] = [
       { claim: "Iliad Intensive: online pilot (14–18 December 2026)", detail: "Invited by Iliad, which runs month-long intensives in the mathematics of AI alignment, to the online pilot of the Iliad Intensive, run with Lens Academy. Correspondence.", status: "On request" },
       { claim: "Invited talk, Cohere Labs (2 November 2026)", detail: "Public event page from Cohere Labs listing him as speaker for \"When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training\".", source: [{ label: "Recording (Cohere on YouTube)", href: links.cohereRecording }, { label: "Event page (Luma)", href: links.cohereTalk }, { label: "Slides (PDF)", href: links.cohereSlides }], status: "Public record" },
       { claim: "Cohere Labs research community: invited member", detail: "Invitation from Cohere Labs, which described ORMAS as showing \"remarkable initiative in ML safety and auditability\".", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
-      { claim: "IARCO 2026: finalist; ranked 24th of 145 in the Junior division", detail: "International Academic Research Competition 2026, for the research proposal \"Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs\". Score 147. The competition drew about 500 participants from 60 countries.", source: [{ label: "IARCO 2026 results", href: links.iarco }, { label: "IARCO 2026 finalist list", href: "https://iarco.org/2026-finalists" }], status: "Public record" },
+      { claim: "IARCO 2026: finalist (presented online); ranked 24th of 145 in the Junior division", detail: "International Academic Research Competition 2026, for the research proposal \"Can a Machine's Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs\". Score 147. The competition drew about 500 participants from 60 countries.", source: [{ label: "IARCO 2026 results", href: links.iarco }, { label: "IARCO 2026 finalist list", href: "https://iarco.org/2026-finalists" }], status: "Public record" },
       { claim: "Cosmos Institute: highest-ranked application in its 2026 review cycle", detail: "Correspondence from Cosmos Institute, which invited the work to its technical track.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "Freshmango: offered a place in the accelerator", detail: "Offer correspondence from Freshmango.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "The Bridge by Entrepreneur First (San Francisco): finalist", detail: "Reached the final round after a first-round interview with Entrepreneur First in London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
       { claim: "The Residency (San Francisco): final round", detail: "The Residency, a three-month residency in San Francisco for deep-tech founders and researchers, took him through its final round in November 2026. Correspondence.", status: "On request" },
       { claim: "Lightcone Research Fellowship (UC Berkeley BIDS and CNRS, backed by Eric and Wendy Schmidt): shortlisted", detail: "Shortlisted from more than 350 applicants for fewer than 10 places, and invited to keep collaborating on the project. Correspondence.", status: "On request" },
-      { claim: "Onstage W26: invited to the pre-pitch event", detail: "Invitation to the pre-pitch event in Central London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" },
+      // Investment content: shown only when SHOW_INVESTMENT is true (data.ts).
+      ...(SHOW_INVESTMENT ? [{ claim: "Onstage W26: invited to the pre-pitch event", detail: "Invitation to the pre-pitch event in Central London.", source: [{ label: "Announcements on X (@Raad_X_)", href: links.x }], status: "On request" as const }] : []),
       { claim: "FIAP (São Paulo, Brazil): member", detail: "FIAP sponsored his place in MIT Open Learning's Universal AI program.", status: "On request" },
     ],
   },
@@ -199,7 +200,7 @@ export const groups: Group[] = [
     title: "Education",
     rows: [
       {
-        claim: "Seven MIT Open Learning (MITx) programmes completed",
+        claim: "Seven MIT Open Learning (MITx) programs completed",
         detail: "Shared MITx Online records. MITx Online sometimes fails to load shared records; certificates are available on request.",
         source: [
           { label: "Universal AI Foundational Models", href: MITX + "776b490f-67be-46a2-8ddc-86d3b86bb9c0/" },

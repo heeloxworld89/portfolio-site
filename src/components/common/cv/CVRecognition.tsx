@@ -1,5 +1,6 @@
 import Icon from '@/components/common/Icon';
 import CVSection from './CVSection';
+import { SHOW_INVESTMENT } from '@/site/data';
 export default function CVRecognition() {
   return (
     <CVSection
@@ -48,7 +49,7 @@ export default function CVRecognition() {
               <b>Cosmos Institute:</b> the highest-ranked application in its review cycle.
             </li>
             <li>
-              <b>IARCO 2026:</b> finalist, ranked 24th of 145 in the Junior division.
+              <b>IARCO 2026:</b> finalist; presented his research proposal online; ranked 24th of 145 in the Junior division.
             </li>
           </ul>
         </div>
@@ -609,7 +610,7 @@ export default function CVRecognition() {
               <span className="rec-week-mark is-type">DeepMath 2026</span>
               <span className="rec-week-mark is-type">The Ohio State University</span>
               <span className="rec-week-mark is-wide is-bright">
-                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" />
+                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" width="118" height="20" loading="lazy" decoding="async" />
               </span>
               <span className="rec-week-mark is-type">NeurIPS 2026</span>
             </div>
@@ -622,7 +623,7 @@ export default function CVRecognition() {
               h: 'Online',
               who: 'Iliad Intensive \u00b7 online pilot',
               what: <><strong>Invited to the online pilot</strong> of Iliad&apos;s intensive in the mathematics of AI alignment, run with Lens Academy.</>,
-              pill: 'Upcoming',
+              pill: 'Attending',
               now: true,
             },
             {
@@ -683,7 +684,7 @@ export default function CVRecognition() {
             },
             {
               d: '2 Nov',
-              h: 'Toronto',
+              h: 'Online',
               who: 'Cohere Labs \u00b7 Invited talk',
               what: <><strong>When the Update Is Not a Gradient</strong>: input-to-state stability of self-repairing neural network training.</>,
               pill: 'Presented',
@@ -776,7 +777,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/neurips.svg" alt="NeurIPS" />
+                <img src="/assets/images/logos/neurips.svg" alt="NeurIPS" width="60" height="27" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">2026</span>
             </div>
@@ -868,7 +869,7 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/cosmos-institute.svg" alt="Cosmos Institute" />
+                <img src="/assets/images/logos/cosmos-institute.svg" alt="Cosmos Institute" width="174" height="43" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Jul 2026</span>
             </div>
@@ -927,17 +928,25 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/freshmango.png" alt="Freshmango" />
+                <img src="/assets/images/logos/freshmango.png" alt="Freshmango" width="1198" height="189" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Sep 2026</span>
             </div>
             <div className="rec-tag">Freshmango &middot; Accelerator &middot; Offer</div>
             <h3 className="rec-name">Offered a Place in the Freshmango Accelerator</h3>
+            {/* Investment content: the programme terms show only when SHOW_INVESTMENT is true (data.ts). */}
+            {SHOW_INVESTMENT ? (
             <p className="rec-body">
               On 22 September Freshmango offered OXIEDO a place in its equity-free programme, with access to a{' '}
               <strong>5,000-founder network</strong>, <strong>$4M in AI credits</strong> and introductions across{' '}
               <strong>160 venture funds</strong>.
             </p>
+            ) : (
+            <p className="rec-body">
+              On 22 September Freshmango offered OXIEDO a place in its accelerator.
+            </p>
+            )}
+            {SHOW_INVESTMENT && (
             <div className="rec-stats">
               <div className="rec-stat">
                 <span className="rec-stat-val">0%</span>
@@ -952,6 +961,7 @@ export default function CVRecognition() {
                 <span className="rec-stat-lbl">Venture funds</span>
               </div>
             </div>
+            )}
           </div>
 
           {/* The Residency — final round */}
@@ -990,11 +1000,11 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-ink">
-                <img src="/assets/images/logos/iarco.png" alt="IARCO — International Academic Research Competition" />
+                <img src="/assets/images/logos/iarco-424.webp" alt="IARCO — International Academic Research Competition" width="424" height="123" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Sep 2026</span>
             </div>
-            <div className="rec-tag">IARCO 2026 &middot; International Academic Research Competition &middot; Finalist</div>
+            <div className="rec-tag">IARCO 2026 &middot; International Academic Research Competition &middot; Finalist &middot; Presented online</div>
             <h3 className="rec-name">Finalist, IARCO 2026: Ranked 24th of 145</h3>
             <p className="rec-body">
               The International Academic Research Competition drew <strong>about 500 participants from 60
@@ -1024,11 +1034,11 @@ export default function CVRecognition() {
           <div className="rec-card">
             <div className="rec-logo-row">
               <div className="rec-logo-chip on-white">
-                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" />
+                <img src="/assets/images/logos/cohere.svg" alt="Cohere Labs" width="118" height="20" loading="lazy" decoding="async" />
               </div>
               <span className="rec-date">Nov 2026</span>
             </div>
-            <div className="rec-tag">Cohere Labs &middot; Toronto &middot; Invited talk</div>
+            <div className="rec-tag">Cohere Labs &middot; Online &middot; Invited talk</div>
             <h3 className="rec-name">Invited Talk, Cohere Labs</h3>
             <p className="rec-body">
               Cohere Labs is the research lab of <strong>Cohere</strong> in Toronto. In September it invited Raadh into
@@ -1058,7 +1068,7 @@ export default function CVRecognition() {
         <div className="rec-card rec-secondary">
           <div className="rec-logo-row">
             <div className="rec-logo-chip on-dark">
-              <img src="/assets/images/logos/entrepreneur-first.svg" alt="Entrepreneur First" />
+              <img src="/assets/images/logos/entrepreneur-first.svg" alt="Entrepreneur First" width="300" height="21" loading="lazy" decoding="async" />
             </div>
             <span className="rec-date">Aug 2026</span>
           </div>
@@ -1109,7 +1119,7 @@ export default function CVRecognition() {
         <div className="rec-status">
           <div className="rec-status-head">
             <span className="rec-status-logo">
-              <img src="/assets/images/logos/the-bridge.png" alt="The Bridge" />
+              <img src="/assets/images/logos/the-bridge.png" alt="The Bridge" width="358" height="79" loading="lazy" decoding="async" />
             </span>
             <span className="rec-status-meta">
               <span className="rec-status-k">Entrepreneur First</span>
@@ -1154,7 +1164,7 @@ export default function CVRecognition() {
             Learning: Classics and Trends.
           </p>
           <p className="rec-verdict-body">
-            <strong>Independent assessment.</strong> The Cosmos Institute ranked the work highest in its cycle and
+            <strong>Independent assessment.</strong> His application was the highest-ranked in its Cosmos Institute review cycle, and
             IARCO ranked his proposal 24th of 145.
           </p>
         </div>

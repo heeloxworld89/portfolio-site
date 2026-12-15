@@ -1,0 +1,10 @@
+// The leftover template theme, cut down to what the site renders.
+// Not imported, since no rendered page or UI state and no class name in src
+// uses them: swiper.css, odometer.css, animate.min.css, and the template
+// partials commented out in style.scss. bootstrap.used.css is bootstrap.min.css (kept beside it)
+// minus the rules whose classes appear on no page and nowhere in src.
+@import "../css/vendor/bootstrap.used.css";
+
+// custom css
+@import "./style.scss";
+@import "./custom.scss";

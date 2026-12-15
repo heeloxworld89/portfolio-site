@@ -99,15 +99,29 @@ export default defineConfig(({ isSsrBuild }) => ({
     }),
   ],
   build: {
+    // dist/.vite/manifest.json: scripts/prerender.mjs reads it to link each
+    // page's own CSS and JS chunks in that page's HTML (and then deletes it).
+    manifest: !isSsrBuild,
     rollupOptions: {
       output: isSsrBuild ? {} : {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-charts': ['recharts'],
-          'vendor-katex': ['katex', 'react-katex'],
-          'vendor-bootstrap': ['bootstrap'],
-          'vendor-swiper': ['swiper'],
-          'vendor-particles': ['@tsparticles/react', '@tsparticles/slim'],
+        // Function form: the object form also pulls each listed package's
+        // dependencies into its chunk, which put clsx (shared by
+        // react-toastify in the entry and by recharts) into vendor-charts and
+        // made every page import and preload the whole charting library.
+        // Rollup still adds an unlisted dependency of a listed package to
+        // that package's chunk, so clsx is listed with React explicitly.
+        manualChunks(id: string) {
+          const m = id.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//);
+          if (!m) return undefined;
+          const pkg = m[1];
+          if (["react", "react-dom", "react-router", "react-router-dom", "scheduler", "cookie", "set-cookie-parser", "clsx"].includes(pkg)) return "vendor-react";
+          if (pkg === "recharts" || pkg === "victory-vendor" || pkg.startsWith("d3-") || pkg.startsWith("@reduxjs/") ||
+              ["redux", "react-redux", "redux-thunk", "reselect", "immer", "es-toolkit", "decimal.js-light", "eventemitter3", "internmap", "tiny-invariant", "use-sync-external-store"].includes(pkg)) return "vendor-charts";
+          if (pkg === "katex" || pkg === "react-katex") return "vendor-katex";
+          if (pkg === "bootstrap" || pkg === "@popperjs/core") return "vendor-bootstrap";
+          if (pkg === "swiper") return "vendor-swiper";
+          if (pkg.startsWith("@tsparticles/")) return "vendor-particles";
+          return undefined;
         },
       },
     },

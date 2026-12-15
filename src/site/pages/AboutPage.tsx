@@ -6,7 +6,7 @@ import CVEducation from "@/components/common/cv/CVEducation";
 import CVClosingAsk from "@/components/common/cv/CVClosingAsk";
 import SiteLayout from "../SiteLayout";
 import KeyFacts from "../KeyFacts";
-import { links } from "../data";
+import { faq, links } from "../data";
 import "../ux/about.css";
 
 const toc = [
@@ -14,6 +14,7 @@ const toc = [
   { id: "who-i-am", label: "Who he is" },
   { id: "statement", label: "Statement" },
   { id: "education", label: "Education" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -43,6 +44,17 @@ function useActiveSection(ids: string[]) {
 
 const tocIds = toc.map((t) => t.id);
 
+/** FAQ answers are plain text; turn the URLs in them into links. */
+function linkify(text: string) {
+  return text.split(/(https?:\/\/[^\s]+?)(?=[.,;]?(?:\s|$))/).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a key={i} href={part} target="_blank" rel="noreferrer">{part.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function AboutPage() {
   const active = useActiveSection(tocIds);
   // On narrow screens the list scrolls sideways: keep the current item visible.
@@ -61,7 +73,7 @@ export default function AboutPage() {
         <section className="rx-page-head">
           <div className="rx-field is-hero" aria-hidden="true" />
           <div className="rx-wrap" style={{ position: "relative" }}>
-            <h2 className="rx-label">About</h2>
+            <p className="rx-label">About</p>
             <h1>Rokib Al Dhin Raadh, 18: AI researcher and founder of OXIEDO.</h1>
             <p>Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, and is a Technical Grant Advisor at Foresight Institute.</p>
           </div>
@@ -71,6 +83,7 @@ export default function AboutPage() {
         <div className="rx-wrap ab-glance">
           <KeyFacts
             items={[
+              { k: "Name", v: "Rokib Al Dhin Raadh. Also written Rokib Raadh or Raadh; R. A. D. Raadh in citations; handle Raad." },
               { k: "Age and location", v: "18 years old, from Dhaka, Bangladesh." },
               { k: "Roles", v: "AI researcher; founder and CEO of OXIEDO; Technical Grant Advisor at Foresight Institute; inventor of ORMAS, a self-repairing neural network." },
               {
@@ -103,7 +116,7 @@ export default function AboutPage() {
               },
               {
                 k: "Recognition",
-                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist, 24th of 145 (Junior division); final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
+                v: <>Highest-ranked application in the Cosmos Institute 2026 review cycle; IARCO 2026 finalist (presented online), 24th of 145 (Junior division); final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Education",
@@ -141,6 +154,24 @@ export default function AboutPage() {
             <CVWhoIAm />
             <CVOriginStatement />
             <CVEducation />
+            <section className="row mb--50 ab-faq" id="faq" aria-labelledby="faq-h">
+              <div className="col-12">
+                <div className="sx-head">
+                  <h2 className="sx-title" id="faq-h">Frequently asked</h2>
+                </div>
+                <div className="ab-faq-list">
+                  {faq.map((f) => (
+                    <div className="ab-faq-item" key={f.q}>
+                      <h3>{f.q}</h3>
+                      <p>{linkify(f.a)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="col-12">
+                <hr className="my-5" style={{ borderColor: "rgba(var(--pf-ink-rgb), 0.05)" }} />
+              </div>
+            </section>
             <CVClosingAsk />
           </div>
         </div>

@@ -1,5 +1,4 @@
-import "../public/assets/scss/main.scss";
-import "odometer/themes/odometer-theme-default.css";
+import "./styles/theme/scss/main.scss";
 import "react-toastify/dist/ReactToastify.css";
 // In the entry bundle (not a lazy chunk) so the prerendered HTML is styled on first paint.
 import "./site/site.css";
@@ -38,6 +37,8 @@ const DeepMathPage = lazyPage(() => import("./site/pages/DeepMathPage"));
 const DeadChannelsPage = lazyPage(() => import("./site/pages/DeadChannelsPage"));
 const ArticlesPage = lazyPage(() => import("./site/pages/ArticlesPage"));
 const LunarFirePage = lazyPage(() => import("./site/pages/LunarFirePage"));
+const ManifestoPage = lazyPage(() => import("./site/pages/ManifestoPage"));
+const NotFoundPage = lazyPage(() => import("./site/pages/NotFoundPage"));
 
 import ScrollTopBehaviour from "./components/common/ScrollToTopBehaviour";
 import GlobaleffectProvider from "./components/common/GlobaleffectProvider";
@@ -98,9 +99,10 @@ function App() {
               <Route path="/evidence" element={<EvidencePage />} />
               <Route path="/deepmath" element={<DeepMathPage />} />
               <Route path="/dead-channels" element={<DeadChannelsPage />} />
+              <Route path="/manifesto" element={<ManifestoPage />} />
               <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/lunar-fire-safety" element={<LunarFirePage />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </ModalUIProvider>
         </Suspense>

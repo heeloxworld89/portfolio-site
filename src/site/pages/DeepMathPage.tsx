@@ -53,7 +53,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
   },
   {
     q: "You zeroed the layers yourself. Does this happen in real models?",
-    a: <>The lesion is a controlled test, so exact zeros are by construction. Scanning 22 released torchvision ImageNet models, I find channels decayed to about zero (filter or BatchNorm scale below 10<sup>−5</sup> of the layer median, shift ≤&nbsp;0) in 19 of the 21 that use BatchNorm&nbsp;→&nbsp;ReLU. They are not exactly zero, so the theorem does not certify them. On 64 real images (CIFAR-10 test images upscaled to 224&nbsp;px) they output exactly 0 in ResNet-18, VGG-19-BN and MnasNet, and removing them from VGG-19-BN cuts compute by 18.6% with identical top-1 answers. Shrinking BatchNorm scales is also a known pruning technique (network slimming); the point is that one command finds them. <a href="https://oxiedo.github.io/ormas-monitor/results/" target="_blank" rel="noreferrer">Full results</a></>,
+    a: <>The lesion is a controlled test, so exact zeros are by construction. Scanning 22 released torchvision ImageNet models, I find channels decayed to about zero (filter or BatchNorm scale below 10<sup>−5</sup> of the layer median, shift ≤&nbsp;0) in 19 of the 21 that use BatchNorm&nbsp;→&nbsp;ReLU. They are not exactly zero, so the theorem does not certify them. On 10,000 ImageNetV2 photos, VGG-19-BN&apos;s 292 flagged channels output exactly 0; removing them cuts compute 18.6% with identical answers (see <a href="/dead-channels">/dead-channels</a>). Shrinking BatchNorm scales is also a known pruning technique (network slimming); the point is that one command finds them. <a href="https://oxiedo.github.io/ormas-monitor/results/" target="_blank" rel="noreferrer">Full results</a></>,
   },
   {
     q: "With no repair, γ is still 2βM/α. Why doesn't training converge to θ*?",
@@ -127,9 +127,9 @@ export default function DeepMathPage() {
       <section className="rx-page-head ux-dm-head">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
-          <h2 className="rx-label">DeepMath 2026 · Poster · Sole author</h2>
+          <p className="rx-label">DeepMath 2026 · Poster · Sole author</p>
           <h1>
-            Self-Repair as a Bounded Disturbance.
+            Self-Repair as a Bounded Disturbance.{" "}
             <span className="dmp-sub">Input-to-State Stability of Neural Network Training Dynamics</span>
           </h1>
           <p className="uxr-head-lead">
@@ -200,7 +200,7 @@ export default function DeepMathPage() {
 
             {/* ── From the author: for readers who scanned the printed poster ── */}
             <section id="dm-note" aria-labelledby="dm-note-h">
-              <h3 className="uxr-kicker">From the author</h3>
+              <p className="uxr-kicker">From the author</p>
               <h3 className="uxr-h" id="dm-note-h">Thanks for scanning.</h3>
               <p className="uxr-p">
                 I wrote this paper on my own, outside any lab, and it was accepted after double-blind review. I couldn&apos;t

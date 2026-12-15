@@ -17,7 +17,7 @@ const RUN_STD = "M30.0 60.5 L31.4 60.5 L32.7 47.8 L34.1 43.2 L35.5 41.2 L36.9 40
 function DeepMath() {
   return (
     <svg viewBox="0 0 320 200" role="img" aria-labelledby="pt-dm-t">
-      <title id="pt-dm-t">Test accuracy over 200 epochs: after two layers are zeroed at epoch 100, ORMAS recovers to 80.3% while standard training stays at 10.00%.</title>
+      <title id="pt-dm-t">Test accuracy over 200 epochs: after two layers are zeroed at epoch 100, ORMAS recovers to 80.3% while standard training stays at 10.0%.</title>
       <g className="pt-axis">
         <line x1="30" y1="170" x2="304" y2="170" />
         <line x1="30" y1="16" x2="30" y2="170" />
@@ -33,7 +33,7 @@ function DeepMath() {
       <path className="pt-line pt-gray pt-draw" style={d(0)} d={RUN_STD} pathLength={1} />
       <path className="pt-line pt-teal pt-draw" style={d(0)} d={RUN_ORMAS} pathLength={1} />
       <text className="pt-val pt-tealtxt pt-fade" style={d(2.1)} x="302" y="26.6" textAnchor="end">80.3%</text>
-      <text className="pt-val pt-graytxt pt-fade" style={d(2.1)} x="302" y="147.9" textAnchor="end">10.00%</text>
+      <text className="pt-val pt-graytxt pt-fade" style={d(2.1)} x="302" y="147.9" textAnchor="end">10.0%</text>
     </svg>
   );
 }

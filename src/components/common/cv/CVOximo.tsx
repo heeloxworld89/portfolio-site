@@ -24,7 +24,7 @@ export default function CVOximo() {
       id="oximo"
       phase="before"
       eyebrow="OXIMO · 2023–2025"
-      title="OXIMO: a 40,933-line multi-agent operating system that ran a live company for a year."
+      title="OXIMO: a 40,933-line multi-agent operating system that was tested for twelve months on a live company."
       lead={
         <>
           OXIMO is the multi-agent operating system Raadh built alone after five ventures showed him the same

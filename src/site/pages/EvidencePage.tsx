@@ -20,7 +20,7 @@ export default function EvidencePage() {
         <section className="rx-page-head">
           <div className="rx-field is-hero" aria-hidden="true" />
           <div className="rx-wrap" style={{ position: "relative" }}>
-            <h2 className="rx-label">Evidence</h2>
+            <p className="rx-label">Evidence</p>
             <h1>Every claim on this site, with where to check it.</h1>
             <p className="ev-lead">
               This page lists each claim made on raadh.me about Rokib Al Dhin Raadh and its source: {publicCount} of {total}{" "}

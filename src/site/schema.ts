@@ -3,12 +3,14 @@
 // recognition, each pointing at an independent source (DOI, ORCID, conference
 // site, code archive, course record) so search engines and AI systems can
 // corroborate every claim instead of taking the site's word for it.
-import { SHOW_INVESTMENT, articles, links, pages } from "./data";
+import { SHOW_INVESTMENT, articles, faq, links, pages } from "./data";
 
 const SITE = "https://www.raadh.me";
-// Full ISO 8601 timestamp of this build; Google rejects a bare date here.
-const BUILT_AT = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
-const id = (frag: string) => `${SITE}/#${frag}`;
+// Most entities live under the home page's IRI (https://www.raadh.me/#key);
+// an entity that is the main content of its own page gets that page's IRI.
+// The manifesto's original is on oxiedo.com, so it keeps that IRI here and there.
+const OWN_IRI: Record<string, string> = { "dead-channels": `${SITE}/dead-channels#article`, manifesto: "https://oxiedo.com/manifesto#manifesto" };
+const id = (frag: string) => OWN_IRI[frag] ?? `${SITE}/#${frag}`;
 const ref = (frag: string) => ({ "@id": id(frag) });
 // The entity definition: a complete answer to "Who is Rokib Al Dhin Raadh?"
 // that survives being quoted on its own. The first sentence is the fact
@@ -17,7 +19,7 @@ const ref = (frag: string) => ({ "@id": id(frag) });
 // Summary first: every other fact lives in its own structured property
 // (hasOccupation, award, memberOf, performerIn, the papers and the events).
 const DEFINITION =
-  "Rokib Al Dhin Raadh is an 18-year-old AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and is a Technical Grant Advisor at Foresight Institute.";
+  "Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh, and the founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute. He invented ORMAS, a self-repairing neural network, is the sole author of a peer-reviewed paper on its stability, accepted after double-blind review at DeepMath 2026, and is a Technical Grant Advisor at Foresight Institute.";
 const wiki = (name: string, slug: string) => ({ "@type": "Thing", name, sameAs: `https://en.wikipedia.org/wiki/${slug}` });
 const osu = {
   "@type": "Place",
@@ -32,15 +34,15 @@ const person = {
   name: "Rokib Al Dhin Raadh",
   givenName: "Rokib Al Dhin",
   familyName: "Raadh",
-  alternateName: ["Raadh", "Rokib Raadh", "R. A. D. Raadh"],
+  alternateName: ["Rokib Raadh", "Raadh", "R. A. D. Raadh", "Rokib Al-Dhin Raadh", "Rokib Aldhin Raadh", "Raad"],
   url: `${SITE}/`,
   image: {
     "@type": "ImageObject",
-    url: `${SITE}/assets/images/banner/header-left-user.jpg`,
+    url: `${SITE}/assets/images/portrait.webp`,
     caption: "Rokib Al Dhin Raadh",
   },
   description: DEFINITION,
-  disambiguatingDescription: "AI researcher, 18, from Dhaka, Bangladesh: founder and CEO of OXIEDO, Technical Grant Advisor at Foresight Institute, founder of Black Bloxie LTD (England and Wales), and inventor of the ORMAS self-repairing neural network.",
+  disambiguatingDescription: "AI researcher, 18 (as of December 2026), from Dhaka, Bangladesh: founder and CEO of OXIEDO, Technical Grant Advisor at Foresight Institute, and inventor of the ORMAS self-repairing neural network; earlier founded Black Bloxie LTD (prior work).",
   jobTitle: "AI Researcher; Founder & CEO, OXIEDO; Technical Grant Advisor, Foresight Institute",
   hasOccupation: [
     {
@@ -51,7 +53,7 @@ const person = {
     {
       "@type": "Occupation",
       name: "Founder & Chief Executive Officer",
-      description: "Founder and CEO of OXIEDO, which is working to open the black box of neural network training so AI needs less compute; earlier, founder of Black Bloxie LTD (England and Wales).",
+      description: "Founder and CEO of OXIEDO (founded August 2026), which is working to open the black box of neural network training so AI needs less compute; earlier founded Black Bloxie LTD (prior work).",
     },
     {
       "@type": "Occupation",
@@ -61,14 +63,27 @@ const person = {
     {
       "@type": "Occupation",
       name: "Independent AI researcher",
-      description: "Sole author of three papers in 2026: the DeepMath 2026 stability paper; a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and, as a side project, a paper on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
+      description: "Sole author of four papers in 2026: the ORMAS preprint (1 August 2026); the DeepMath 2026 stability paper (peer-reviewed); a follow-up proving which resets can revive a dead BatchNorm–ReLU unit (20 November 2026, under review); and, as a side project, a paper on a fire-safety problem in NASA's plans for the Moon (22 November 2026). Author of ormas-monitor, an open-source PyTorch training monitor downloaded more than 1,700 times.",
     },
   ],
   // Invited talks: Cohere Labs (2 Nov 2026) and DLCT (4 Dec 2026), both given.
   performerIn: [ref("cohere-labs-talk-2026"), ref("dlct-talk-2026")],
+  // schema.org Role pattern: each OrganizationRole stands in for the
+  // organization and carries the role's name and dates.
   worksFor: [
-    ref("oxiedo"),
-    { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Founder & Chief Executive Officer",
+      startDate: "2026-08",
+      worksFor: ref("oxiedo"),
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Technical Grant Advisor",
+      startDate: "2026-12",
+      description: "Technical Grant Advisor for Foresight Institute's AI for Science & Safety grants.",
+      worksFor: { "@type": "Organization", name: "Foresight Institute", url: "https://foresight.org/", foundingDate: "1986", sameAs: "https://en.wikipedia.org/wiki/Foresight_Institute" },
+    },
   ],
   homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" } },
   nationality: { "@type": "Country", name: "Bangladesh" },
@@ -88,7 +103,7 @@ const person = {
     wiki("Batch normalization", "Batch_normalization"),
     wiki("Fire safety", "Fire_safety"),
     "Self-repairing neural networks",
-    "Auditable AI training",
+    "Transparent neural network training",
     "Mathematical theory of deep learning",
     "Dead neurons and resets in neural network training",
     "Spacecraft fire safety",
@@ -96,10 +111,11 @@ const person = {
   ],
   award: [
     "DeepMath 2026: sole-authored paper accepted after double-blind review (poster), Conference on the Mathematical Theory of Deep Neural Networks, The Ohio State University",
-    "IARCO 2026: finalist, ranked 24th of 145 in the Junior division, International Academic Research Competition (about 500 participants from 60 countries)",
+    "IARCO 2026: finalist (presented the research proposal online), ranked 24th of 145 in the Junior division, International Academic Research Competition (about 500 participants from 60 countries)",
     "Cosmos Institute: highest-ranked application in its 2026 review cycle, invited to the technical track",
     "The Bridge by Entrepreneur First, San Francisco: finalist (2026)",
-    "Freshmango accelerator: offered OXIEDO a place (2026)",
+    "The Residency, San Francisco: final round (November 2026)",
+    "Lightcone Research Fellowship (UC Berkeley BIDS and CNRS): shortlisted (2026)",
     "Iliad Intensive: invited to the online pilot, run with Lens Academy (14–18 December 2026)",
   ],
   memberOf: [
@@ -125,6 +141,7 @@ const person = {
       "@type": "OrganizationRole",
       roleName: "Reviewer",
       startDate: "2026-09",
+      endDate: "2026-12-12",
       description: "Reviewed submissions on mechanistic interpretability, attribution, model auditing and post-deployment monitoring for the workshop, held at the Palais des Congrès de Paris on 12 December 2026. The workshop lists him among its reviewers.",
       memberOf: { "@type": "Organization", name: "NeurIPS 2026 Workshop on Trustworthy AI for Good", url: links.neurips },
     },
@@ -133,7 +150,7 @@ const person = {
       roleName: "Reviewer",
       startDate: "2026-11",
       description: "Recruited at 18 by Associate Editor Prof. Jindong Wang (William & Mary) as a reviewer for IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), before starting university and with no institutional affiliation. He is reviewing a manuscript for the journal and has been added to its reviewer database.",
-      memberOf: { "@type": "Periodical", name: "IEEE Transactions on Neural Networks and Learning Systems", alternateName: ["IEEE TNNLS", "TNNLS"], url: "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems" },
+      memberOf: { "@type": "Organization", name: "IEEE Transactions on Neural Networks and Learning Systems", alternateName: ["IEEE TNNLS", "TNNLS"], url: "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems" },
     },
     {
       "@type": "OrganizationRole",
@@ -170,7 +187,7 @@ const person = {
   identifier: [
     { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0003-1178-5296", url: links.orcid },
   ],
-  sameAs: [links.orcid, links.github, links.x, links.substack, links.youtube],
+  sameAs: [links.orcid, links.openreviewProfile, links.github, links.x, links.substack, links.youtube, "https://oxiedo.com/about#founder"],
 };
 
 const oxiedo = {
@@ -182,10 +199,13 @@ const oxiedo = {
   contactPoint: { "@type": "ContactPoint", contactType: "founder", name: "Rokib Al Dhin Raadh", email: links.founderEmail, url: SHOW_INVESTMENT ? links.invest : links.oxiedo },
   founder: ref("person"),
   employee: ref("person"),
+  // First conceived in 2023; founded in August 2026.
+  foundingDate: "2026-08",
+  logo: { "@type": "ImageObject", url: `${SITE}/assets/images/logos/oxiedo-logo.png`, width: 304, height: 304 },
   description:
-    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is working to open the black box of neural network training so AI needs less compute, using ORMAS, his self-repairing neural network, which shows ML teams which parts of a network are learning, failing or dead while it trains. The same transparency also opens regulated data to training.",
+    "OXIEDO is a deep-tech AI company founded by Rokib Al Dhin Raadh. It is working to open the black box of neural network training so AI needs less compute. ORMAS, his self-repairing neural network, is the first step: it shows ML teams which parts of a network are learning, failing or dead while it trains.",
   disambiguatingDescription:
-    "AI company whose mission is less compute, by making neural network training transparent with ORMAS.",
+    "AI company working to open the black box of neural network training so AI needs less compute, with ORMAS, the first step.",
   // OXIEDO is building ORMAS and has no customers, so there is no Offer here.
   knowsAbout: [
     "Neural network training",
@@ -194,7 +214,9 @@ const oxiedo = {
     "Dead-channel detection",
     "Self-repairing neural networks",
   ],
-  sameAs: [links.oxiedo],
+  award: ["Freshmango accelerator: offered OXIEDO a place (2026)"],
+  owns: ref("ormas-monitor"),
+  sameAs: [links.oxiedo, "https://github.com/Oxiedo"],
 };
 
 const blackBloxie = {
@@ -209,7 +231,7 @@ const blackBloxie = {
   identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: "16711223", url: "https://find-and-update.company-information.service.gov.uk/company/16711223" },
   sameAs: ["https://www.blackbloxie.com/pages/leadership", "https://find-and-update.company-information.service.gov.uk/company/16711223"],
   description:
-    "Black Bloxie LTD is a UK e-commerce company founded by Rokib Al Dhin Raadh and incorporated in England and Wales on 11 September 2025. It ran on the OXIMO multi-agent system for a twelve-month controlled field study; removing OXIMO cut output by 91%.",
+    "Prior work: Black Bloxie LTD, a UK e-commerce company founded by Rokib Al Dhin Raadh, incorporated in England and Wales on 11 September 2025. It ran on the OXIMO multi-agent system for a twelve-month controlled field study; removing OXIMO cut output by 91%.",
 };
 
 const deepmath = {
@@ -224,7 +246,7 @@ const deepmath = {
   location: osu,
   description:
     "Conference on the Mathematical Theory of Deep Neural Networks, in its eighth year, hosted in 2026 by The Ohio State University. Papers are accepted after double-blind review; 41 were accepted in 2026 (8 contributed talks and 33 posters).",
-  // The poster session that showed Raadh's paper, with the programme's detail.
+  // The poster session that showed Raadh's paper.
   subEvent: {
     "@type": "Event",
     name: "DeepMath 2026 poster session",
@@ -234,7 +256,7 @@ const deepmath = {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: osu,
     description:
-      "Poster session of DeepMath 2026. It included papers co-authored by René Vidal, Richard Baraniuk, Laura Balzano, Christos Thrampoulidis, Jonathan Keating, Ness Shroff, Aylin Yener and Zhihui Zhu, and paper 36 by Rokib Al Dhin Raadh, sole author.",
+      "Poster session of DeepMath 2026, where paper 36, by Rokib Al Dhin Raadh (sole author), was presented.",
     workFeatured: ref("deepmath-paper"),
   },
   // Invited speakers, as printed in the conference programme.
@@ -262,7 +284,6 @@ const cohereTalk = {
     "@type": "Organization",
     name: "Cohere Labs",
     url: "https://cohere.com/research",
-    address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "ON", addressCountry: "CA" },
   },
   performer: ref("person"),
   workFeatured: {
@@ -275,19 +296,22 @@ const cohereTalk = {
   description:
     "Invited talk by Rokib Al Dhin Raadh at Cohere Labs on the input-to-state stability of self-repairing neural network training: why training whose updates are not gradients still converges, and where the proof stops.",
   about: ref("deepmath-paper"),
-  // Recording on Cohere's YouTube channel.
-  recordedIn: {
-    "@type": "VideoObject",
-    name: "Rokib Al Dhin Raadh - When the Update Is Not a Gradient",
-    description:
-      "Recording of the invited talk by Rokib Al Dhin Raadh at Cohere Labs on the input-to-state stability of self-repairing neural network training.",
-    url: links.cohereRecording,
-    embedUrl: "https://www.youtube.com/embed/R75wEi3Ti-M",
-    // Published on Cohere's YouTube channel on 14 Nov 2026 (required by Google for video results).
-    uploadDate: "2026-11-14",
-    thumbnailUrl: `${SITE}${links.coherePoster}`,
-    publisher: { "@type": "Organization", name: "Cohere", url: "https://www.youtube.com/@CohereAI" },
-  },
+};
+
+// Recording on Cohere's YouTube channel. Only on the pages that show its
+// player (see VIDEO_ROUTES), attached to the talk as recordedIn.
+const cohereVideo = {
+  "@type": "VideoObject",
+  "@id": id("cohere-labs-talk-2026-video"),
+  name: "Rokib Al Dhin Raadh - When the Update Is Not a Gradient",
+  description:
+    "Recording of the invited talk by Rokib Al Dhin Raadh at Cohere Labs on the input-to-state stability of self-repairing neural network training.",
+  url: links.cohereRecording,
+  embedUrl: "https://www.youtube.com/embed/R75wEi3Ti-M",
+  // Published on Cohere's YouTube channel on 14 Nov 2026 (required by Google for video results).
+  uploadDate: "2026-11-14T00:00:00+00:00",
+  thumbnailUrl: `${SITE}${links.coherePoster}`,
+  publisher: { "@type": "Organization", name: "Cohere", url: "https://www.youtube.com/@CohereAI" },
 };
 
 // Given on 4 Dec 2026.
@@ -333,14 +357,13 @@ const deepmathPaper = {
   creativeWorkStatus: "Accepted (poster) after double-blind review, DeepMath 2026",
   keywords: ["Input-to-State Stability", "self-repairing neural networks", "training dynamics", "switched systems", "ORMAS"],
   // Summary first; the results are in `abstract`, the poster session (paper
-  // 36, other authors in the session) in the DeepMath event's subEvent.
+  // 36) in the DeepMath event's subEvent, which points back here (workFeatured).
   description:
-    "Local stability analysis of self-repairing neural network training by Rokib Al Dhin Raadh, sole author. Accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers; poster session 29 October 2026.",
+    "Local stability analysis of self-repairing neural network training by Rokib Al Dhin Raadh, sole author. Accepted after double-blind review at DeepMath 2026 (The Ohio State University), one of 41 accepted papers; presented at the poster session on 29 October 2026.",
   abstract:
     "Bounded repairs keep training within a computable radius of a local minimum (practical input-to-state stability), and per-channel-bounded repairs cannot reactivate a dead BatchNorm–ReLU channel, so self-repairing training is a switched system.",
   about: [wiki("Input-to-state stability", "Input-to-state_stability"), wiki("Deep learning", "Deep_learning")],
   isBasedOn: ref("ormas-preprint"),
-  subjectOf: ref("deepmath-2026"),
 };
 
 const ormasPreprint = {
@@ -413,14 +436,13 @@ const firePreprint = {
   abstract:
     "NASA's lunar habitats are planned at 34% oxygen and 8.2 psia, above most of NASA's material fire data. The paper proves an exact condition for when the oxygen partial-pressure rule of NASA-STD-6016C, exception (f), never licenses a failing atmosphere across a pressure interval: the secant slope of the limiting oxygen fraction against pressure must lie in [0, 1]. On NASA White Sands data for 22 materials the rule licenses no known failure, while reading by oxygen share alone licenses one on 38 of 44 upward pairs. It registers predictions for the FM2 lunar burn-down tests before any FM2 data were public.",
   about: [wiki("Fire safety", "Fire_safety"), wiki("Cabin pressurization", "Cabin_pressurization")],
-  isPartOf: ref("lunar-project"),
 };
 
 const lunarProject = {
   "@type": "ResearchProject",
   "@id": id("lunar-project"),
   name: "Lunar fire safety",
-  alternateName: "Solving a fire-safety problem in NASA's plans for the Moon",
+  alternateName: "An exact rule for a fire-safety question in NASA's plans for the Moon",
   url: `${SITE}/lunar-fire-safety`,
   founder: ref("person"),
   member: ref("person"),
@@ -446,17 +468,23 @@ const ormasCode = {
 };
 
 const ormasMonitor = {
-  "@type": "SoftwareSourceCode",
+  "@type": ["SoftwareSourceCode", "SoftwareApplication"],
   "@id": id("ormas-monitor"),
   name: "ormas-monitor",
   description:
     "Open training monitor for PyTorch: per-layer alarms, dead-channel certification based on the DeepMath 2026 result, optional repair and a tamper-evident training log. Downloaded more than 1,700 times on PyPI in its first five weeks (pepy.tech).",
-  url: links.monitor,
-  codeRepository: links.monitor,
+  url: "https://github.com/Oxiedo/ormas-monitor",
+  codeRepository: "https://github.com/Oxiedo/ormas-monitor",
+  sameAs: [links.monitor, links.monitorDocs],
   programmingLanguage: "Python",
   runtimePlatform: "PyTorch",
-  dateCreated: "2026-10-23",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Cross-platform",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  // Released on PyPI on 23 October 2026.
+  datePublished: "2026-10-23",
   author: ref("person"),
+  publisher: ref("oxiedo"),
   isBasedOn: ref("deepmath-paper"),
 };
 
@@ -490,6 +518,8 @@ const deadChannels = {
   headline: "VGG-19-BN spends 18.6% of its compute on channels that output zero",
   description: pages["/dead-channels"].description,
   author: ref("person"),
+  publisher: ref("person"),
+  mainEntityOfPage: { "@id": `${SITE}/dead-channels#webpage` },
   datePublished: "2026-11-05",
   url: `${SITE}/dead-channels`,
   image: `${SITE}${pages["/dead-channels"].image}`,
@@ -525,27 +555,94 @@ const website = {
 };
 
 type PageKey = keyof typeof pages;
-const pageMeta: Record<PageKey, { type: string; name: string; main: string; about: string[] }> = {
-  "/": { type: "ProfilePage", name: "Home", main: "person", about: ["person", "oxiedo"] },
-  "/research": { type: "WebPage", name: "Technology: ORMAS", main: "ormas-preprint", about: ["ormas-preprint", "deepmath-paper", "ormas-code", "ormas-monitor"] },
-  "/work": { type: "WebPage", name: "Company: OXIEDO", main: "oxiedo", about: ["oxiedo", "oximo", "black-bloxie"] },
-  "/about": { type: "AboutPage", name: "About", main: "person", about: ["person"] },
-  "/evidence": { type: "WebPage", name: "Evidence", main: "person", about: ["person", "ormas-preprint", "deepmath-paper", "oxiedo"] },
-  "/deepmath": { type: "WebPage", name: "DeepMath 2026 poster", main: "deepmath-paper", about: ["deepmath-paper", "deepmath-2026", "cohere-labs-talk-2026", "ormas-monitor"] },
-  "/articles": { type: "CollectionPage", name: "Articles", main: "articles", about: ["dead-channels"] },
-  "/dead-channels": { type: "WebPage", name: "VGG-19-BN spends 18.6% of its compute on channels that output zero", main: "dead-channels", about: ["dead-channels", "ormas-monitor", "deepmath-paper"] },
-  "/lunar-fire-safety": { type: "WebPage", name: "Lunar fire safety", main: "lunar-project", about: ["lunar-project", "fire-preprint"] },
+/** Per page: the page type, its breadcrumb trail (nav labels, see
+ *  SiteLayout.tsx), its main entity, what it is about, and what else it shows
+ *  (`mentions`). The page's graph holds the website, the page, the person,
+ *  OXIEDO, these entities and the entities they point at directly; any other
+ *  reference is a plain {"@id"} to an entity defined on the page that shows it. */
+type Crumb = [name: string, path: string];
+const pageMeta: Record<PageKey, { type: string; crumbs: Crumb[]; main: string; about: string[]; mentions?: string[] }> = {
+  "/": {
+    type: "ProfilePage", crumbs: [], main: "person", about: ["person", "oxiedo"],
+    mentions: ["ormas-preprint", "deepmath-paper", "resets-preprint", "fire-preprint", "deepmath-2026", "cohere-labs-talk-2026", "dlct-talk-2026", "ormas-monitor"],
+  },
+  "/research": { type: "WebPage", crumbs: [["Research", "/research"]], main: "ormas-preprint", about: ["ormas-preprint", "deepmath-paper", "ormas-code", "ormas-monitor"] },
+  "/work": { type: "WebPage", crumbs: [["Work", "/work"]], main: "oxiedo", about: ["oxiedo", "oximo", "black-bloxie"], mentions: ["oximo-report"] },
+  "/about": { type: "AboutPage", crumbs: [["About", "/about"]], main: "person", about: ["person"] },
+  "/evidence": { type: "WebPage", crumbs: [["Evidence", "/evidence"]], main: "person", about: ["person", "ormas-preprint", "deepmath-paper", "oxiedo"] },
+  "/deepmath": { type: "WebPage", crumbs: [["Research", "/research"], ["DeepMath 2026", "/deepmath"]], main: "deepmath-paper", about: ["deepmath-paper", "deepmath-2026", "cohere-labs-talk-2026", "ormas-monitor"] },
+  "/manifesto": { type: "WebPage", crumbs: [["Manifesto", "/manifesto"]], main: "manifesto", about: ["manifesto"] },
+  "/articles": { type: "CollectionPage", crumbs: [["Articles", "/articles"]], main: "articles", about: ["dead-channels"] },
+  "/dead-channels": {
+    type: "WebPage", crumbs: [["Articles", "/articles"], ["VGG-19-BN spends 18.6% of its compute on dead channels", "/dead-channels"]],
+    main: "dead-channels", about: ["dead-channels", "ormas-monitor", "deepmath-paper"],
+  },
+  "/lunar-fire-safety": { type: "WebPage", crumbs: [["Lunar fire safety (side project)", "/lunar-fire-safety"]], main: "lunar-project", about: ["lunar-project", "fire-preprint"] },
 };
 
-/** Pages that sit under Research in the menu, so their breadcrumb goes Home › Research › page.
- *  /lunar-fire-safety is a side project (prior work), linked from the footer, not the menu. */
-const RESEARCH_CHILDREN = new Set<string>(["/deepmath"]);
+/** Pages that show the Cohere Labs talk's video player. */
+const VIDEO_ROUTES = new Set<string>(["/", "/deepmath"]);
 
-export function schemaFor(path: string): string {
+// The OXIEDO manifesto: beliefs and aims, not results. Described only on
+// /manifesto, so none of its aims enter the person's or OXIEDO's descriptions.
+const manifesto = {
+  "@type": "CreativeWork",
+  "@id": id("manifesto"),
+  name: "The OXIEDO manifesto",
+  headline: "We are working to open the black box of neural networks.",
+  genre: "Manifesto",
+  description:
+    "OXIEDO's statement of beliefs and aims: why it is working to open the black box of neural networks, why training compute comes first, how far the work has come, what it holds itself to and where it could lead. It states aims, not results.",
+  url: links.manifesto,
+  mainEntityOfPage: links.manifesto,
+  inLanguage: "en",
+  author: ref("person"),
+  publisher: ref("oxiedo"),
+};
+
+const entities: Record<string, object> = {
+  website, person, oxiedo, "black-bloxie": blackBloxie, "ormas-preprint": ormasPreprint, "deepmath-paper": deepmathPaper,
+  "resets-preprint": resetsPreprint, "fire-preprint": firePreprint, "lunar-project": lunarProject, "deepmath-2026": deepmath,
+  "cohere-labs-talk-2026": cohereTalk, "dlct-talk-2026": dlctTalk, "ormas-code": ormasCode, "ormas-monitor": ormasMonitor,
+  oximo, "oximo-report": oximoReport, "dead-channels": deadChannels, articles: articleList, manifesto,
+};
+const keyOf = new Map(Object.keys(entities).map((k) => [id(k), k]));
+
+/** Keys of the entities an entity points at with a plain {"@id"}. */
+function refsOf(value: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(value)) value.forEach((v) => refsOf(v, out));
+  else if (value && typeof value === "object") {
+    const o = value as Record<string, unknown>;
+    const keys = Object.keys(o);
+    if (keys.length === 1 && keys[0] === "@id") {
+      const k = keyOf.get(o["@id"] as string);
+      if (k) out.add(k);
+    } else keys.forEach((k) => refsOf(o[k], out));
+  }
+  return out;
+}
+
+/** The citation_* meta tags (Highwire Press, read by Google Scholar) for the
+ *  DeepMath 2026 paper's page. */
+export const deepmathCitation: [name: string, content: string][] = [
+  ["citation_title", deepmathPaper.headline],
+  ["citation_author", "Rokib Al Dhin Raadh"],
+  // The poster session that showed the paper.
+  ["citation_publication_date", "2026/10/29"],
+  ["citation_conference_title", "DeepMath 2026"],
+  ["citation_pdf_url", SITE + links.posterPdf],
+];
+
+/** JSON-LD for a route. `lastmod` maps each route to the date (YYYY-MM-DD) its
+ *  content last changed, from scripts/sitemap-state.json; the page's date
+ *  becomes its dateModified, and the article's date the article's. */
+export function schemaFor(path: string, lastmod: Record<string, string> = {}): string {
   const key = (path in pages ? path : "/") as PageKey;
   const meta = pages[key];
   const m = pageMeta[key];
   const url = SITE + (key === "/" ? "/" : key);
+  const iso = (p: string) => (lastmod[p] ? `${lastmod[p]}T00:00:00+00:00` : undefined);
+  const modified = iso(key);
   const page = {
     "@type": m.type,
     "@id": `${url}#webpage`,
@@ -556,19 +653,43 @@ export function schemaFor(path: string): string {
     isPartOf: ref("website"),
     mainEntity: ref(m.main),
     about: m.about.map(ref),
+    ...(m.mentions ? { mentions: m.mentions.map(ref) } : {}),
     author: ref("person"),
     primaryImageOfPage: { "@type": "ImageObject", url: SITE + meta.image, width: 1200, height: 630, caption: meta.imageAlt },
-    dateModified: BUILT_AT,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Rokib Al Dhin Raadh", item: `${SITE}/` },
-        ...(key === "/" ? [] : RESEARCH_CHILDREN.has(key)
-          ? [{ "@type": "ListItem", position: 2, name: "Research", item: `${SITE}/research` }, { "@type": "ListItem", position: 3, name: m.name, item: url }]
-          : [{ "@type": "ListItem", position: 2, name: m.name, item: url }]),
-      ],
-    },
+    ...(modified ? { dateModified: modified } : {}),
+    // No breadcrumb on the home page: it is the root of every trail.
+    ...(m.crumbs.length ? {
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [["Home", "/"] as Crumb, ...m.crumbs].map(([name, p], i) => ({
+          "@type": "ListItem", position: i + 1, name, item: SITE + p,
+        })),
+      },
+    } : {}),
   };
-  const graph = [website, page, person, oxiedo, blackBloxie, ormasPreprint, deepmathPaper, resetsPreprint, firePreprint, lunarProject, deepmath, cohereTalk, dlctTalk, ormasCode, ormasMonitor, oximo, oximoReport, deadChannels, articleList];
+
+  // The website, the person and OXIEDO on every page; then what the page is
+  // about and shows, and whatever those point at directly.
+  const seeds = [m.main, ...m.about, ...(m.mentions ?? [])];
+  const keys = new Set<string>(["website", "person", "oxiedo", ...seeds]);
+  for (const k of seeds) refsOf(entities[k]).forEach((r) => keys.add(r));
+  const graph: object[] = [page, ...[...keys].map((k) => {
+    if (k === "dead-channels" && iso("/dead-channels")) return { ...deadChannels, dateModified: iso("/dead-channels") };
+    if (k === "cohere-labs-talk-2026" && VIDEO_ROUTES.has(key)) return { ...cohereTalk, recordedIn: ref("cohere-labs-talk-2026-video") };
+    return entities[k];
+  })];
+  if (keys.has("cohere-labs-talk-2026") && VIDEO_ROUTES.has(key)) graph.push(cohereVideo);
+  // The visible "Frequently asked" section on /about, as Question/Answer pairs.
+  if (key === "/about") graph.push({
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url: `${url}#faq`,
+    name: "Frequently asked questions about Rokib Al Dhin Raadh",
+    isPartOf: { "@id": `${url}#webpage` },
+    inLanguage: "en",
+    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  });
+  // Website first, as before.
+  graph.unshift(graph.splice(graph.indexOf(website), 1)[0]);
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
 }

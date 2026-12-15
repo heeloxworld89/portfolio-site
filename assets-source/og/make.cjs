@@ -46,7 +46,7 @@ const cards = {
     k: "About · Founder & CEO, OXIEDO",
     name: true,
     t: "Technical Grant Advisor at Foresight Institute at eighteen, and sole author of a peer-reviewed DeepMath 2026 paper.",
-    chips: [["Foresight Institute", "Technical Grant Advisor"], ["3", "papers in 2026"], ["7", "MIT programmes"]],
+    chips: [["Foresight Institute", "Technical Grant Advisor"], ["4", "papers in 2026"], ["7", "MIT programs"]],
     right: "portrait",
   },
   // Article card: the article's own title, description and figures; no right panel.
@@ -59,8 +59,8 @@ const cards = {
   },
   "lunar-fire-safety": {
     k: "Side project · Lunar fire safety",
-    h: "Solving a fire-safety problem in <em>NASA's plans for the Moon.</em>",
-    t: "NASA's lunar habitats will run at 34% oxygen, above most of its fire data. An exact rule for carrying fire tests there, checked on NASA's own data.",
+    h: "An exact rule for a fire-safety question in <em>NASA's plans for the Moon.</em>",
+    t: "NASA's lunar habitats are planned to run at 34% oxygen, above most of its fire data. An exact rule for carrying fire tests there, checked on NASA's own data.",
     chips: [["34%", "oxygen planned"], ["0 vs 38 of 44", "failures let through"], ["Pre-flight", "FM2 predictions"]],
     wide: true,
   },
@@ -68,12 +68,12 @@ const cards = {
 
 const right = {
   portrait: `<div class="pwrap"><div class="ring"></div><img class="portrait" src="${portrait}"></div>`,
-  result: `<div class="panel"><div class="pk">One layer destroyed mid-training</div>
+  result: `<div class="panel"><div class="pk">Two trained layers zeroed mid-training</div>
     <div class="bar"><div class="bt"><span>ORMAS</span><b>80.3%</b></div><div class="tr"><i style="width:80.3%"></i></div></div>
     <div class="bar bad"><div class="bt"><span>Standard network</span><b>10.0%</b></div><div class="tr"><i style="width:10%"></i></div></div>
     <div class="pf">+70.3 points recovered · CIFAR-10 · 3 seeds</div></div>`,
   company: `<div class="panel co"><div class="pk">OXIEDO</div><div class="cob">Less<br>compute</div>
-    <div class="pf">Training that can see itself spends compute only where the network is learning.</div></div>`,
+    <div class="pf">Working toward training that spends compute only where the network is learning.</div></div>`,
 };
 
 const html = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}

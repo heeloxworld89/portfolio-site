@@ -1,11 +1,18 @@
 {
-  "rewrites": [
-    {
-      "source": "/:path((?!assets/|favicon/|sw\\.js|workbox-|manifest\\.webmanifest|registerSW\\.js).*)",
-      "destination": "/"
-    }
-  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/",
       "headers": [
@@ -93,6 +100,15 @@
       ]
     },
     {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(robots.txt|sitemap.xml)",
       "headers": [
         {
@@ -150,5 +166,6 @@
       "permanent": true
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false
 }

@@ -50,7 +50,7 @@ export default function ResearchPage() {
       <section className="rx-page-head">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
-          <h2 className="rx-label">Research · ORMAS</h2>
+          <p className="rx-label">Research · ORMAS</p>
           <h1>ORMAS: the self-repairing neural network.</h1>
           <p className="uxr-head-lead">
             ORMAS, invented by Rokib Al Dhin Raadh, is a self-repairing neural network: it monitors each layer during

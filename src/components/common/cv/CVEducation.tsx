@@ -5,7 +5,7 @@ export default function CVEducation() {
       id="education"
       phase="about"
       eyebrow="Education"
-      title="Self-directed by design: seven MIT programmes and a DeepMath 2026 acceptance before leaving school."
+      title="Self-directed by design: seven MIT programs and a DeepMath 2026 acceptance before leaving school."
       lead={
         <>
           Rokib Al Dhin Raadh, <span className="age">18</span>, is in his final year of secondary school and chose to learn his field
@@ -15,7 +15,7 @@ export default function CVEducation() {
     >
       <div className="sx-points">
         <ul className="sx-points-list">
-          <li><b>MIT Open Learning:</b> completed seven MITx programmes.</li>
+          <li><b>MIT Open Learning:</b> completed seven MITx programs.</li>
           <li><b>DeepLearning.AI:</b> completed Andrew Ng&apos;s Deep Learning Specialization.</li>
           <li>
             <b>Self-taught:</b> learned whatever each problem required: control theory for the ORMAS stability
@@ -149,22 +149,22 @@ export default function CVEducation() {
           
           <div className="edu-grid">
             <div className="edu-card">
-              <h5 className="edu-title">Control theory, for the stability proof</h5>
+              <h3 className="edu-title">Control theory, for the stability proof</h3>
               <p className="edu-desc">The ORMAS stability characterization rests on control theory, which required a working intuition for why a perturbed system settles, or fails to.</p>
             </div>
 
             <div className="edu-card">
-              <h5 className="edu-title">Where trust in automation ends</h5>
+              <h3 className="edu-title">Where trust in automation ends</h3>
               <p className="edu-desc">Automating European cold calls showed precisely where human trust in an autonomous agent ends: at the transaction. That boundary became a design constraint in his later systems.</p>
             </div>
 
             <div className="edu-card">
-              <h5 className="edu-title">Market microstructure, at fifteen</h5>
+              <h3 className="edu-title">Market microstructure, at fifteen</h3>
               <p className="edu-desc">The EWM trading algorithm he built and sold at 15 had to account for institutional order flow, which cannot be inferred from price data alone.</p>
             </div>
 
             <div className="edu-card">
-              <h5 className="edu-title">UK company law, without a lawyer</h5>
+              <h3 className="edu-title">UK company law, without a lawyer</h3>
               <p className="edu-desc">Incorporating Black Bloxie LTD at UK Companies House from overseas, without a lawyer or agent, meant mastering the filing regime, anti-money-laundering requirements and director obligations.</p>
             </div>
           </div>

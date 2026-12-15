@@ -1,0 +1,17 @@
+/* /manifesto: a short introduction to the OXIEDO manifesto. */
+.rx .ux-manifesto .umf-parts { padding: 48px 0 8px; }
+.rx .ux-manifesto .umf-parts h2,
+.rx .ux-manifesto .umf-note h2 { font-family: var(--rx-mono, ui-monospace, monospace); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rx-teal, #0b404d); margin: 0 0 16px; }
+.rx .ux-manifesto .umf-parts ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--pf-border-2, rgba(11, 64, 77, .16)); }
+.rx .ux-manifesto .umf-parts li { border-bottom: 1px solid var(--pf-border-2, rgba(11, 64, 77, .16)); }
+.rx .ux-manifesto .umf-parts a { display: grid; grid-template-columns: 48px minmax(0, 16em) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 18px 0; color: inherit; text-decoration: none; }
+.rx .ux-manifesto .umf-parts a:hover .umf-t { text-decoration: underline; }
+.rx .ux-manifesto .umf-n { font-family: var(--rx-mono, ui-monospace, monospace); font-size: 13px; color: var(--rx-teal, #0b404d); }
+.rx .ux-manifesto .umf-t { font-weight: 600; font-size: 17px; }
+.rx .ux-manifesto .umf-l { font-size: 17px; line-height: 1.55; color: var(--pf-ink-2); }
+.rx .ux-manifesto .umf-note { padding: 40px 0 56px; }
+.rx .ux-manifesto .umf-note p { font-size: 17px; line-height: 1.65; color: var(--pf-ink-2); max-width: 72ch; margin: 0; }
+@media (max-width: 700px) {
+  .rx .ux-manifesto .umf-parts a { grid-template-columns: 36px minmax(0, 1fr); }
+  .rx .ux-manifesto .umf-l { grid-column: 2; }
+}

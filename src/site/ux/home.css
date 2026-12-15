@@ -175,7 +175,7 @@
 /* ── contact ──────────────────────────────────────────────────────────── */
 .rx .ux-home #contact .rx-grid { gap: 16px; border: 0; }
 .rx .ux-home #contact .rx-cell { background: var(--rx-white); border: 1px solid var(--rx-line-soft); border-top: 3px solid var(--rx-teal); }
-.rx .ux-home #contact .rx-cell h4 { margin-bottom: 12px; }
+.rx .ux-home #contact .rx-cell h4, .rx .ux-home #contact .rx-cell h3.rx-cell-h { margin-bottom: 12px; }
 .rx .ux-home #contact .rx-cell p { line-height: 1.6; }
 .rx .ux-home #contact .rx-cell p a { overflow-wrap: anywhere; display: inline-block; padding: 9px 0; line-height: 1.4; }
 .rx .ux-home #contact .rx-cell p { margin-bottom: 6px; }

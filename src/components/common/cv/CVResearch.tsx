@@ -101,7 +101,7 @@ export default function CVResearch() {
       n: '01',
       fig: '+70.3pp',
       title: 'Zeroed layers, rebuilt: 80.3% versus 10.0% (+70.3pp)',
-      body: 'After trained convolutional layers are zeroed at epoch 100, ORMAS recovers to 80.3% accuracy while the standard CNN stays at chance (10.0% ± 0.0%) on all three seeds: a +70.3pp gap. Small corrections alone cannot revive the dead channels; a reset redraws them, at the same step in every seed, and corrections finish the recovery. A checkpoint rollback can also restore accuracy, but it discards all learning since the checkpoint and gives no account of what failed or why.'
+      body: 'After trained convolutional layers are zeroed at epoch 100, ORMAS recovers to 80.3% accuracy while the standard CNN stays at chance (10.0% ± 0.0%) on all three seeds: a +70.3pp gap. Small corrections alone cannot revive the dead channels: the dead layers are flagged two steps after the lesion in every seed; a reset in epochs 103–104 redraws them, and corrections finish the recovery. A checkpoint rollback can also restore accuracy, but it discards all learning since the checkpoint and gives no account of what failed or why.'
     },
     {
       n: '02',
@@ -119,7 +119,7 @@ export default function CVResearch() {
       n: '04',
       fig: '94.6%',
       title: 'Sequential learning: 94.6% retention versus 47.3% for ResNet-18, and 58.8% zero-shot',
-      body: 'Taught shape first and colour second, ORMAS retains 94.6% on shape while a standard ResNet-18 retains 47.3%. ORMAS keeps both tasks (94.6% shape, 96.5% colour) and scores 58.8% zero-shot on unseen shape–colour pairings, +33.8pp above chance. The PCGrad ablation reaches 59.1% ± 3.6%, statistically indistinguishable, isolating self-correction as the driver. The behaviour was not designed; it emerged from the health gate.'
+      body: 'Taught shape first and colour second, ORMAS retains 94.6% on shape while a standard ResNet-18 retains 47.3%. ORMAS keeps both tasks (94.6% shape, 96.5% colour) and scores 58.8% zero-shot on unseen shape–colour pairings, +33.8pp above chance. The PCGrad ablation reaches 59.1% ± 3.6%, statistically indistinguishable, pointing to self-correction as the main driver. The behaviour was not designed; it emerged from the health gate.'
     },
   ];
 
@@ -199,7 +199,7 @@ export default function CVResearch() {
           failing components during training, repairs them without stopping, and logs every correction with
           its cause. Existing interpretability methods (SHAP, LIME, integrated gradients, attention maps,
           probing classifiers, circuit discovery) analyse a model from the outside, after training, and
-          reconstruct what probably happened; those reconstructions cannot be verified.{' '}
+          reconstruct what probably happened; those reconstructions are inferred after training rather than recorded during it.{' '}
           <strong>In ORMAS the record is produced by the same computation that performs the learning</strong>,
           so it is measured rather than inferred.
         </>
@@ -302,14 +302,14 @@ export default function CVResearch() {
             <VideoFacade
               src="https://www.loom.com/embed/59caaa73445443cb8d345b4d594a8347"
               title="Explaining ORMAS: Transparent Neural Networks That Self-Heal"
-              label="Video · 12 min"
+              label="Video · 7 min 40 sec"
             />
           </div>
         </div>
 
         {/* ── Key results ── */}
         <section className="uxr-sec" id="research-results" aria-labelledby="research-results-h">
-          <h3 className="uxr-kicker" id="research-results-h">Results in detail</h3>
+          <p className="uxr-kicker" id="research-results-h">Results in detail</p>
           <div className="uxr-stats">
             {stats.map((s, i) => (
               <div className="uxr-stat" key={i}>
@@ -559,10 +559,10 @@ export default function CVResearch() {
               The gap widens monotonically with perturbation scale. At σ=2.0, ORMAS recovers 52.1pp vs Standard CNN's 28.2pp — nearly 2× the net recovery from the same catastrophic shock.
             </p>
             <p className="uxr-p">
-              <strong>Scaling:</strong> The 11.24M-parameter Fat CNN also recovers from catastrophic weight explosion: 88.9% → crash to 22.7% → recovery to 69.3%. The three-signal mechanism scales from 637K to 11M parameters.
+              <strong>Scaling:</strong> The 11.24M-parameter Fat CNN also recovers from catastrophic weight explosion: 88.9% → crash to 22.7% → recovery to 69.3%.
             </p>
             <p className="uxr-p">
-              <strong>ResNet-18 Scale:</strong> Stages 2+3 killed at epoch 100. ORMAS-ResNet: 264 corrections → 91.7%. Vanilla ResNet-18: 92.6% (blind recovery). The accuracy gap is −0.9pp. But the blind baseline has no audit trail — it cannot tell the operator which nodes failed, when, why, or with what pathway. An accuracy number tells you a network recovered. The telemetry tells you how, which makes the recovery auditable.
+              <strong>ResNet-18 Scale:</strong> Stages 2+3 killed at epoch 100. ORMAS-ResNet 91.6%; vanilla ResNet-18 92.3% (3-seed means); the gap is −0.7pp. But the blind baseline has no audit trail — it cannot tell the operator which nodes failed, when, why, or with what pathway. An accuracy number tells you a network recovered. The telemetry tells you how, which makes the recovery auditable.
             </p>
             <Note kicker="Where the Diagnostic Advantage Shows Up, and Where It Does Not">
               <p>
@@ -596,7 +596,7 @@ export default function CVResearch() {
           <section className="uxr-sec" id="research-stress">
             <h3 className="uxr-h">Stress tests: five extreme failure scenarios, every result reported</h3>
             <p className="uxr-p">
-              With all three layers destroyed at once, ORMAS recovers to 70.8% while the standard CNN stays at 10.0%; the compound and 100-class scenarios mark where recovery becomes seed-dependent or partial. The bifurcated results are not measurement error — they are a physical phenomenon. Under compounded structural-noise perturbation, the network sits at the edge of a topological bifurcation: small initialisation differences determine whether the self-correction mechanism achieves stable recovery or collapses. This is the honest edge of the capability.
+              With all three layers destroyed at once, ORMAS recovers to 70.8% while the standard CNN stays at 10.0%; the compound and 100-class scenarios mark where recovery becomes seed-dependent or partial. Outcomes split by seed (31.8 / 76.9 / 69.4%), so recovery under compound damage is seed-dependent and reported per run. This is the honest edge of the capability.
             </p>
             <Note kicker="Bifurcation — Edge of Chaos" tone="accent">
               <p>
@@ -671,7 +671,7 @@ export default function CVResearch() {
               </table>
             </TableWrap>
             <p className="uxr-p">
-              The ceiling is 91.3% (statistical independence: 0.946 × 0.965). ORMAS reaches 58.8% — strong but incomplete spatial separation. An emergent structural bias, not strict orthogonality. PCGrad ablation (remove Signal 2, retain Signal 3): 59.1% ± 3.6% — statistically indistinguishable. <strong>Self-correction is the necessary and sufficient driver.</strong>
+              The ceiling is 91.3% (statistical independence: 0.946 × 0.965). ORMAS reaches 58.8% — strong but incomplete spatial separation. An emergent structural bias, not strict orthogonality. PCGrad ablation (remove Signal 2, retain Signal 3): 59.1% ± 3.6% — statistically indistinguishable. <strong>This points to self-correction as the main driver.</strong>
             </p>
           </section>
 
@@ -699,6 +699,7 @@ export default function CVResearch() {
             <div className="uxr-math">
               <BlockMath math="\limsup_{t \to \infty} \|\theta(t) - \theta^*\| \leq \gamma(\varepsilon) = \frac{\varepsilon}{\mu \eta}" />
             </div>
+            <p className="uxr-cap">Earlier, simplified form of the bound.</p>
 
             {/* ── Why local is the point, not the caveat ─────────────────────── */}
             <Note kicker="Why the Bound Is Local — and Why That Is the Design, Not the Compromise">
@@ -715,7 +716,7 @@ export default function CVResearch() {
                 find it. Mean-subtracted initialisation (<InlineMath math="\sum_j w_{\text{new},j} = 0" />) means it enters
                 contributing zero net perturbation, leaving every existing conserved quantity undisturbed. And because the
                 stability bound is stated per node, an injection is simply another bounded perturbation of exactly the class
-                the mechanism already absorbs — 22,014 times in a single 200-epoch run.
+                the mechanism already absorbs — about 22,000 corrections per run (mean of 3 seeds).
               </p>
               <p>
                 <strong>A globally coupled, globally proven system could not grow. This one
@@ -759,11 +760,11 @@ export default function CVResearch() {
               </table>
             </TableWrap>
             <p className="uxr-p">
-              On the DAG, removing either mechanism collapses training outright. On the CNN, removing PCGrad leaves accuracy unchanged (78.1% final) but forces the self-correction mechanism to work far harder — disabling one defence layer triggers proportional activation of the other. This is the intended behaviour: two independent defence layers.
+              On the DAG, removing either mechanism collapses training outright. On the CNN, removing PCGrad leaves accuracy essentially unchanged (78.1% and 80.0% in two seeds) but forces the self-correction mechanism to work far harder — disabling one defence layer triggers proportional activation of the other. This is the intended behaviour: two independent defence layers.
             </p>
             <Note kicker="PCGrad Removal — The Correction Explosion" tone="accent">
               <p>
-                Without PCGrad on CNN, accuracy stays at 80.0% — but correction count explodes from <strong>61 corrections per run → more than 12,400 corrections per run (200× more)</strong>. The network survives but is under extreme structural stress throughout. PCGrad is what keeps the correction overhead tractable; Signal 3 (self-correction) is what maintains structural health when PCGrad is absent. Both mechanisms are individually necessary for stable operation at scale.
+                Without PCGrad on CNN, accuracy stays at about 80% (78.1% and 80.0% in two seeds) — but correction count explodes from <strong>61 corrections per run → more than 12,400 corrections per run (200× more)</strong>. The network survives but is under extreme structural stress throughout. PCGrad is what keeps the correction overhead tractable; Signal 3 (self-correction) is what maintains structural health when PCGrad is absent. On the DAG both are necessary; on the CNN, PCGrad mainly keeps the correction count low.
               </p>
             </Note>
           </section>
@@ -771,7 +772,7 @@ export default function CVResearch() {
           <section className="uxr-sec" id="research-reproducibility">
             <h3 className="uxr-h">Reproducibility: all 383 experiments regenerate from seed on one RTX 3090</h3>
             <ul className="uxr-list">
-              <li>Tiered experiment infrastructure: 383+ configurations with automated seed sweeps.</li>
+              <li>Tiered experiment infrastructure: 383 experiments with automated seed sweeps.</li>
               <li>Shipped an interactive <code>reproduce.sh</code> — one command reproduces every experiment. Core claims reproducible in under one hour.</li>
               <li>10-step training pipeline (<code>ORMASTrainer</code>), multi-round forward loop with selective rollback tracking. After each correction, a verification forward pass runs; if both global and node-local loss worsen by more than 2%, that node's weights selectively roll back — typically affecting fewer than 30% of corrected nodes.</li>
               <li>All 383 experiments on a single RTX 3090 (24 GB VRAM, 30 GB RAM, 8 vCPU). Consumer hardware. 16,316 lines of research code.</li>
@@ -819,7 +820,7 @@ export default function CVResearch() {
                 { title: 'Preemptive Immune Filtering', body: 'V1 is reactive: damage happens, then it gets repaired. V2 uses local loss disagreement as a per-sample gate, stopping corrupted samples before they ever reach the gradient path. Repair becomes immunity.' },
                 { title: 'Transformer Architecture Extension', body: 'Carry three-signal learning onto attention. Each head gets an independent local loss anchored through a shared key-query bottleneck, which makes per-head health monitoring and surgical correction possible. Scale brings its own pathology classes to catalogue: attention collapse, entropy death, feature saturation.' },
                 { title: 'Bridging Structural to Semantic Telemetry', body: 'GlassBox reports structure — which nodes failed, when, and how. It cannot tell you what concept a failing node encoded. The disentanglement result hints at the bridge: nodes that lock during Phase 2 are the ones preserving Phase 1 shape representations. Formalising that through CAVs or Grad-CAM trajectories across the correction lifecycle is the central open question.' },
-                { title: 'Cherry — Self-Correcting Language Model', body: 'A language model trained from scratch on three-signal learning, rather than fine-tuned. It would be the first LLM able to catch and repair its own training pathologies while they happen.' },
+                { title: 'Cherry — Self-Correcting Language Model', body: 'A language model trained from scratch on three-signal learning, rather than fine-tuned. It is designed to catch and repair its own training pathologies while they happen.' },
               ].map((d, i) => (
                 <li key={i}>
                   <h4 className="uxr-roadmap-t">{d.title}</h4>

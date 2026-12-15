@@ -1,0 +1,6 @@
+// The one rule of _spacing.scss the site uses (CVSection, CVWhoIAm).
+// _spacing.scss generates ~67 KB of margin/padding helpers; it stays in the
+// folder for reference but is no longer imported.
+.mb--50 {
+    margin-bottom: 50px !important;
+}

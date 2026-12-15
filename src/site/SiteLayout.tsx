@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { links, pages, type PagePath } from "./data";
+import { SHOW_MANIFESTO, links, pages, type PagePath } from "./data";
 
 type NavChild = { to: string; label: string; note: string };
 type NavItem = { to: string; label: string; external?: boolean; footerOnly?: boolean; children?: NavChild[] };
@@ -14,9 +14,11 @@ const nav: NavItem[] = [
       { to: "/deepmath", label: "DeepMath 2026", note: "Peer-reviewed stability paper and poster" },
     ],
   },
-  { to: "/articles", label: "Articles", footerOnly: true },
+  { to: "/articles", label: "Articles" },
   // Prior work (a side project): kept out of the Research menu, linked here.
   { to: "/lunar-fire-safety", label: "Lunar fire safety (side project)", footerOnly: true },
+  // The OXIEDO manifesto: footer only, shown once oxiedo.com/manifesto is live.
+  ...(SHOW_MANIFESTO ? [{ to: "/manifesto", label: "Manifesto", footerOnly: true }] : []),
   { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/evidence", label: "Evidence" },
@@ -26,6 +28,7 @@ const nav: NavItem[] = [
 
 const elsewhere: { href: string; label: string }[] = [
   { href: links.orcid, label: "ORCID" },
+  { href: links.openreviewProfile, label: "OpenReview" },
   { href: links.github, label: "GitHub" },
   { href: links.x, label: "X" },
   { href: links.substack, label: "Substack" },
@@ -158,7 +161,7 @@ export default function SiteLayout({ children, hideCompanyLink = false }: { chil
               <p>AI researcher · Founder &amp; CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute</p>
             </div>
             <nav className="rx-foot-col" aria-label="Footer">
-              <h2>Pages</h2>
+              <p className="rx-foot-h">Pages</p>
               <ul>
                 {items.flatMap<NavItem>((n) => n.children ? n.children.map((c) => ({ to: c.to, label: c.label })) : [n]).map((n) => (
                   <li key={n.label}>
@@ -172,14 +175,14 @@ export default function SiteLayout({ children, hideCompanyLink = false }: { chil
               </ul>
             </nav>
             <div className="rx-foot-col">
-              <h2>Contact</h2>
+              <p className="rx-foot-h">Contact</p>
               <ul>
                 <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
                 <li><a href={links.calendly} target="_blank" rel="noreferrer">Book a 30-minute call</a></li>
               </ul>
             </div>
             <div className="rx-foot-col">
-              <h2>Elsewhere</h2>
+              <p className="rx-foot-h">Elsewhere</p>
               <ul>
                 {elsewhere.map((l) => (
                   <li key={l.label}><a href={l.href} target="_blank" rel="me noreferrer">{l.label}</a></li>

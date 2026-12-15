@@ -76,15 +76,15 @@ export default function LunarFirePage() {
       <section className="rx-page-head ux-art-head">
         <div className="rx-field is-hero" aria-hidden="true" />
         <div className="rx-wrap" style={{ position: "relative" }}>
-          <h2 className="rx-label">Side project · Prior work · Spacecraft fire safety</h2>
-          <h1>Solving a fire-safety problem in NASA&apos;s plans for the Moon.</h1>
+          <p className="rx-label">Side project · Prior work · Spacecraft fire safety</p>
+          <h1>An exact rule for a fire-safety question in NASA&apos;s plans for the Moon.</h1>
           <p className="uxr-head-lead">
             Rokib Al Dhin Raadh&apos;s lunar fire-safety paper proves exactly when NASA&apos;s rule for carrying fire-test
             results across cabin pressures is safe, checks it on NASA White Sands data for 22 materials, and registers
             predictions for FM2, the first fire experiment planned on the Moon.
           </p>
           <p>
-            NASA&apos;s lunar habitats will run at 34% oxygen, above most of NASA&apos;s fire data. This side project finds the
+            NASA&apos;s lunar habitats are planned to run at 34% oxygen, above most of NASA&apos;s fire data. This side project finds the
             exact rule for when a fire test still holds in that atmosphere, checks it against NASA&apos;s own data, and
             reads the first fire experiment on the Moon before it flies.
           </p>

@@ -52,7 +52,7 @@ export default function EngineeringVisualization() {
           background: var(--pf-surface); border: 1px solid var(--pf-border);
           border-top: 3px solid var(--pf-accent); padding: 24px 26px 22px; margin-bottom: 14px;
         }
-        .evz-h { font-family: var(--rx-sans, system-ui, sans-serif) !important; font-size: 19px; font-weight: 700; color: var(--pf-ink); margin: 0 0 6px; letter-spacing: -0.2px; }
+        .evz-h { font-family: var(--rx-sans, system-ui, sans-serif) !important; font-size: 19px; font-weight: 700; color: var(--pf-ink); margin: 0 0 6px; letter-spacing: -0.2px; line-height: 1.25; }
         .evz-s { font-size: 16px; color: var(--pf-ink-2); line-height: 1.65; margin: 0 0 20px; max-width: 72ch; }
         .evz-svg { width: 100%; height: auto; display: block; }
 
@@ -151,7 +151,7 @@ export default function EngineeringVisualization() {
 
       {/* ══ THE PIPELINE ════════════════════════════════════════════ */}
       <div className="evz-block">
-        <h4 className="evz-h">What Happens to a Task</h4>
+        <h3 className="evz-h">What Happens to a Task</h3>
         <p className="evz-s">
           A task arrives as one sentence. Nobody has said who should do it, how to split it, or whether the right
           specialist exists yet. <strong style={{ color: 'var(--pf-ink)' }}>An organisation assembles itself around the
@@ -210,12 +210,11 @@ export default function EngineeringVisualization() {
 
       {/* ══ SELF-HIRING ═════════════════════════════════════════════ */}
       <div className="evz-block">
-        <h4 className="evz-h">Creating New Roles Mid-Task</h4>
+        <h3 className="evz-h">Creating New Roles Mid-Task</h3>
         <p className="evz-s">
           Most agent frameworks ask you to define your agents up front. When OXIMO meets work no existing role can
           handle, it designs the role, checks it is not a duplicate, validates it, tests that it produces coherent
-          output, and commits it — <strong style={{ color: 'var(--pf-ink)' }}>with no human at any step</strong>. This is the
-          orchestration-layer ancestor of Silent Node Injection.
+          output, and commits it — <strong style={{ color: 'var(--pf-ink)' }}>with no human at any step</strong>.
         </p>
         <div className="evz-fsm">
           {hiringFSM.map((s) => (
@@ -235,7 +234,7 @@ export default function EngineeringVisualization() {
       {/* ══ MEMORY + COST ═══════════════════════════════════════════ */}
       <div className="evz-two">
         <div className="evz-block" style={{ marginBottom: 0 }}>
-          <h4 className="evz-h">Persistent, Compounding Memory</h4>
+          <h3 className="evz-h">Persistent, Compounding Memory</h3>
           <p className="evz-s" style={{ marginBottom: '14px' }}>
             Three memory tiers, plus an Ebbinghaus decay curve so unused knowledge fades and reinforced knowledge
             strengthens. Agents mature Nascent → Learning → Mature → Expert.
@@ -260,10 +259,10 @@ export default function EngineeringVisualization() {
         </div>
 
         <div className="evz-block" style={{ marginBottom: 0 }}>
-          <h4 className="evz-h">Cost Efficiency</h4>
+          <h3 className="evz-h">Cost Efficiency</h3>
           <p className="evz-s" style={{ marginBottom: '18px' }}>
             OXIMO does not call one expensive frontier model. It cascades cheaper specialised models across six stages,
-            each tuned to one kind of work — for equivalent output quality. Costs per task at model prices during
+            each tuned to one kind of work (output quality not formally compared). Costs per task at model prices during
             OXIMO&rsquo;s development (2024–2025).
           </p>
           {costs.map((c) => (
@@ -277,9 +276,7 @@ export default function EngineeringVisualization() {
             </div>
           ))}
           <p className="evz-note">
-            A <strong>~51× reduction</strong>, achieved by specialisation rather than compromise. It is also the
-            argument for Cherry in miniature: many small specialists beat one large generalist, at a fraction of the
-            cost.
+            A <strong>~51× cost reduction</strong>, achieved by specialisation.
           </p>
         </div>
       </div>

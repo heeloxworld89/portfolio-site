@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-14";
+export const CV_VERSION = "2026-12-14c";
 
 /** Investment and fundraising content (investor deck, oxiedo.com/invest, the
  *  round, use of funds, "raising capital"). The text stays in the code; while
@@ -8,6 +8,8 @@ export const CV_VERSION = "2026-12-14";
  *  HTML, llms-full.txt and the sitemap, not merely hidden. Set to true to
  *  bring it all back. */
 export const SHOW_INVESTMENT = false;
+// Turn on once oxiedo.com/manifesto is live, so raadh.me never links to a missing page.
+export const SHOW_MANIFESTO = false;
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -26,11 +28,13 @@ export const links = {
   oximoCode: "https://anonymous.4open.science/r/oximo-5C73/README.md",
   deepmath: "https://deepmath-conference.com/",
   oxiedo: "https://oxiedo.com",
+  manifesto: "https://oxiedo.com/manifesto",
   invest: "https://oxiedo.com/invest",
   deck: "/assets/pdf/oxiedo_pitch_deck.pdf",
   techPaper: "/assets/pdf/oxiedo_academic_research_paper.pdf",
   whitepaper: "/assets/pdf/oxiedo_investor_whitepaper.pdf",
   orcid: "https://orcid.org/0009-0003-1178-5296",
+  openreviewProfile: "https://openreview.net/profile?id=~Rokib_Al_Dhin_Raadh1",
   github: "https://github.com/raad-x",
   x: "https://x.com/Raad_X_",
   substack: "https://rokibraadh.substack.com/",
@@ -105,7 +109,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "22 Nov 2026", kind: "Preprint",
-    title: "Solving a fire-safety problem in NASA's plans for the Moon",
+    title: "An exact rule for a fire-safety question in NASA's plans for the Moon",
     body: "NASA's lunar habitats are planned to run at 34% oxygen, and NASA's own engineering review says it has limited fire data above 30%. Raadh's side project, built on the same theory as ORMAS, gives the exact rule for when a fire test passed in one cabin atmosphere still holds in another, checks it against NASA's White Sands data for 22 materials (NASA's rule allows no known failure; judging by oxygen share alone allows one on 38 of 44 moves), and registers predictions for FM2, which its team calls the first combustion experiments on another world, before it flies.",
     href: "/lunar-fire-safety",
   },
@@ -196,6 +200,8 @@ export type Talk = {
   slides?: string;
   /** Recording of the talk, shown as a third link when present. */
   recording?: string;
+  /** Article on this site that covers the talk's subject, shown as a link when present. */
+  article?: string;
 };
 export const talks: Talk[] = [
   {
@@ -210,7 +216,7 @@ export const talks: Talk[] = [
     id: "cohere-labs-2026", start: "2026-11-02", end: "2026-11-02", day: "2", month: "Nov 2026",
     kind: "Invited talk", host: "Cohere Labs", logo: "/assets/images/logos/cohere.svg",
     title: "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training",
-    where: "Cohere Labs, Toronto, Canada",
+    where: "Cohere Labs (online)",
     note: "Every convergence proof for gradient descent assumes each update is a gradient. Self-repairing training breaks that assumption and still converges. The talk covered why, and where the proof stops.",
     href: "https://luma.com/p28sna3q", hrefLabel: "Event page",
     slides: links.cohereSlides,
@@ -224,6 +230,7 @@ export const talks: Talk[] = [
     note: "ML Collective's weekly research reading group, run by Rosanne Liu and Jason Yosinski since 2018. The talk went from a self-repairing network, to a theorem, to dead channels in published models.",
     href: links.dlct, hrefLabel: "Event page",
     slides: links.dlctSlides,
+    article: "/dead-channels",
   },
 ];
 
@@ -274,14 +281,14 @@ export const publications = [
   {
     authors: "R. A. D. Raadh",
     title: "OXIMO/AX09: Autonomous LLM-Dependent Commerce. A Twelve-Month Controlled Ablation Study",
-    venue: "Technical report, 2026. Twelve-month controlled field study on a live UK company (Black Bloxie LTD): removing OXIMO cut output by 91%.",
+    venue: "Prior work: technical report, 2026. Twelve-month controlled field study on a live UK company (Black Bloxie LTD): removing OXIMO cut output by 91%.",
     year: "2026", thumb: "oximo" as const,
     links: [{ label: "PDF", href: links.techPaper }, { label: "Whitepaper", href: links.whitepaper }],
   },
   {
     authors: "R. A. D. Raadh",
     title: "Can a Machine’s Own Failure Record Be Read? Evaluating the Human Usability and Reliability of Automatically Generated Neural Network Incident Logs",
-    venue: "Research proposal, International Academic Research Competition (IARCO 2026). Finalist; ranked 24th of 145 in the Junior division.",
+    venue: "Research proposal, presented online at the International Academic Research Competition (IARCO 2026). Finalist; ranked 24th of 145 in the Junior division.",
     year: "2026", thumb: "iarco" as const,
     links: [{ label: "Results", href: links.iarco }],
   },
@@ -356,9 +363,16 @@ export const pages = {
   "/lunar-fire-safety": {
     title: "Fire Safety in NASA's Moon Habitats — Rokib Al Dhin Raadh",
     description:
-      "A side project: NASA's lunar habitats will run at 34% oxygen, above most of its fire data. The exact rule for when a fire test still holds there.",
+      "A side project: NASA's lunar habitats are planned to run at 34% oxygen, above most of its fire data. The exact rule for when a fire test holds there.",
     image: "/og/lunar-fire-safety-v8.jpg",
-    imageAlt: "Solving a fire-safety problem in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
+    imageAlt: "An exact rule for a fire-safety question in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
+  },
+  "/manifesto": {
+    title: "The OXIEDO Manifesto — Rokib Al Dhin Raadh",
+    description:
+      "The OXIEDO manifesto by Rokib Al Dhin Raadh: why OXIEDO is working to open the black box of neural networks, and why training compute comes first.",
+    image: "/og/work-v9.jpg",
+    imageAlt: "The OXIEDO manifesto by Rokib Al Dhin Raadh: working to open the black box of neural networks",
   },
 } as const;
 
@@ -369,4 +383,41 @@ export type PagePath = keyof typeof pages;
 export type Article = { path: PagePath; date: string; dateLabel: string; minutes: number };
 export const articles: Article[] = [
   { path: "/dead-channels", date: "2026-11-05", dateLabel: "November 2026", minutes: 6 },
+];
+
+/** Frequently asked questions, rendered as visible text on /about. Plain-text
+ *  answers; every fact is stated elsewhere on the site. */
+export const faq: { q: string; a: string }[] = [
+  {
+    q: "Who is Rokib Al Dhin Raadh?",
+    a: "Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from Dhaka, Bangladesh. He is the founder and CEO of OXIEDO, the inventor of ORMAS, and a Technical Grant Advisor at Foresight Institute.",
+  },
+  {
+    q: "Is Rokib Raadh the same person as Rokib Al Dhin Raadh?",
+    a: "Yes. Rokib Al Dhin Raadh is his full name. He is also written Rokib Raadh or Raadh, and R. A. D. Raadh in citations. His X and GitHub handles use the spelling Raad (@Raad_X_, raad-x).",
+  },
+  {
+    q: "What is OXIEDO?",
+    a: "OXIEDO is working to open the black box of neural network training, so AI needs less compute. ORMAS is the first step. OXIEDO was first conceived in 2023 and founded in August 2026.",
+  },
+  {
+    q: "What is ORMAS?",
+    a: "ORMAS is the self-repairing neural network Rokib Al Dhin Raadh invented. It shows which parts of a network are learning, failing or dead while it trains, repairs them as it goes and records every change with its cause.",
+  },
+  {
+    q: "What has he published?",
+    a: "Four sole-authored papers: the ORMAS preprint (1 August), the DeepMath 2026 paper, a resets preprint (20 November, under review) and, as a side project, a lunar fire-safety preprint (22 November); and a technical report on OXIMO (prior work).",
+  },
+  {
+    q: "Is the ORMAS paper peer-reviewed?",
+    a: "The ORMAS preprint (August 2026) is not peer-reviewed. The DeepMath 2026 paper, on the stability of ORMAS training, was accepted after double-blind review.",
+  },
+  {
+    q: "Is he a university student?",
+    a: "No. He is hybrid homeschooled, a high school senior and a prospective undergraduate.",
+  },
+  {
+    q: "Where is the code?",
+    a: `ormas-monitor, an open training monitor for PyTorch, is on PyPI: ${links.monitor}. The ORMAS reference implementation, with code that reproduces all 383 experiments, is at ${links.code}.`,
+  },
 ];
