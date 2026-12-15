@@ -637,11 +637,6 @@ extending to Transformers is a compute and integration problem rather than an ar
 result gives a local stability guarantee. Global convergence stays open — as it does for every
 architecture in existence today.
 
-The overhead is real. PCGrad runs two backward passes, which sets a permanent **1.35× algorithmic
-floor**. The 2.16× wall-clock figure on CNNs is Python loop latency and can be optimised away; the
-1.35× cannot. On networks deep enough that silent failure is a genuine production risk, that is what
-structural transparency costs.
-
 A two-layer lesion on CIFAR-100 recovers only 7.4%. That is where a single isolated network stops
 being able to rebuild a complex manifold, and it is the honest edge of the method.
 
@@ -1795,9 +1790,6 @@ is an expected scope boundary: the attack is crafted specifically to evade the d
 
 **On ResNet-18 scale.** Vanilla ResNet-18 recovers to 92.6% versus ORMAS-ResNet's 91.7% — a −0.9pp
 gap. The baseline recovers blind, with no audit trail, but it does recover.
-
-**On computational overhead.** PCGrad's dual backward passes impose a permanent 1.35× algorithmic
-floor. The 2.16× wall-clock figure on CNNs is optimizable Python loop latency; the 1.35× is not.
 
 **On GlassBox's limits.** GlassBox provides *structural* telemetry — which nodes failed, when, and
 how. It does **not** provide semantic interpretability: it cannot tell you what concept a failing
