@@ -26,7 +26,11 @@ const nav: NavItem[] = [
   { to: links.oxiedo, label: "OXIEDO ↗", external: true },
 ];
 
-const elsewhere: { href: string; label: string }[] = [
+/** Profiles of the same person, each marked rel="me", so this site and those
+ *  profiles name each other. OXIEDO's site and its founder page link back here. */
+const elsewhere: { href: string; label: string; company?: boolean }[] = [
+  { href: links.oxiedo, label: "OXIEDO", company: true },
+  { href: "https://oxiedo.com/about#founder", label: "Founder page at OXIEDO", company: true },
   { href: links.orcid, label: "ORCID" },
   { href: links.openreviewProfile, label: "OpenReview" },
   { href: links.github, label: "GitHub" },
@@ -184,7 +188,7 @@ export default function SiteLayout({ children, hideCompanyLink = false }: { chil
             <div className="rx-foot-col">
               <p className="rx-foot-h">Elsewhere</p>
               <ul>
-                {elsewhere.map((l) => (
+                {elsewhere.filter((l) => !(hideCompanyLink && l.company)).map((l) => (
                   <li key={l.label}><a href={l.href} target="_blank" rel="me noreferrer">{l.label}</a></li>
                 ))}
               </ul>

@@ -1,17 +1,87 @@
-/* /manifesto: a short introduction to the OXIEDO manifesto. */
-.rx .ux-manifesto .umf-parts { padding: 48px 0 8px; }
-.rx .ux-manifesto .umf-parts h2,
-.rx .ux-manifesto .umf-note h2 { font-family: var(--rx-mono, ui-monospace, monospace); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rx-teal, #0b404d); margin: 0 0 16px; }
-.rx .ux-manifesto .umf-parts ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--pf-border-2, rgba(11, 64, 77, .16)); }
-.rx .ux-manifesto .umf-parts li { border-bottom: 1px solid var(--pf-border-2, rgba(11, 64, 77, .16)); }
-.rx .ux-manifesto .umf-parts a { display: grid; grid-template-columns: 48px minmax(0, 16em) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 18px 0; color: inherit; text-decoration: none; }
-.rx .ux-manifesto .umf-parts a:hover .umf-t { text-decoration: underline; }
-.rx .ux-manifesto .umf-n { font-family: var(--rx-mono, ui-monospace, monospace); font-size: 13px; color: var(--rx-teal, #0b404d); }
-.rx .ux-manifesto .umf-t { font-weight: 600; font-size: 17px; }
-.rx .ux-manifesto .umf-l { font-size: 17px; line-height: 1.55; color: var(--pf-ink-2); }
-.rx .ux-manifesto .umf-note { padding: 40px 0 56px; }
-.rx .ux-manifesto .umf-note p { font-size: 17px; line-height: 1.65; color: var(--pf-ink-2); max-width: 72ch; margin: 0; }
+/* /manifesto: the OXIEDO manifesto, republished from oxiedo.com/manifesto. */
+.rx .ux-manifesto { --umf-line: var(--pf-border-2, rgba(11, 64, 77, .16)); --umf-accent: var(--rx-teal, #0b404d); --umf-mono: var(--rx-mono, ui-monospace, monospace); }
+.rx .ux-manifesto .umf-source { font-size: 15px; color: var(--pf-ink-2); }
+.rx .ux-manifesto .umf-source a { color: inherit; }
+
+.rx .ux-manifesto .umf-opening { padding: 40px 0 16px; max-width: 736px; }
+.rx .ux-manifesto .umf-statement { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; font-weight: 500; margin: 0 0 16px; }
+.rx .ux-manifesto .umf-coda,
+.rx .ux-manifesto .umf-status { font-size: 17px; line-height: 1.6; color: var(--pf-ink-2); margin: 0 0 16px; }
+.rx .ux-manifesto .umf-index ol { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.rx .ux-manifesto .umf-index a { color: inherit; font-size: 15px; }
+.rx .ux-manifesto .umf-n { font-family: var(--umf-mono); font-size: 13px; color: var(--umf-accent); margin-right: 8px; }
+
+.rx .ux-manifesto .umf-part { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 24px; padding: 48px 0; border-top: 1px solid var(--umf-line); scroll-margin-top: 80px; }
+.rx .ux-manifesto .umf-mark { font-family: var(--umf-mono); font-size: 28px; color: var(--umf-accent); line-height: 1; padding-top: 6px; }
+.rx .ux-manifesto .umf-body { max-width: 736px; }
+.rx .ux-manifesto .umf-eyebrow,
+.rx .ux-manifesto .umf-q-state,
+.rx .ux-manifesto .umf-clock-name,
+.rx .ux-manifesto .umf-src { font-family: var(--umf-mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--umf-accent); margin: 0 0 10px; }
+.rx .ux-manifesto .umf-title { font-size: clamp(24px, 3vw, 32px); line-height: 1.25; margin: 0 0 20px; }
+.rx .ux-manifesto .umf-prose p,
+.rx .ux-manifesto .umf-body > p,
+.rx .ux-manifesto .umf-body li p,
+.rx .ux-manifesto .umf-body dd { font-size: 17px; line-height: 1.65; color: var(--pf-ink-2); }
+.rx .ux-manifesto .umf-prose p { margin: 0 0 16px; }
+.rx .ux-manifesto .umf-pull { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--umf-accent); }
+.rx .ux-manifesto .umf-pull p,
+.rx .ux-manifesto .umf-pull-line,
+.rx .ux-manifesto .umf-lede,
+.rx .ux-manifesto .umf-verdict { font-size: 20px; line-height: 1.45; font-weight: 500; color: inherit; margin: 24px 0 16px; }
+.rx .ux-manifesto .umf-sub { font-size: 19px; margin: 32px 0 12px; }
+.rx .ux-manifesto p.umf-sub { font-weight: 600; color: inherit; }
+
+.rx .ux-manifesto .umf-split,
+.rx .ux-manifesto .umf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.rx .ux-manifesto .umf-q,
+.rx .ux-manifesto .umf-cell { border: 1px solid var(--umf-line); border-radius: 10px; padding: 20px; }
+.rx .ux-manifesto .umf-q.is-open { border-style: dashed; }
+.rx .ux-manifesto .umf-q h3,
+.rx .ux-manifesto .umf-cell h3,
+.rx .ux-manifesto .umf-principles h3,
+.rx .ux-manifesto .umf-horizons h3 { font-size: 21px; margin: 0 0 8px; }
+.rx .ux-manifesto .umf-q p:last-child,
+.rx .ux-manifesto .umf-cell p { font-size: 16px; line-height: 1.6; color: var(--pf-ink-2); margin: 0; }
+
+.rx .ux-manifesto .umf-clocks,
+.rx .ux-manifesto .umf-principles,
+.rx .ux-manifesto .umf-figures,
+.rx .ux-manifesto .umf-journey,
+.rx .ux-manifesto .umf-horizons { list-style: none; margin: 16px 0; padding: 0; }
+.rx .ux-manifesto .umf-clocks li,
+.rx .ux-manifesto .umf-principles li,
+.rx .ux-manifesto .umf-horizons li { border-top: 1px solid var(--umf-line); padding: 16px 0; }
+.rx .ux-manifesto .umf-clocks p { margin: 0 0 4px; }
+.rx .ux-manifesto .umf-clock-when { font-size: 14px; font-weight: 600; }
+.rx .ux-manifesto .umf-principles p { margin: 0; }
+
+.rx .ux-manifesto .umf-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rx .ux-manifesto .umf-figures li { border: 1px solid var(--umf-line); border-radius: 10px; padding: 16px; }
+.rx .ux-manifesto .umf-figures p { margin: 0 0 6px; font-size: 15px; }
+.rx .ux-manifesto .umf-figures p.umf-big { font-size: 30px; font-weight: 600; color: inherit; line-height: 1.1; }
+.rx .ux-manifesto .umf-big span { font-size: 16px; font-weight: 500; }
+.rx .ux-manifesto .umf-journey li { display: grid; grid-template-columns: 40px 9em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--umf-line); font-size: 16px; }
+.rx .ux-manifesto .umf-jk { font-weight: 600; }
+.rx .ux-manifesto .umf-horizons dl { margin: 0; }
+.rx .ux-manifesto .umf-horizons dl > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; margin: 6px 0; }
+.rx .ux-manifesto .umf-horizons dt { font-family: var(--umf-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--umf-accent); padding-top: 5px; }
+.rx .ux-manifesto .umf-horizons dd { margin: 0; font-size: 16px; }
+.rx .ux-manifesto .umf-sources { margin: 16px 0 0; font-size: 15px; }
+.rx .ux-manifesto .umf-sources summary { cursor: pointer; font-weight: 600; }
+.rx .ux-manifesto .umf-sources ul { margin: 12px 0 0; padding-left: 20px; }
+.rx .ux-manifesto .umf-sources li { margin: 6px 0; }
+
+.rx .ux-manifesto .umf-close { padding: 48px 0 64px; border-top: 1px solid var(--umf-line); max-width: 736px; }
+.rx .ux-manifesto .umf-sign { font-size: 15px; color: var(--pf-ink-2); margin: 0 0 20px; }
+
 @media (max-width: 700px) {
-  .rx .ux-manifesto .umf-parts a { grid-template-columns: 36px minmax(0, 1fr); }
-  .rx .ux-manifesto .umf-l { grid-column: 2; }
+  .rx .ux-manifesto .umf-part { grid-template-columns: minmax(0, 1fr); }
+  .rx .ux-manifesto .umf-mark { font-size: 20px; margin-bottom: 8px; }
+  .rx .ux-manifesto .umf-split,
+  .rx .ux-manifesto .umf-grid,
+  .rx .ux-manifesto .umf-figures { grid-template-columns: minmax(0, 1fr); }
+  .rx .ux-manifesto .umf-journey li { grid-template-columns: 32px minmax(0, 1fr); }
+  .rx .ux-manifesto .umf-journey li > span:last-child { grid-column: 2; }
+  .rx .ux-manifesto .umf-horizons dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }

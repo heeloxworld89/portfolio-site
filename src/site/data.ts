@@ -8,8 +8,8 @@ export const CV_VERSION = "2026-12-14c";
  *  HTML, llms-full.txt and the sitemap, not merely hidden. Set to true to
  *  bring it all back. */
 export const SHOW_INVESTMENT = false;
-// Turn on once oxiedo.com/manifesto is live, so raadh.me never links to a missing page.
-export const SHOW_MANIFESTO = false;
+// On since oxiedo.com/manifesto went live (15 December 2026). Off would hide raadh.me/manifesto again.
+export const SHOW_MANIFESTO = true;
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
