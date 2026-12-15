@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { links, pages, type PagePath } from "./data";
+import { SHOW_MANIFESTO, links, pages, type PagePath } from "./data";
 
 type NavChild = { to: string; label: string; note: string };
 type NavItem = { to: string; label: string; external?: boolean; footerOnly?: boolean; children?: NavChild[] };
@@ -17,6 +17,8 @@ const nav: NavItem[] = [
   { to: "/articles", label: "Articles" },
   // Prior work (a side project): kept out of the Research menu, linked here.
   { to: "/lunar-fire-safety", label: "Lunar fire safety (side project)", footerOnly: true },
+  // The OXIEDO manifesto: footer only, shown once oxiedo.com/manifesto is live.
+  ...(SHOW_MANIFESTO ? [{ to: "/manifesto", label: "Manifesto", footerOnly: true }] : []),
   { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/evidence", label: "Evidence" },

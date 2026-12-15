@@ -183,4 +183,3 @@ body:has(.ux-work) { overflow-x: clip; overflow-y: visible; }
 .rx .ux-work .uw-prior { border-top: 1px solid var(--pf-border-2, rgba(11, 64, 77, .16)); padding: 40px 0 8px; margin: 8px 0 32px; }
 .rx .ux-work .uw-prior h2 { font-family: var(--rx-mono, ui-monospace, monospace); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rx-teal, #0b404d); margin: 0 0 12px; }
 .rx .ux-work .uw-prior p { font-size: 17px; line-height: 1.65; color: var(--pf-ink-2); max-width: 72ch; margin: 0; }
-.rx .ux-work .uw-manifesto .uw-manifesto-link { margin-top: 14px; }

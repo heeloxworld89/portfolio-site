@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const indexPath = path.join(dist, "index.html");
 
-const { render, pages, schemaFor, deepmathCitation, SHOW_INVESTMENT, evidence, evidenceChecked } =
+const { render, pages, schemaFor, deepmathCitation, SHOW_INVESTMENT, SHOW_MANIFESTO, evidence, evidenceChecked } =
   await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
 
 // Each route gets its own HTML file with its own title, description and
@@ -31,6 +31,10 @@ const routes = [
   { path: "/lunar-fire-safety", file: "lunar-fire-safety.html", mustContain: 'id="lf-fm2"' },
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
+  // A short introduction to the OXIEDO manifesto (the original is on oxiedo.com).
+  // While SHOW_MANIFESTO is false it is built but noindex, unlinked, and left out
+  // of the sitemap and llms-full.txt, so nothing points at a page that is not live.
+  { path: "/manifesto", file: "manifesto.html", mustContain: 'class="umf-parts"', minBytes: 2_000, hidden: !SHOW_MANIFESTO },
 ];
 const unlisted = Object.keys(pages).filter((p) => !routes.some((r) => r.path === p));
 if (unlisted.length) throw new Error(`prerender: add ${unlisted.join(", ")} to routes in scripts/prerender.mjs`);
@@ -50,7 +54,7 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k].isEntry);
 const pageModules = {
   "/": "Home", "/research": "ResearchPage", "/work": "WorkPage", "/about": "AboutPage",
   "/evidence": "EvidencePage", "/deepmath": "DeepMathPage", "/dead-channels": "DeadChannelsPage",
-  "/lunar-fire-safety": "LunarFirePage", "/articles": "ArticlesPage", 404: "NotFoundPage",
+  "/lunar-fire-safety": "LunarFirePage", "/articles": "ArticlesPage", "/manifesto": "ManifestoPage", 404: "NotFoundPage",
 };
 const pageAssets = (route) => {
   const key = `src/site/pages/${pageModules[route]}.tsx`;
@@ -174,6 +178,7 @@ for (const r of routes) {
   html = setMeta(html, "name", "twitter:image", image);
   html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  if (r.hidden) html = html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex, follow$2");
   // Per-page structured data (src/site/schema.ts) replaces the shell's default graph.
   html = html.replace(ldRe, () => `<script type="application/ld+json">${schemaFor(r.path, lastmod)}</script>`);
   // Highwire Press citation tags (Google Scholar) for the DeepMath paper.
@@ -293,10 +298,10 @@ function pageText(html, page) {
 
 const header = `# Rokib Al Dhin Raadh — full site text
 
-> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/").map((r) => r.path).join(", ")}), generated at build time from the same render the site serves. Each page starts with a "Source:" line giving its URL.
+> Complete text of https://www.raadh.me/ and its pages (${routes.filter((r) => r.path !== "/" && !r.hidden).map((r) => r.path).join(", ")}), generated at build time from the same render the site serves. Each page starts with a "Source:" line giving its URL.
 > Curated summary: https://www.raadh.me/llms.txt
 `;
-const text = routes.map((r) => `\n---\nSource: ${SITE}${r.path === "/" ? "/" : r.path}\n\n${pageText(rendered[r.path], r.path)}\n`).join("");
+const text = routes.filter((r) => !r.hidden).map((r) => `\n---\nSource: ${SITE}${r.path === "/" ? "/" : r.path}\n\n${pageText(rendered[r.path], r.path)}\n`).join("");
 fs.writeFileSync(path.join(dist, "llms-full.txt"), header + text);
 console.log(`prerender: llms-full.txt ${(text.length / 1024).toFixed(0)} KB`);
 
@@ -332,6 +337,15 @@ console.log(`prerender: evidence.json (${claims.length} claims)`);
 // documents here. /llms-full.txt and /evidence.json are left out: they are
 // machine-readable copies of pages already listed (llms-full.txt is also
 // noindex, see vercel.json), and are linked from /llms.txt and /evidence.
+// llms.txt names the manifesto (under Optional, as aims rather than results) only once it is live.
+if (SHOW_MANIFESTO) {
+  const llmsPath = path.join(dist, "llms.txt");
+  const llms = fs.readFileSync(llmsPath, "utf8");
+  const line = "- [The OXIEDO manifesto](https://oxiedo.com/manifesto): beliefs and aims, not results; introduction at https://www.raadh.me/manifesto. For what OXIEDO does and has shown, see the sections above.";
+  if (!llms.includes("## Optional")) throw new Error("llms.txt: expected an Optional section for the manifesto line");
+  if (!llms.includes(line)) fs.writeFileSync(llmsPath, llms.replace(/(## Optional\n\n[^\n]*\n\n)/, `$1${line}\n`));
+}
+
 const SITEMAP = [
   { loc: "/", freq: "weekly", prio: "1.0", name: "Home", note: "Profile, publications, news and talks" },
   { loc: "/research", freq: "monthly", prio: "0.9", name: "Research: ORMAS", note: "Working to open the black box of neural network training: method, 383 experiments, stability analysis" },
@@ -347,8 +361,9 @@ const SITEMAP = [
   { loc: "/assets/pdf/oxiedo_investor_whitepaper.pdf", file: "dist/assets/pdf/oxiedo_investor_whitepaper.pdf", freq: "yearly", prio: "0.6", name: "OXIEDO whitepaper", investment: true },
   { loc: "/assets/pdf/oxiedo_pitch_deck.pdf", file: "dist/assets/pdf/oxiedo_pitch_deck.pdf", freq: "monthly", prio: "0.6", name: "OXIEDO pitch deck", investment: true },
   { loc: "/llms.txt", file: "dist/llms.txt", freq: "weekly", prio: "0.5", name: "llms.txt: profile for AI assistants" },
-].filter((e) => SHOW_INVESTMENT || !e.investment); // investment PDFs stay on disk, unlisted while hidden
-const missing = routes.filter((r) => !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
+  { loc: "/manifesto", freq: "monthly", prio: "0.5", name: "The OXIEDO manifesto", note: "Introduction to the OXIEDO manifesto; the full text is on oxiedo.com", manifesto: true },
+].filter((e) => (SHOW_INVESTMENT || !e.investment) && (SHOW_MANIFESTO || !e.manifesto)); // hidden entries stay on disk, unlisted
+const missing = routes.filter((r) => !r.hidden && !SITEMAP.some((e) => e.loc === r.path)).map((r) => r.path);
 if (missing.length) throw new Error(`sitemap: add ${missing.join(", ")} to SITEMAP in scripts/prerender.mjs`);
 const xmlEsc = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const urls = SITEMAP.map((e) => {

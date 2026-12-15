@@ -35,6 +35,10 @@
     "lastmod": "2026-12-09",
     "hash": "61275efcbc956a72"
   },
+  "/manifesto": {
+    "lastmod": "2026-12-15",
+    "hash": "afa4a4f2940299e3"
+  },
   "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf": {
     "lastmod": "2026-12-14",
     "hash": "1541c0a55d754ee3"
@@ -44,7 +48,7 @@
     "hash": "cbf3f594ba5fa77d"
   },
   "/llms.txt": {
-    "lastmod": "2026-12-14",
+    "lastmod": "2026-12-15",
     "hash": "d73b626db9782b5e"
   }
 }

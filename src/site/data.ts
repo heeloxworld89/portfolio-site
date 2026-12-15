@@ -367,6 +367,13 @@ export const pages = {
     image: "/og/lunar-fire-safety-v8.jpg",
     imageAlt: "An exact rule for a fire-safety question in NASA's plans for the Moon: a side project by Rokib Al Dhin Raadh",
   },
+  "/manifesto": {
+    title: "The OXIEDO Manifesto — Rokib Al Dhin Raadh",
+    description:
+      "The OXIEDO manifesto by Rokib Al Dhin Raadh: why OXIEDO is working to open the black box of neural networks, and why training compute comes first.",
+    image: "/og/work-v9.jpg",
+    imageAlt: "The OXIEDO manifesto by Rokib Al Dhin Raadh: working to open the black box of neural networks",
+  },
 } as const;
 
 export type PagePath = keyof typeof pages;

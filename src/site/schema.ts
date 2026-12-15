@@ -8,7 +8,8 @@ import { SHOW_INVESTMENT, articles, faq, links, pages } from "./data";
 const SITE = "https://www.raadh.me";
 // Most entities live under the home page's IRI (https://www.raadh.me/#key);
 // an entity that is the main content of its own page gets that page's IRI.
-const OWN_IRI: Record<string, string> = { "dead-channels": `${SITE}/dead-channels#article` };
+// The manifesto's original is on oxiedo.com, so it keeps that IRI here and there.
+const OWN_IRI: Record<string, string> = { "dead-channels": `${SITE}/dead-channels#article`, manifesto: "https://oxiedo.com/manifesto#manifesto" };
 const id = (frag: string) => OWN_IRI[frag] ?? `${SITE}/#${frag}`;
 const ref = (frag: string) => ({ "@id": id(frag) });
 // The entity definition: a complete answer to "Who is Rokib Al Dhin Raadh?"
@@ -570,6 +571,7 @@ const pageMeta: Record<PageKey, { type: string; crumbs: Crumb[]; main: string; a
   "/about": { type: "AboutPage", crumbs: [["About", "/about"]], main: "person", about: ["person"] },
   "/evidence": { type: "WebPage", crumbs: [["Evidence", "/evidence"]], main: "person", about: ["person", "ormas-preprint", "deepmath-paper", "oxiedo"] },
   "/deepmath": { type: "WebPage", crumbs: [["Research", "/research"], ["DeepMath 2026", "/deepmath"]], main: "deepmath-paper", about: ["deepmath-paper", "deepmath-2026", "cohere-labs-talk-2026", "ormas-monitor"] },
+  "/manifesto": { type: "WebPage", crumbs: [["Manifesto", "/manifesto"]], main: "manifesto", about: ["manifesto"] },
   "/articles": { type: "CollectionPage", crumbs: [["Articles", "/articles"]], main: "articles", about: ["dead-channels"] },
   "/dead-channels": {
     type: "WebPage", crumbs: [["Articles", "/articles"], ["VGG-19-BN spends 18.6% of its compute on dead channels", "/dead-channels"]],
@@ -581,11 +583,28 @@ const pageMeta: Record<PageKey, { type: string; crumbs: Crumb[]; main: string; a
 /** Pages that show the Cohere Labs talk's video player. */
 const VIDEO_ROUTES = new Set<string>(["/", "/deepmath"]);
 
+// The OXIEDO manifesto: beliefs and aims, not results. Described only on
+// /manifesto, so none of its aims enter the person's or OXIEDO's descriptions.
+const manifesto = {
+  "@type": "CreativeWork",
+  "@id": id("manifesto"),
+  name: "The OXIEDO manifesto",
+  headline: "We are working to open the black box of neural networks.",
+  genre: "Manifesto",
+  description:
+    "OXIEDO's statement of beliefs and aims: why it is working to open the black box of neural networks, why training compute comes first, how far the work has come, what it holds itself to and where it could lead. It states aims, not results.",
+  url: links.manifesto,
+  mainEntityOfPage: links.manifesto,
+  inLanguage: "en",
+  author: ref("person"),
+  publisher: ref("oxiedo"),
+};
+
 const entities: Record<string, object> = {
   website, person, oxiedo, "black-bloxie": blackBloxie, "ormas-preprint": ormasPreprint, "deepmath-paper": deepmathPaper,
   "resets-preprint": resetsPreprint, "fire-preprint": firePreprint, "lunar-project": lunarProject, "deepmath-2026": deepmath,
   "cohere-labs-talk-2026": cohereTalk, "dlct-talk-2026": dlctTalk, "ormas-code": ormasCode, "ormas-monitor": ormasMonitor,
-  oximo, "oximo-report": oximoReport, "dead-channels": deadChannels, articles: articleList,
+  oximo, "oximo-report": oximoReport, "dead-channels": deadChannels, articles: articleList, manifesto,
 };
 const keyOf = new Map(Object.keys(entities).map((k) => [id(k), k]));
 

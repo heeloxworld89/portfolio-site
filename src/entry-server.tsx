@@ -5,7 +5,7 @@ import { StrictMode } from "react";
 import { prerenderToNodeStream } from "react-dom/static";
 import { StaticRouter } from "react-router";
 import App from "./App";
-export { pages, SHOW_INVESTMENT } from "./site/data";
+export { pages, SHOW_INVESTMENT, SHOW_MANIFESTO } from "./site/data";
 export { schemaFor, deepmathCitation } from "./site/schema";
 
 export async function render(url: string): Promise<string> {

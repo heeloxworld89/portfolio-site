@@ -37,6 +37,7 @@ const DeepMathPage = lazyPage(() => import("./site/pages/DeepMathPage"));
 const DeadChannelsPage = lazyPage(() => import("./site/pages/DeadChannelsPage"));
 const ArticlesPage = lazyPage(() => import("./site/pages/ArticlesPage"));
 const LunarFirePage = lazyPage(() => import("./site/pages/LunarFirePage"));
+const ManifestoPage = lazyPage(() => import("./site/pages/ManifestoPage"));
 const NotFoundPage = lazyPage(() => import("./site/pages/NotFoundPage"));
 
 import ScrollTopBehaviour from "./components/common/ScrollToTopBehaviour";
@@ -98,6 +99,7 @@ function App() {
               <Route path="/evidence" element={<EvidencePage />} />
               <Route path="/deepmath" element={<DeepMathPage />} />
               <Route path="/dead-channels" element={<DeadChannelsPage />} />
+              <Route path="/manifesto" element={<ManifestoPage />} />
               <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/lunar-fire-safety" element={<LunarFirePage />} />
               <Route path="*" element={<NotFoundPage />} />
