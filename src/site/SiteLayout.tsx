@@ -14,11 +14,11 @@ const nav: NavItem[] = [
       { to: "/deepmath", label: "DeepMath 2026", note: "Peer-reviewed stability paper and poster" },
     ],
   },
-  { to: "/articles", label: "Articles" },
-  // Prior work (a side project): kept out of the Research menu, linked here.
+  // The OXIEDO manifesto: in the header, shown while oxiedo.com/manifesto is live.
+  ...(SHOW_MANIFESTO ? [{ to: "/manifesto", label: "Manifesto" }] : []),
+  // Articles and prior work (a side project): footer only.
+  { to: "/articles", label: "Articles", footerOnly: true },
   { to: "/lunar-fire-safety", label: "Lunar fire safety (side project)", footerOnly: true },
-  // The OXIEDO manifesto: footer only, shown once oxiedo.com/manifesto is live.
-  ...(SHOW_MANIFESTO ? [{ to: "/manifesto", label: "Manifesto", footerOnly: true }] : []),
   { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/evidence", label: "Evidence" },
