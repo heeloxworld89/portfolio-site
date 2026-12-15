@@ -5,6 +5,7 @@ import CVBlackBloxie from "@/components/common/cv/CVBlackBloxie";
 import CVVentures from "@/components/common/cv/CVVentures";
 import SiteLayout from "../SiteLayout";
 import KeyFacts from "../KeyFacts";
+import { SHOW_MANIFESTO, links } from "../data";
 import "../ux/work.css";
 
 /* OXIEDO first, as the focus; then the prior work that led to it, newest
@@ -93,6 +94,19 @@ export default function WorkPage() {
         <div className="rx-deep">
           <div className="rx-wrap">
             <CVBusiness />
+            {SHOW_MANIFESTO && (
+              <section className="uw-prior uw-manifesto" id="manifesto" aria-labelledby="manifesto-h">
+                <h2 id="manifesto-h">The OXIEDO manifesto</h2>
+                <p>
+                  A network that cannot say which part of it failed has to be trained again. OXIEDO is working to open the
+                  black box of neural networks, so ML teams stop paying twice for the same training. The manifesto sets out
+                  why compute comes first, how far the work has come, what we hold ourselves to, and where it could lead.
+                </p>
+                <p className="uw-manifesto-link">
+                  <a href={links.manifesto}>Read the manifesto at oxiedo.com &rarr;</a>
+                </p>
+              </section>
+            )}
             <section className="uw-prior" id="prior-work" aria-labelledby="prior-work-h">
               <h2 id="prior-work-h">Prior work</h2>
               <p>

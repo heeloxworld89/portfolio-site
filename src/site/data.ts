@@ -8,6 +8,8 @@ export const CV_VERSION = "2026-12-14c";
  *  HTML, llms-full.txt and the sitemap, not merely hidden. Set to true to
  *  bring it all back. */
 export const SHOW_INVESTMENT = false;
+// Turn on once oxiedo.com/manifesto is live, so raadh.me never links to a missing page.
+export const SHOW_MANIFESTO = false;
 
 export const links = {
   cv: `/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf?v=${CV_VERSION}`,
@@ -26,6 +28,7 @@ export const links = {
   oximoCode: "https://anonymous.4open.science/r/oximo-5C73/README.md",
   deepmath: "https://deepmath-conference.com/",
   oxiedo: "https://oxiedo.com",
+  manifesto: "https://oxiedo.com/manifesto",
   invest: "https://oxiedo.com/invest",
   deck: "/assets/pdf/oxiedo_pitch_deck.pdf",
   techPaper: "/assets/pdf/oxiedo_academic_research_paper.pdf",
