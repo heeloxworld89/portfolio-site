@@ -41,7 +41,7 @@ const routes = [
     path: "/manifesto", file: "manifesto.html", mustContain: 'id="moonshot"', hidden: !SHOW_MANIFESTO, noSitemap: true,
     canonical: "https://oxiedo.com/manifesto", ogType: "article",
     ogTitle: "The Oxiedo Manifesto: working to open the black box of neural networks",
-    ogImage: "https://oxiedo.com/og/home-v4.png",
+    ogImage: "https://oxiedo.com/og/home-v5.png",
   },
 ];
 const unlisted = Object.keys(pages).filter((p) => !routes.some((r) => r.path === p));
