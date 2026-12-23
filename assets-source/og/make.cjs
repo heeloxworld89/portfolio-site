@@ -57,6 +57,13 @@ const cards = {
     chips: [["292 of 5,504", "flagged channels"], ["18.6%", "fewer operations"], ["10,000", "test photos"]],
     wide: true,
   },
+  "how-reviewers-read": {
+    k: "Rokib Al Dhin Raadh · Article",
+    h: "How reviewers <em>actually read</em> your paper",
+    t: "Reviewers skim a paper along a predictable path. Five rules for papers that survive it, from Figure 1 to matching every verb to its evidence.",
+    chips: [["Figure 1", "tells the whole story"], ["1", "contribution"], ["prove ≠ observe", "verbs are claims"]],
+    wide: true,
+  },
   "lunar-fire-safety": {
     k: "Side project · Lunar fire safety",
     h: "An exact rule for a fire-safety question in <em>NASA's plans for the Moon.</em>",

@@ -27,13 +27,17 @@
     "lastmod": "2026-12-14",
     "hash": "39a7d0cf7b480649"
   },
+  "/how-reviewers-read": {
+    "lastmod": "2026-12-23",
+    "hash": "ee71dd0fe716cbd9"
+  },
   "/lunar-fire-safety": {
     "lastmod": "2026-12-14",
     "hash": "3b1a98a4e3298300"
   },
   "/articles": {
-    "lastmod": "2026-12-09",
-    "hash": "61275efcbc956a72"
+    "lastmod": "2026-12-23",
+    "hash": "e0fe862b0693638c"
   },
   "/manifesto": {
     "lastmod": "2026-12-15",
@@ -49,6 +53,6 @@
   },
   "/llms.txt": {
     "lastmod": "2026-12-23",
-    "hash": "44f0ad5ce838fc7d"
+    "hash": "c117fbe152072513"
   }
 }

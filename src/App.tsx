@@ -35,6 +35,7 @@ const AboutPage = lazyPage(() => import("./site/pages/AboutPage"));
 const EvidencePage = lazyPage(() => import("./site/pages/EvidencePage"));
 const DeepMathPage = lazyPage(() => import("./site/pages/DeepMathPage"));
 const DeadChannelsPage = lazyPage(() => import("./site/pages/DeadChannelsPage"));
+const ReviewersReadPage = lazyPage(() => import("./site/pages/ReviewersReadPage"));
 const ArticlesPage = lazyPage(() => import("./site/pages/ArticlesPage"));
 const LunarFirePage = lazyPage(() => import("./site/pages/LunarFirePage"));
 const ManifestoPage = lazyPage(() => import("./site/pages/ManifestoPage"));
@@ -99,6 +100,7 @@ function App() {
               <Route path="/evidence" element={<EvidencePage />} />
               <Route path="/deepmath" element={<DeepMathPage />} />
               <Route path="/dead-channels" element={<DeadChannelsPage />} />
+              <Route path="/how-reviewers-read" element={<ReviewersReadPage />} />
               <Route path="/manifesto" element={<ManifestoPage />} />
               <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/lunar-fire-safety" element={<LunarFirePage />} />
