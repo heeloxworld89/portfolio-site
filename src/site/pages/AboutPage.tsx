@@ -120,7 +120,7 @@ export default function AboutPage() {
               },
               {
                 k: "Education",
-                v: "Hybrid homeschooled high school senior and prospective undergraduate; seven MIT Open Learning (MITx) programs; DeepLearning.AI Deep Learning Specialization.",
+                v: "Hybrid homeschooled high school senior; offered conditional admission to Tetr College of Business (BSc in Artificial Intelligence, Class of 2031) with a USD 100,000 scholarship; seven MIT Open Learning (MITx) programs; DeepLearning.AI Deep Learning Specialization.",
               },
               {
                 k: "Contact",

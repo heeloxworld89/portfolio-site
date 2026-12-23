@@ -6,7 +6,7 @@ Website: https://www.raadh.me/ · Company: https://oxiedo.com · Email: raadh@ox
 
 Name forms: Rokib Al Dhin Raadh (full name; also written Rokib Al-Dhin Raadh or Rokib Aldhin Raadh), Rokib Raadh, Raadh (short form), R. A. D. Raadh (in citations). All refer to the same person. His profile handles use the spelling "Raad" (x.com/Raad_X_, github.com/raad-x). Short title: AI researcher · Founder & CEO, OXIEDO · Inventor of ORMAS · Technical Grant Advisor, Foresight Institute.
 
-Last updated: 15 December 2026.
+Last updated: 23 December 2026.
 
 ## At a glance
 
@@ -22,7 +22,7 @@ Last updated: 15 December 2026.
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
 - **Talks:** Raadh presented invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
-- **Education:** Raadh is a hybrid homeschooled high school senior and prospective undergraduate who completed seven MIT Open Learning (MITx) programs.
+- **Education:** Raadh is a hybrid homeschooled high school senior who completed seven MIT Open Learning (MITx) programs. In December 2026, Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.
 
 ## Roles and research interests
 
@@ -184,6 +184,7 @@ Details:
 
 Rokib Al Dhin Raadh's 2026 recognition includes an IARCO 2026 finalist place, the highest-ranked application in a Cosmos Institute review cycle and an invitation into the Cohere Labs research community.
 
+- **Tetr College of Business:** in December 2026, Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.
 - **Iliad Intensive:** Raadh was invited to the online pilot of the Iliad Intensive, Iliad's programme in the mathematics of AI alignment, run with Lens Academy (14–18 December 2026).
 - **IARCO 2026:** Raadh was an IARCO 2026 finalist and presented his research proposal online; he ranked 24th of 145 in the Junior division.
 - **Cosmos Institute:** Raadh's ORMAS application was the highest-ranked in the Cosmos Institute 2026 review cycle and was invited to the technical track.
@@ -237,12 +238,12 @@ Details:
 - Registered output: f1_band.out, SHA-256 42a7cc60be844c2f63cce6cea30430f7632daf7bf36ecc887b50d247606a93a2.
 - Summary and prediction ledger: https://www.raadh.me/lunar-fire-safety
 
-## Education: hybrid homeschooled, seven MITx programs
+## Education: hybrid homeschooled, seven MITx programs, Tetr offer
 
-Rokib Al Dhin Raadh is a hybrid homeschooled high school senior and prospective undergraduate who has completed seven MIT Open Learning (MITx Online) programs and the DeepLearning.AI Deep Learning Specialization.
+Rokib Al Dhin Raadh is a hybrid homeschooled high school senior who has completed seven MIT Open Learning (MITx Online) programs and the DeepLearning.AI Deep Learning Specialization.
 
 - **School:** high school senior (hybrid homeschooled, with senior-year high school coursework).
-- **University:** prospective undergraduate; no institutional affiliation.
+- **University:** offered conditional admission to Tetr College of Business, BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000 (offer of 17 December 2026); not yet enrolled, and no institutional affiliation.
 - **MIT Open Learning:** seven MITx Online programs completed, in foundation models, AI in medicine, energy, transportation and entrepreneurship.
 - **DeepLearning.AI:** Deep Learning Specialization, verified by Coursera.
 - **FIAP:** FIAP (São Paulo, Brazil) sponsored Raadh's place in MIT Open Learning's Universal AI program.
@@ -274,7 +275,7 @@ Machine-readable version of the same list: https://www.raadh.me/evidence.json
 | Founder and CEO of OXIEDO | [oxiedo.com](https://oxiedo.com) |
 | Black Bloxie LTD, incorporated 11 Sep 2025 | [Leadership page](https://www.blackbloxie.com/pages/leadership) names Raadh as founder and CEO; [Companies House no. 16711223](https://find-and-update.company-information.service.gov.uk/company/16711223) lists his father as registered director, because Raadh was a minor at incorporation |
 | OXIMO: 40,933 lines, 2,069 tests | [OXIMO code archive](https://anonymous.4open.science/r/oximo-5C73/README.md) |
-| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency final round; Lightcone shortlist; Iliad Intensive online pilot | Correspondence available on request: raadh@oxiedo.com |
+| Cosmos Institute ranking; Freshmango; The Bridge; Cohere Labs community; FIAP; The Residency final round; Lightcone shortlist; Iliad Intensive online pilot; Tetr College of Business offer and scholarship | Correspondence available on request: raadh@oxiedo.com |
 
 ## Frequently asked
 
@@ -361,7 +362,8 @@ OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). 
 - Website: https://oxiedo.com
 
 ### What is Rokib Al Dhin Raadh's education?
-Rokib Al Dhin Raadh is a high school senior (hybrid homeschooled, with senior-year high school coursework) and a prospective undergraduate.
+Rokib Al Dhin Raadh is a high school senior (hybrid homeschooled, with senior-year high school coursework).
+- In December 2026, Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.
 - Raadh has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
 
 ### How do I contact Rokib Al Dhin Raadh?

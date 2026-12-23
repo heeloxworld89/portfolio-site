@@ -1,6 +1,6 @@
 // Single source for the facts the profile pages repeat.
 
-export const CV_VERSION = "2026-12-14c";
+export const CV_VERSION = "2026-12-23";
 
 /** Investment and fundraising content (investor deck, oxiedo.com/invest, the
  *  round, use of funds, "raising capital"). The text stays in the code; while
@@ -78,6 +78,11 @@ export function youtubeId(url: string): string {
 export type NewsItem = { date: string; kind: string; title: string; body: string; href?: string };
 
 export const news: NewsItem[] = [
+  {
+    date: "17 Dec 2026", kind: "Admission",
+    title: "Offered admission to Tetr College of Business, with a USD 100,000 scholarship",
+    body: "Tetr College of Business offered Raadh conditional admission to its Bachelor of Science in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.",
+  },
   {
     date: "Dec 2026", kind: "Role",
     title: "Joins Foresight Institute as a Technical Grant Advisor",
@@ -414,7 +419,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Is he a university student?",
-    a: "No. He is hybrid homeschooled, a high school senior and a prospective undergraduate.",
+    a: "Not yet. He is hybrid homeschooled and a high school senior. In December 2026 Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.",
   },
   {
     q: "Where is the code?",

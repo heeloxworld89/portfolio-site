@@ -139,12 +139,12 @@ export default function CVEducation() {
       <div>
         
         <div className="edu-status">
-          <span>High school senior · Prospective undergraduate</span>
+          <span>High school senior · Offered admission, Tetr College of Business (Class of 2031)</span>
         </div>
         
         <div className="content">
           <p className="edu-intro">
-            Hybrid homeschooled, with senior-year high school coursework, and a prospective undergraduate. Independent study in machine learning, control theory and the mathematics of learning dynamics. Each subject was learned because the work demanded it, including four well beyond software:
+            Hybrid homeschooled, with senior-year high school coursework. In December 2026 Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur &amp; Innovation Scholarship, valued at USD 100,000. Independent study in machine learning, control theory and the mathematics of learning dynamics. Each subject was learned because the work demanded it, including four well beyond software:
           </p>
           
           <div className="edu-grid">
