@@ -96,6 +96,11 @@ export const news: NewsItem[] = [
     href: links.math4ai,
   },
   {
+    date: "2026", kind: "Study",
+    title: "Paid reviewer in a Johns Hopkins study of AI-assisted peer review",
+    body: "Raadh reviewed assigned papers with an AI assistant as a paid reviewer in “Building AI for Democracy and Democracy for AI”, a study by the Normativity Lab at Johns Hopkins University, led by Prof. Gillian Hadfield. It is a research-study role, not a journal or conference reviewer role.",
+  },
+  {
     date: "Dec 2026", kind: "Selection",
     title: "Joining the online pilot of the Iliad Intensive",
     body: "Iliad, which runs month-long intensives in the mathematics of AI alignment, invited Raadh to the online pilot of the Iliad Intensive, run with Lens Academy from 14 to 18 December 2026.",
