@@ -23,9 +23,9 @@ const marks: Mark[] = [
   { name: "AAAI-27", word: "AAAI", sup: "2027", tag: "Workshop reviewer", note: "Reviewer for the 2nd MATH4AI Workshop, Montréal, February 2027" },
   { name: "Cohere Labs", logo: L + "cohere.svg", tag: "Invited talk", note: "Invited talk at Cohere Labs (online), November 2026; member of its research community" },
   { name: "Foresight Institute", word: "Foresight", sup: "Institute", tag: "Technical Grant Advisor", note: "Raadh joined Foresight Institute in December 2026 to review proposals for its AI for Science & Safety grants. Founded in 1986, Foresight awards the Feynman Prize in Nanotechnology.", feature: { to: links.foresight, label: "The grant programme", facts: ["Founded 1986", "Joined Dec 2026"] } },
+  { name: "Tetr College of Business", word: "Tetr", sup: "College", tag: "USD 100,000 scholarship", note: "Offered conditional admission to the BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000" },
   { name: "DLCT", word: "DLCT", tag: "Invited talk", note: "Invited talk at Deep Learning: Classics and Trends, ML Collective's weekly research reading group, December 2026" },
   { name: "Cosmos Institute", logo: L + "cosmos-institute.svg", tag: "Highest-ranked", note: "ORMAS was the highest-ranked application in its review cycle" },
-  { name: "IARCO 2026", logo: L + "iarco-dark-424.webp", tag: "Finalist · 24th of 145", note: "International Academic Research Competition, Junior division; about 500 participants from 60 countries" },
   { name: "The Bridge", logo: L + "the-bridge.png", tag: "Finalist", note: "Finalist for The Bridge by Entrepreneur First, San Francisco" },
 ];
 
@@ -151,7 +151,7 @@ export default function Home() {
               },
               {
                 k: "Recognition",
-                v: <><a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist (presented online), 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
+                v: <>Offered conditional admission to Tetr College of Business (BSc in Artificial Intelligence, Class of 2031) with the Entrepreneur &amp; Innovation Scholarship, valued at USD 100,000; <a href={links.iarco} {...ext(links.iarco)}>IARCO 2026</a> finalist (presented online), 24th of 145 (Junior division); highest-ranked application in the Cosmos Institute 2026 review cycle; final round of The Residency, San Francisco; invited to the online pilot of the Iliad Intensive (14–18 Dec 2026).</>,
               },
               {
                 k: "Location and contact",

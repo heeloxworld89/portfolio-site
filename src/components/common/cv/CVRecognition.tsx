@@ -732,7 +732,7 @@ export default function CVRecognition() {
             { m: 'Sep', y: '2026', who: 'DeepMath · NeurIPS workshop · IARCO · Cohere Labs', what: 'Paper accepted, reviewer role, IARCO finalist, Cohere Labs community.', state: 'done' },
             { m: 'Oct', y: '2026', who: 'DeepMath 2026 · ormas-monitor', what: 'Poster presented at Ohio State; monitor released on PyPI', state: 'done' },
             { m: 'Nov', y: '2026', who: 'Cohere Labs · IEEE TNNLS · two papers · The Residency', what: 'Invited talk; recruited as an IEEE TNNLS reviewer; the resets paper and the lunar fire-safety project; final round of The Residency', state: 'done' },
-            { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad', what: 'Invited talk at DLCT; joined Foresight Institute as Technical Grant Advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; ormas-monitor passes 1,700 downloads', state: 'live' },
+            { m: 'Dec', y: '2026', who: 'DLCT · Foresight · AAAI-27 · Iliad · Tetr', what: 'Invited talk at DLCT; joined Foresight Institute as Technical Grant Advisor; AAAI-27 MATH4AI reviewer; Iliad Intensive pilot; Tetr College of Business offer with a USD 100,000 scholarship; ormas-monitor passes 1,700 downloads', state: 'live' },
           ].map((r) => (
             <div className={`rec-run-cell is-${r.state}`} key={r.m}>
               <div className="rec-run-m">
@@ -865,6 +865,35 @@ export default function CVRecognition() {
           </div>
 
 
+        </div>
+
+        {/* Tetr College of Business — admission offer with scholarship */}
+        <div className="rec-grid is-solo">
+          <div className="rec-card">
+            <div className="rec-logo-row">
+              <div className="rec-logo-chip on-white">
+                <span className="rec-logo-text">Tetr College</span>
+              </div>
+              <span className="rec-date">17 Dec 2026</span>
+            </div>
+            <div className="rec-tag">Tetr College of Business &middot; Scholarship &middot; Offer</div>
+            <h3 className="rec-name">Entrepreneur &amp; Innovation Scholarship, USD 100,000</h3>
+            <p className="rec-body">
+              On 17 December 2026 <strong>Tetr College of Business</strong> offered Raadh conditional admission to its{' '}
+              <strong>Bachelor of Science in Artificial Intelligence</strong> (Class of 2031), with the Entrepreneur
+              &amp; Innovation Scholarship, valued at <strong>USD 100,000</strong> over the four-year programme.
+            </p>
+            <div className="rec-stats">
+              <div className="rec-stat">
+                <span className="rec-stat-val">$100,000</span>
+                <span className="rec-stat-lbl">Scholarship</span>
+              </div>
+              <div className="rec-stat">
+                <span className="rec-stat-val">BSc AI</span>
+                <span className="rec-stat-lbl">Class of 2031</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* An independent ranking and an alignment intensive. */}
