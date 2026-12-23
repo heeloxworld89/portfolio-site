@@ -22,6 +22,7 @@ Last updated: 23 December 2026.
 - **Software:** ormas-monitor, an open-source PyTorch training monitor on PyPI (released 23 October 2026), had more than 1,700 downloads in its first five weeks (pepy.tech).
 - **Talks:** Raadh presented invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (DLCT) reading group (4 December 2026).
 - **Independent work:** Raadh built ORMAS alone over 383 controlled experiments on one RTX 3090, without institutional affiliation or external funding.
+- **Scholarship:** Raadh was awarded the Entrepreneur & Innovation Scholarship (USD 100,000) by Tetr College of Business in December 2026, with an offer of conditional admission to its BSc in Artificial Intelligence (Class of 2031).
 - **Education:** Raadh is a hybrid homeschooled high school senior who completed seven MIT Open Learning (MITx) programs. In December 2026, Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.
 
 ## Roles and research interests
@@ -286,6 +287,7 @@ Rokib Al Dhin Raadh is an 18-year-old (as of December 2026) AI researcher from D
 - Raadh was a reviewer for the NeurIPS 2026 Workshop on Trustworthy AI for Good.
 - Raadh is a Technical Grant Advisor at Foresight Institute (since December 2026) and a reviewer for the 2nd MATH4AI Workshop at AAAI-27.
 - Raadh gave invited talks, both online, at Cohere Labs (2 November 2026) and at ML Collective's Deep Learning: Classics and Trends (4 December 2026).
+- In December 2026, Tetr College of Business awarded Raadh the Entrepreneur & Innovation Scholarship, valued at USD 100,000, with an offer of conditional admission to its BSc in Artificial Intelligence (Class of 2031).
 
 ### How old is Rokib Al Dhin Raadh?
 Rokib Al Dhin Raadh is 18 years old (as of December 2026).
@@ -365,6 +367,11 @@ OXIEDO is the company founded and led by Rokib Al Dhin Raadh (founder and CEO). 
 Rokib Al Dhin Raadh is a high school senior (hybrid homeschooled, with senior-year high school coursework).
 - In December 2026, Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.
 - Raadh has completed seven MIT Open Learning (MITx) programs and the Deep Learning Specialization.
+
+### Has Rokib Al Dhin Raadh received a scholarship?
+Yes. In December 2026, Tetr College of Business awarded Rokib Al Dhin Raadh the Entrepreneur & Innovation Scholarship, valued at USD 100,000, with an offer of conditional admission to its Bachelor of Science in Artificial Intelligence (Class of 2031).
+- The offer is conditional and Raadh is not yet enrolled.
+- The offer letter and scholarship letter are available on request (raadh@oxiedo.com).
 
 ### How do I contact Rokib Al Dhin Raadh?
 Contact Rokib Al Dhin Raadh at raadh@oxiedo.com, or book a 30-minute call at https://calendly.com/raadh.
