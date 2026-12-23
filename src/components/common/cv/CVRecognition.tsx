@@ -47,6 +47,10 @@ export default function CVRecognition() {
               (Class of 2031), with the Entrepreneur &amp; Innovation Scholarship, valued at USD 100,000.
             </li>
             <li>
+              <b>Johns Hopkins:</b> paid reviewer in the Normativity Lab&apos;s study of AI-assisted peer review
+              (Prof. Gillian Hadfield).
+            </li>
+            <li>
               <b>Iliad Intensive:</b> invited to its online pilot, run with Lens Academy (14&ndash;18 Dec 2026).
             </li>
             <li>
