@@ -370,6 +370,13 @@ export const pages = {
     image: "/og/dead-channels-v3.jpg",
     imageAlt: "VGG-19-BN spends 18.6% of its compute on channels that output zero",
   },
+  "/how-reviewers-read": {
+    title: "How Reviewers Actually Read Your Paper — Rokib Al Dhin Raadh",
+    description:
+      "Reviewers skim a paper along a predictable path. Five rules for papers that survive it, from Figure 1 to matching every verb to its evidence.",
+    image: "/og/how-reviewers-read-v9.jpg",
+    imageAlt: "How reviewers actually read your paper: five rules for writing papers that survive a skim",
+  },
   "/lunar-fire-safety": {
     title: "Fire Safety in NASA's Moon Habitats — Rokib Al Dhin Raadh",
     description:
@@ -392,6 +399,7 @@ export type PagePath = keyof typeof pages;
  *  article also needs a route in App.tsx and an entry in scripts/prerender.mjs. */
 export type Article = { path: PagePath; date: string; dateLabel: string; minutes: number };
 export const articles: Article[] = [
+  { path: "/how-reviewers-read", date: "2026-12-23", dateLabel: "December 2026", minutes: 6 },
   { path: "/dead-channels", date: "2026-11-05", dateLabel: "November 2026", minutes: 6 },
 ];
 

@@ -28,6 +28,7 @@ const routes = [
   { path: "/evidence", file: "evidence.html", mustContain: 'id="ev-research"' },
   { path: "/deepmath", file: "deepmath.html", mustContain: 'id="dm-results"' },
   { path: "/dead-channels", file: "dead-channels.html", mustContain: 'id="dc-proof"', ogType: "article" },
+  { path: "/how-reviewers-read", file: "how-reviewers-read.html", mustContain: 'id="hr-verbs"', ogType: "article" },
   { path: "/lunar-fire-safety", file: "lunar-fire-safety.html", mustContain: 'id="lf-fm2"' },
   // The article list is short by design, so it gets a lower size floor.
   { path: "/articles", file: "articles.html", mustContain: 'href="/dead-channels"', minBytes: 3_000 },
@@ -61,7 +62,7 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const entryKey = Object.keys(manifest).find((k) => manifest[k].isEntry);
 const pageModules = {
   "/": "Home", "/research": "ResearchPage", "/work": "WorkPage", "/about": "AboutPage",
-  "/evidence": "EvidencePage", "/deepmath": "DeepMathPage", "/dead-channels": "DeadChannelsPage",
+  "/evidence": "EvidencePage", "/deepmath": "DeepMathPage", "/dead-channels": "DeadChannelsPage", "/how-reviewers-read": "ReviewersReadPage",
   "/lunar-fire-safety": "LunarFirePage", "/articles": "ArticlesPage", "/manifesto": "ManifestoPage", 404: "NotFoundPage",
 };
 const pageAssets = (route) => {
@@ -364,6 +365,7 @@ const SITEMAP = [
   { loc: "/about", freq: "monthly", prio: "0.8", name: "About", note: "Recognition, background, education and contact" },
   { loc: "/deepmath", freq: "weekly", prio: "0.7", name: "DeepMath 2026 paper and poster", note: "Peer-reviewed stability paper, poster, figures and questions" },
   { loc: "/lunar-fire-safety", freq: "monthly", prio: "0.7", name: "Lunar fire safety (side project, prior work)", note: "A fire-safety problem in NASA's plans for the Moon, with registered predictions" },
+  { loc: "/how-reviewers-read", freq: "monthly", prio: "0.7", name: "How reviewers actually read your paper", note: "Article, December 2026" },
   { loc: "/dead-channels", freq: "monthly", prio: "0.7", name: "VGG-19-BN spends 18.6% of its compute on dead channels", note: "Article, November 2026" },
   { loc: "/articles", freq: "weekly", prio: "0.6", name: "Articles", note: "Writing on neural network training" },
   { loc: "/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", file: "dist/assets/pdf/Rokib_Al_Dhin_Raadh_CV.pdf", freq: "monthly", prio: "0.8", name: "Curriculum vitae" },

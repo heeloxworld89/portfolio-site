@@ -12,6 +12,7 @@ const SITE = "https://www.raadh.me";
 // oxiedo.com's IRIs here too: both sites then describe one company and one work.
 const OWN_IRI: Record<string, string> = {
   "dead-channels": `${SITE}/dead-channels#article`,
+  "how-reviewers-read": `${SITE}/how-reviewers-read#article`,
   oxiedo: "https://oxiedo.com/#organization",
   manifesto: "https://oxiedo.com/manifesto#manifesto",
 };
@@ -530,6 +531,22 @@ const deadChannels = {
   ],
 };
 
+// The /how-reviewers-read article, expanded from the author's thread on X.
+const reviewersRead = {
+  "@type": "Article",
+  "@id": id("how-reviewers-read"),
+  headline: "How reviewers actually read your paper",
+  description: pages["/how-reviewers-read"].description,
+  author: ref("person"),
+  publisher: ref("person"),
+  mainEntityOfPage: { "@id": `${SITE}/how-reviewers-read#webpage` },
+  datePublished: "2026-12-23",
+  url: `${SITE}/how-reviewers-read`,
+  image: `${SITE}${pages["/how-reviewers-read"].image}`,
+  about: [wiki("Peer review", "Peer_review"), wiki("Scientific writing", "Scientific_writing")],
+  isBasedOn: "https://x.com/Raad_X_/status/2103326234864492679",
+};
+
 // Every article, newest first, for /articles.
 const articleList = {
   "@type": "ItemList",
@@ -569,7 +586,8 @@ const pageMeta: Record<PageKey, { type: string; crumbs: Crumb[]; main: string; a
   "/evidence": { type: "WebPage", crumbs: [["Evidence", "/evidence"]], main: "person", about: ["person", "ormas-preprint", "deepmath-paper", "oxiedo"] },
   "/deepmath": { type: "WebPage", crumbs: [["Research", "/research"], ["DeepMath 2026", "/deepmath"]], main: "deepmath-paper", about: ["deepmath-paper", "deepmath-2026", "cohere-labs-talk-2026", "ormas-monitor"] },
   "/manifesto": { type: "WebPage", crumbs: [["Manifesto", "/manifesto"]], main: "manifesto", about: ["manifesto"] },
-  "/articles": { type: "CollectionPage", crumbs: [["Articles", "/articles"]], main: "articles", about: ["dead-channels"] },
+  "/articles": { type: "CollectionPage", crumbs: [["Articles", "/articles"]], main: "articles", about: ["how-reviewers-read", "dead-channels"] },
+  "/how-reviewers-read": { type: "WebPage", crumbs: [["Articles", "/articles"], ["How reviewers actually read your paper", "/how-reviewers-read"]], main: "how-reviewers-read", about: ["how-reviewers-read", "deepmath-paper"] },
   "/dead-channels": {
     type: "WebPage", crumbs: [["Articles", "/articles"], ["VGG-19-BN spends 18.6% of its compute on dead channels", "/dead-channels"]],
     main: "dead-channels", about: ["dead-channels", "ormas-monitor", "deepmath-paper"],
@@ -612,7 +630,7 @@ const entities: Record<string, object> = {
   website, person, oxiedo, "black-bloxie": blackBloxie, "ormas-preprint": ormasPreprint, "deepmath-paper": deepmathPaper,
   "resets-preprint": resetsPreprint, "fire-preprint": firePreprint, "lunar-project": lunarProject, "deepmath-2026": deepmath,
   "cohere-labs-talk-2026": cohereTalk, "dlct-talk-2026": dlctTalk, "ormas-code": ormasCode, "ormas-monitor": ormasMonitor,
-  oximo, "oximo-report": oximoReport, "dead-channels": deadChannels, articles: articleList, manifesto,
+  oximo, "oximo-report": oximoReport, "dead-channels": deadChannels, "how-reviewers-read": reviewersRead, articles: articleList, manifesto,
 };
 const keyOf = new Map(Object.keys(entities).map((k) => [id(k), k]));
 
