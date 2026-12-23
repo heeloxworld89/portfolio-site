@@ -43,6 +43,10 @@ export default function CVRecognition() {
               Trends (4 Dec 2026).
             </li>
             <li>
+              <b>Tetr College of Business:</b> offered conditional admission to its BSc in Artificial Intelligence
+              (Class of 2031), with the Entrepreneur &amp; Innovation Scholarship, valued at USD 100,000.
+            </li>
+            <li>
               <b>Iliad Intensive:</b> invited to its online pilot, run with Lens Academy (14&ndash;18 Dec 2026).
             </li>
             <li>

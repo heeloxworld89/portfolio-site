@@ -199,6 +199,7 @@ export const groups: Group[] = [
     id: "education",
     title: "Education",
     rows: [
+      { claim: "Tetr College of Business: offered conditional admission to the BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000", detail: "Offer of admission from Tetr College of Business, 17 December 2026, with its offer letter and scholarship letter. Available on request.", status: "On request" },
       {
         claim: "Seven MIT Open Learning (MITx) programs completed",
         detail: "Shared MITx Online records. MITx Online sometimes fails to load shared records; certificates are available on request.",
@@ -223,4 +224,4 @@ export const groups: Group[] = [
   },
 ];
 
-export const evidenceChecked = "2026-12-06";
+export const evidenceChecked = "2026-12-23";
