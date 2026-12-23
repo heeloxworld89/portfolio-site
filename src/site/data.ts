@@ -331,7 +331,7 @@ export const pages = {
   "/about": {
     title: "About Rokib Al Dhin Raadh — Background and Recognition",
     description:
-      "Rokib Al Dhin Raadh, 18, AI researcher and OXIEDO founder: DeepMath 2026 author, IEEE TNNLS reviewer and Technical Grant Advisor at Foresight Institute.",
+      "Rokib Al Dhin Raadh, 18, OXIEDO founder: DeepMath 2026 author, IEEE TNNLS reviewer, Foresight Institute advisor, USD 100,000 Tetr scholarship.",
     image: "/og/about-v7.jpg",
     imageAlt: "Rokib Al Dhin Raadh, founder and CEO of OXIEDO and inventor of ORMAS",
   },
@@ -420,6 +420,10 @@ export const faq: { q: string; a: string }[] = [
   {
     q: "Is he a university student?",
     a: "Not yet. He is hybrid homeschooled and a high school senior. In December 2026 Tetr College of Business offered him conditional admission to its BSc in Artificial Intelligence (Class of 2031), with the Entrepreneur & Innovation Scholarship, valued at USD 100,000.",
+  },
+  {
+    q: "Has Rokib Al Dhin Raadh received a scholarship?",
+    a: "Yes. In December 2026 Tetr College of Business awarded him the Entrepreneur & Innovation Scholarship, valued at USD 100,000, with an offer of conditional admission to its Bachelor of Science in Artificial Intelligence (Class of 2031).",
   },
   {
     q: "Where is the code?",
